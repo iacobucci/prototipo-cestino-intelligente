@@ -3,7 +3,7 @@ FQBN ?= arduino:avr:uno
 PORT ?= /dev/ttyACM0
 SKETCH_DIR = cestino_servo
 
-.PHONY: all compile upload clean
+.PHONY: all compile upload monitor clean control paper plastic reset status
 
 all: compile
 
@@ -18,3 +18,19 @@ monitor:
 
 clean:
 	rm -rf $(SKETCH_DIR)/build
+
+# Controller Bash targets
+control:
+	./servo_control.sh -p $(PORT)
+
+paper:
+	./servo_control.sh -p $(PORT) paper
+
+plastic:
+	./servo_control.sh -p $(PORT) plastic
+
+reset:
+	./servo_control.sh -p $(PORT) reset
+
+status:
+	./servo_control.sh -p $(PORT) status

@@ -50,3 +50,37 @@ cd arduino
 make compile
 make upload PORT=/dev/ttyACM0
 ```
+
+---
+
+## 🎮 Controller Bash per Host di Sviluppo (`servo_control.sh`)
+
+Per testare e controllare il piatto rotante direttamente dal computer di sviluppo senza aprire IDE o serial monitor complessi, è presente lo script [`arduino/servo_control.sh`](file:///home/valerio/source/arduino/cestino-intelligente/arduino/servo_control.sh).
+
+### Modalità Interattiva (TUI)
+Avviando lo script senza parametri:
+```bash
+./arduino/servo_control.sh
+# Oppure specificando la porta:
+./arduino/servo_control.sh -p /dev/ttyACM0
+# Oppure tramite make:
+make -C arduino control
+```
+Verrà visualizzato un menu a risposta rapida (lettura tasto singolo):
+- **`[P]`** o **`[1]`**: Scarico CARTA (inclinazione 40°)
+- **`[L]`** o **`[2]`**: Scarico PLASTICA (inclinazione 140°)
+- **`[R]`** o **`[0]`**: Centra piatto (90°)
+- **`[A]`**: Imposta un angolo manuale (es. 65°)
+- **`[S]`**: Interroga lo stato corrente del servo
+- **`[T]`**: Ciclo automatico di test (carta + plastica)
+- **`[Q]`**: Esci
+
+### Modalità a Riga di Comando (One-shot)
+```bash
+./arduino/servo_control.sh paper       # Scarico carta
+./arduino/servo_control.sh plastic     # Scarico plastica
+./arduino/servo_control.sh reset       # Centratura a 90°
+./arduino/servo_control.sh status      # Interroga stato
+./arduino/servo_control.sh angle 55    # Muove all'angolo specificato
+./arduino/servo_control.sh test        # Esegue ciclo demo completo
+```

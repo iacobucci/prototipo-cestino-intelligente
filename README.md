@@ -20,6 +20,7 @@ cestino-intelligente/
 ├── arduino/
 │   ├── cestino_servo/
 │   │   └── cestino_servo.ino        # Firmware Arduino per controllo servo SG90
+│   ├── servo_control.sh             # Controller Bash interattivo & CLI per PC host
 │   └── Makefile                     # Compilazione ed upload con arduino-cli
 ├── cardputer/
 │   ├── platformio.ini               # Configurazione PlatformIO per M5Stack Cardputer
@@ -107,6 +108,15 @@ poetry run python server.py
 ```
 Il server sarà raggiungibile da browser all'indirizzo `http://localhost:8080` (o sull'IP di rete locale per altri dispositivi).
 Se non hai ancora collegato Arduino, il server si avvia automaticamente in modalità **Virtual Mock**, permettendo di testare tutte le funzionalità e l'inferenza della fotocamera.
+
+### 3. Controller Bash da Terminale (Host di Sviluppo)
+Per testare i movimenti meccanici del piatto direttamente dal PC:
+```bash
+./arduino/servo_control.sh             # Menu interattivo TUI
+./arduino/servo_control.sh paper       # Scarico rapido carta (40°)
+./arduino/servo_control.sh plastic     # Scarico rapido plastica (140°)
+./arduino/servo_control.sh reset       # Centratura a 90°
+```
 
 ---
 
