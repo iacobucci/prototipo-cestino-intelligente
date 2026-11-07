@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """
-Exports trained Keras model for TensorFlow.js browser client.
+Exports trained MobileNetV2 Keras model for TensorFlow.js browser client.
 Produces:
-1. weights.bin & model_manifest.json (direct byte buffer with layer tensor shapes)
-2. model.json & group1-shard1of1.bin (standard tfjs LayersModel format)
-3. Copies artifacts to web/public/model/ for pre-bundling.
+1. model.json & group1-shard1of1.bin (native tfjs LayersModel format with full modelTopology)
+2. weights.bin & model_manifest.json (direct byte buffer with layer tensor shapes)
+3. Copies artifacts to web/public/model/ and web/dist/model/ for pre-bundling.
 """
 
 import os
@@ -16,11 +16,12 @@ import numpy as np
 
 os.environ["TF_CPP_MIN_LOG_LEVEL"] = "2"
 import tensorflow as tf
-from tensorflow import keras
+import tf_keras as keras
 
 BASE_DIR = Path(__file__).resolve().parent
 PROJECT_ROOT = BASE_DIR.parent
 WEB_PUBLIC_MODEL = PROJECT_ROOT / "web" / "public" / "model"
+WEB_DIST_MODEL = PROJECT_ROOT / "web" / "dist" / "model"
 CLASSES = ["paper", "plastic"]
 
 
@@ -30,10 +31,11 @@ def export_model_for_web(model_path: Path, output_dir: Path):
         sys.exit(1)
 
     output_dir.mkdir(parents=True, exist_ok=True)
-    print(f"[*] Loading trained model from {model_path}...")
+    print(f"[*] Loading trained model from {model_path} via tf_keras...")
     model = keras.models.load_model(model_path)
 
     weights_manifest = []
+    weight_specs = []
     total_bytes = 0
     all_weight_bytes = bytearray()
 
@@ -43,9 +45,14 @@ def export_model_for_web(model_path: Path, output_dir: Path):
         w_bytes = w_np.tobytes()
         w_len = len(w_bytes)
 
-        weight_name = getattr(weight, "path", getattr(weight, "name", f"weight_{idx}"))
+        clean_name = weight.name.split(":")[0]
+        weight_specs.append({
+            "name": clean_name,
+            "shape": list(w_np.shape),
+            "dtype": "float32"
+        })
         weights_manifest.append({
-            "name": weight_name,
+            "name": clean_name,
             "index": idx,
             "shape": list(w_np.shape),
             "dtype": "float32",
@@ -55,13 +62,31 @@ def export_model_for_web(model_path: Path, output_dir: Path):
         all_weight_bytes.extend(w_bytes)
         total_bytes += w_len
 
-    # 1. Save direct weights.bin
-    weights_bin_path = output_dir / "weights.bin"
-    with open(weights_bin_path, "wb") as f:
-        f.write(all_weight_bytes)
-    print(f"[+] Saved weights binary: {weights_bin_path} ({total_bytes / 1024:.1f} KB)")
+    # 1. Save binary weight shards
+    for fname in ["group1-shard1of1.bin", "weights.bin"]:
+        shard_path = output_dir / fname
+        with open(shard_path, "wb") as f:
+            f.write(all_weight_bytes)
+    print(f"[+] Saved weights binary: {output_dir / 'group1-shard1of1.bin'} ({total_bytes / 1024:.1f} KB)")
 
-    # 2. Save model_manifest.json
+    # 2. Save model.json with complete modelTopology
+    topology = json.loads(model.to_json())
+    model_json = {
+        "modelTopology": topology,
+        "format": "layers-model",
+        "generatedBy": "tf_keras 2.21",
+        "convertedBy": "CestinoIntelligente Web Exporter",
+        "weightsManifest": [{
+            "paths": ["group1-shard1of1.bin"],
+            "weights": weight_specs
+        }]
+    }
+    model_json_path = output_dir / "model.json"
+    with open(model_json_path, "w") as f:
+        json.dump(model_json, f, indent=2)
+    print(f"[+] Saved TF.js model.json: {model_json_path}")
+
+    # 3. Save model_manifest.json
     manifest_data = {
         "format": "cestino-intelligente-web",
         "input_shape": [128, 128, 3],
@@ -74,21 +99,14 @@ def export_model_for_web(model_path: Path, output_dir: Path):
         json.dump(manifest_data, f, indent=2)
     print(f"[+] Saved manifest: {manifest_path}")
 
-    # 3. Synchronize to web public model directory
-    WEB_PUBLIC_MODEL.mkdir(parents=True, exist_ok=True)
-    shutil.copy2(weights_bin_path, WEB_PUBLIC_MODEL / "weights.bin")
-    shutil.copy2(manifest_path, WEB_PUBLIC_MODEL / "model_manifest.json")
-
-    # 4. Invoke TFJS exporter to build valid modelTopology
-    node_exporter = PROJECT_ROOT / "web" / "scripts" / "export_tfjs.js"
-    if node_exporter.exists():
-        import subprocess
-        print(f"[*] Invoking TFJS exporter: {node_exporter}...")
-        res = subprocess.run(["node", str(node_exporter)], cwd=PROJECT_ROOT)
-        if res.returncode == 0:
-            print("[+] TFJS layers model and topology generated successfully.")
-        else:
-            print(f"[!] Warning: TFJS exporter exited with status {res.returncode}")
+    # 4. Synchronize to web public and dist directories
+    for target_dir in [WEB_PUBLIC_MODEL, WEB_DIST_MODEL]:
+        target_dir.mkdir(parents=True, exist_ok=True)
+        for fname in ["model.json", "group1-shard1of1.bin", "weights.bin", "model_manifest.json"]:
+            src = output_dir / fname
+            dst = target_dir / fname
+            shutil.copy2(src, dst)
+        print(f"[+] Synchronized web assets to: {target_dir}")
 
 
 def main():

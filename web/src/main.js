@@ -114,24 +114,56 @@ cameraSelectBtn.addEventListener('click', async () => {
   await initCamera();
 });
 
+async function suspendCamera() {
+  isCameraSuspended = true;
+  if (videoEl.srcObject) {
+    const stream = videoEl.srcObject;
+    stream.getVideoTracks().forEach(track => {
+      track.enabled = false;
+    });
+    try { videoEl.pause(); } catch (e) {}
+  }
+  toggleCamBtn.textContent = '▶️ Riavvia Cam';
+  toggleCamBtn.classList.add('btn-warning');
+  camSuspendedOverlayEl.classList.remove('hidden');
+  appendLog('Fotocamera SOSPESA dall\'utente.', 'warn');
+}
+
+async function resumeCamera() {
+  isCameraSuspended = false;
+  toggleCamBtn.textContent = '⏸️ Sospendi Cam';
+  toggleCamBtn.classList.remove('btn-warning');
+  camSuspendedOverlayEl.classList.add('hidden');
+
+  try {
+    if (videoEl.srcObject && videoEl.srcObject.active) {
+      videoEl.srcObject.getVideoTracks().forEach(track => {
+        track.enabled = true;
+      });
+      await videoEl.play();
+      appendLog('Fotocamera RIATTIVATA.', 'success');
+    } else {
+      await initCamera();
+    }
+  } catch (err) {
+    appendLog(`Ripristino fotocamera: ${err.message}. Riconnessione hardware...`, 'warn');
+    await initCamera();
+  }
+}
+
 // Toggle Camera Suspend / Resume
 toggleCamBtn.addEventListener('click', async () => {
-  isCameraSuspended = !isCameraSuspended;
   if (isCameraSuspended) {
-    if (videoEl.srcObject) {
-      videoEl.srcObject.getTracks().forEach(track => track.stop());
-      videoEl.srcObject = null;
-    }
-    toggleCamBtn.textContent = '▶️ Riavvia Cam';
-    toggleCamBtn.classList.add('btn-warning');
-    camSuspendedOverlayEl.classList.remove('hidden');
-    appendLog('Fotocamera SOSPESA dall\'utente.', 'warn');
+    await resumeCamera();
   } else {
-    toggleCamBtn.textContent = '⏸️ Sospendi Cam';
-    toggleCamBtn.classList.remove('btn-warning');
-    camSuspendedOverlayEl.classList.add('hidden');
-    await initCamera();
-    appendLog('Fotocamera RIATTIVATA.', 'success');
+    await suspendCamera();
+  }
+});
+
+// Also allow clicking the overlay directly to resume
+camSuspendedOverlayEl.addEventListener('click', async () => {
+  if (isCameraSuspended) {
+    await resumeCamera();
   }
 });
 

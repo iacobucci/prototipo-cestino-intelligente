@@ -148,9 +148,9 @@ export class WasteClassifier {
 
     // Predict with TF.js
     const result = tf.tidy(() => {
+      // Model includes built-in Rescaling layer converting [0, 255] to [-1, 1]
       const tensor = tf.browser.fromPixels(this.canvas)
         .toFloat()
-        .div(255.0) // Normalize [0, 255] to [0, 1] matching trained CustomWasteCNN
         .expandDims(0);
 
       const prediction = this.model.predict(tensor);

@@ -140,6 +140,8 @@ main {
   right: 10px;
   display: flex;
   gap: 8px;
+  z-index: 20;
+  pointer-events: auto;
 }
 
 .btn-icon {
@@ -151,6 +153,11 @@ main {
   font-size: 0.8rem;
   cursor: pointer;
   backdrop-filter: blur(4px);
+  user-select: none;
+}
+
+.btn-icon:active {
+  transform: scale(0.96);
 }
 
 /* State Badge */
@@ -361,16 +368,27 @@ main {
   left: 0;
   right: 0;
   bottom: 0;
-  background-color: rgba(15, 23, 42, 0.85);
+  background-color: rgba(15, 23, 42, 0.88);
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
+  gap: 8px;
   font-size: 1.1rem;
   font-weight: 700;
   letter-spacing: 1px;
   color: #f8fafc;
-  z-index: 5;
-  backdrop-filter: blur(4px);
+  z-index: 10;
+  backdrop-filter: blur(5px);
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.cam-suspended-overlay .cam-sub {
+  font-size: 0.8rem;
+  font-weight: 400;
+  letter-spacing: 0.2px;
+  color: #94a3b8;
 }
 
 .hidden {
