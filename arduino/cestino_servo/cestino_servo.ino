@@ -25,8 +25,8 @@ const int SERVO_PIN = 9;         // Pin PWM di controllo del servo SG90
 const int STATUS_LED_PIN = 13;   // LED integrato per segnalazione di stato
 
 const int ANGLE_REST = 90;       // Piatto orizzontale in attesa (90 gradi)
-const int ANGLE_PAPER = 40;      // Inclinazione verso il bidone CARTA
-const int ANGLE_PLASTIC = 140;   // Inclinazione verso il bidone PLASTICA
+const int ANGLE_PAPER = 20;      // Inclinazione verso il bidone CARTA
+const int ANGLE_PLASTIC = 160;   // Inclinazione verso il bidone PLASTICA
 
 const int STEP_DELAY_MS = 12;    // Ritardo per grado per un movimento fluido (anti-strappo)
 const int DUMP_HOLD_MS = 1500;   // Tempo di attesa inclinata per far scivolare il rifiuto (ms)

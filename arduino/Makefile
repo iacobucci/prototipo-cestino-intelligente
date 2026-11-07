@@ -5,7 +5,10 @@ SKETCH_DIR = cestino_servo
 
 .PHONY: all compile upload monitor clean control paper plastic reset status
 
-all: compile
+all:
+	make compile
+	make upload
+	make monitor
 
 compile:
 	arduino-cli compile --fqbn $(FQBN) $(SKETCH_DIR)

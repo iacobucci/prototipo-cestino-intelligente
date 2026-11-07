@@ -22,6 +22,13 @@ cestino-intelligente/
 │   │   └── cestino_servo.ino        # Firmware Arduino per controllo servo SG90
 │   ├── servo_control.sh             # Controller Bash interattivo & CLI per PC host
 │   └── Makefile                     # Compilazione ed upload con arduino-cli
+├── cad/
+│   ├── sg90_to_lego.scad            # Modello 3D OpenSCAD parametrico per adattatore SG90 -> Lego
+│   ├── sg90_to_lego_direct.stl      # File STL pronto per la stampa (calettamento diretto)
+│   ├── sg90_to_lego_horn.stl        # File STL per innesto con squadretta SG90 (alta tenuta)
+│   ├── sg90_to_lego_male.stl        # File STL terminale maschio Lego Technic
+│   ├── build_stl.sh                 # Script compilazione STL e render anteprime
+│   └── README.md                    # Guida impostazioni slicer e tolleranze FDM
 ├── cardputer/
 │   ├── platformio.ini               # Configurazione PlatformIO per M5Stack Cardputer
 │   ├── boards/                      # Definizione scheda Cardputer

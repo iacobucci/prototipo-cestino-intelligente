@@ -31,6 +31,14 @@ Il piatto circolare è montato in bilico su un asse centrale orizzontale. La squ
 - **Inclinazione Carta (40°)**: Il servo ruota in senso antiorario; il piatto si inclina verso sinistra facendo scivolare il rifiuto nel vano Carta.
 - **Inclinazione Plastica (140°)**: Il servo ruota in senso orario; il piatto si inclina verso destra facendo scivolare il rifiuto nel vano Plastica.
 
+### 🧩 Adattatore 3D per Asse Lego Technic
+Per collegare agevolmente l'albero dell'SG90 ad un asse a croce Lego Technic usato per sostenere il piatto rotante, sono disponibili i modelli stampabili in 3D nella cartella [`cad/`](file:///home/valerio/source/arduino/cestino-intelligente/cad/):
+- **[`sg90_to_lego_direct.stl`](file:///home/valerio/source/arduino/cestino-intelligente/cad/sg90_to_lego_direct.stl)**: calettamento diretto sul millerighe con foro passante per vite M2.
+- **[`sg90_to_lego_horn.stl`](file:///home/valerio/source/arduino/cestino-intelligente/cad/sg90_to_lego_horn.stl)**: alloggiamento per squadretta standard a croce SG90 (massima tenuta di coppia).
+- **[`sg90_to_lego_male.stl`](file:///home/valerio/source/arduino/cestino-intelligente/cad/sg90_to_lego_male.stl)**: terminale con asta maschio Lego Technic sporgente.
+
+Per i dettagli di stampa e tolleranze FDM consulta la [Guida CAD](file:///home/valerio/source/arduino/cestino-intelligente/cad/README.md).
+
 ---
 
 ## 🔌 Schema dei Collegamenti Elettrici
