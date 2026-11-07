@@ -8,8 +8,15 @@ import { fetchServerStatus, triggerSort, triggerPanic, sendServoCommand } from '
 
 // DOM Elements
 const videoEl = document.getElementById('cameraFeed');
+const camSuspendedOverlayEl = document.getElementById('camSuspendedOverlay');
 const cameraSelectBtn = document.getElementById('btnSwitchCam');
+const toggleCamBtn = document.getElementById('btnToggleCam');
 const toggleAiBtn = document.getElementById('btnToggleAi');
+
+const toggleArmBtn = document.getElementById('btnToggleArm');
+const armIconEl = document.getElementById('armIcon');
+const armStatusTextEl = document.getElementById('armStatusText');
+const armDescriptionEl = document.getElementById('armDescription');
 
 const btnPanicPaper = document.getElementById('btnPanicPaper');
 const btnPanicPlastic = document.getElementById('btnPanicPlastic');
@@ -30,6 +37,8 @@ const logConsoleEl = document.getElementById('logConsole');
 
 // App state
 let isAiActive = true;
+let isCameraSuspended = false;
+let isMotorArmed = true;
 let currentFacingMode = 'environment';
 let isRunningInference = false;
 let audioCtx = null;
@@ -95,10 +104,54 @@ async function initCamera() {
   }
 }
 
-// Toggle Camera
+// Toggle Camera facing mode
 cameraSelectBtn.addEventListener('click', async () => {
+  if (isCameraSuspended) {
+    appendLog('La fotocamera è attualmente sospesa. Riattivala prima di cambiare fotocamera.', 'warn');
+    return;
+  }
   currentFacingMode = currentFacingMode === 'environment' ? 'user' : 'environment';
   await initCamera();
+});
+
+// Toggle Camera Suspend / Resume
+toggleCamBtn.addEventListener('click', async () => {
+  isCameraSuspended = !isCameraSuspended;
+  if (isCameraSuspended) {
+    if (videoEl.srcObject) {
+      videoEl.srcObject.getTracks().forEach(track => track.stop());
+      videoEl.srcObject = null;
+    }
+    toggleCamBtn.textContent = '▶️ Riavvia Cam';
+    toggleCamBtn.classList.add('btn-warning');
+    camSuspendedOverlayEl.classList.remove('hidden');
+    appendLog('Fotocamera SOSPESA dall\'utente.', 'warn');
+  } else {
+    toggleCamBtn.textContent = '⏸️ Sospendi Cam';
+    toggleCamBtn.classList.remove('btn-warning');
+    camSuspendedOverlayEl.classList.add('hidden');
+    await initCamera();
+    appendLog('Fotocamera RIATTIVATA.', 'success');
+  }
+});
+
+// Toggle Motor Arm / Disarm
+toggleArmBtn.addEventListener('click', () => {
+  isMotorArmed = !isMotorArmed;
+  playBeep(isMotorArmed ? 880 : 440, 0.15);
+  if (isMotorArmed) {
+    toggleArmBtn.className = 'btn-arm btn-armed';
+    armIconEl.textContent = '🛡️';
+    armStatusTextEl.textContent = 'ATTUAZIONE MOTORE: ARMATO';
+    armDescriptionEl.textContent = 'Inclinazione fisica abilitata: il piatto si muoverà al rilevamento';
+    appendLog('Attuazione SG90 ARMATO: scatto fisico abilitato.', 'success');
+  } else {
+    toggleArmBtn.className = 'btn-arm btn-disarmed';
+    armIconEl.textContent = '⚠️';
+    armStatusTextEl.textContent = 'ATTUAZIONE MOTORE: DISARMATO';
+    armDescriptionEl.textContent = 'Modalità sicura: classificazione attiva, movimento piatto bloccato';
+    appendLog('Attuazione SG90 DISARMATO: movimento piatto inibito.', 'warn');
+  }
 });
 
 // Toggle AI Automatic sorting
@@ -119,6 +172,13 @@ thresholdSlider.addEventListener('input', (e) => {
 
 // Panic Buttons Handlers
 btnPanicPaper.addEventListener('click', async () => {
+  if (!isMotorArmed) {
+    playBeep(330, 0.2);
+    appendLog('⚠️ Override bloccato: Attuazione motore DISARMATA. Riattiva "MOTORE: ARMATO" per abilitare il movimento.', 'warn');
+    statusBadgeEl.className = 'state-badge badge-uncertain';
+    statusBadgeEl.textContent = '⚠️ COMANDO BLOCCATO: MOTORE DISARMATO';
+    return;
+  }
   playBeep(987, 0.2);
   appendLog('🚨 PANIC OVERRIDE: CARTA premuto!', 'warn');
   btnPanicPaper.disabled = true;
@@ -128,6 +188,13 @@ btnPanicPaper.addEventListener('click', async () => {
 });
 
 btnPanicPlastic.addEventListener('click', async () => {
+  if (!isMotorArmed) {
+    playBeep(330, 0.2);
+    appendLog('⚠️ Override bloccato: Attuazione motore DISARMATA. Riattiva "MOTORE: ARMATO" per abilitare il movimento.', 'warn');
+    statusBadgeEl.className = 'state-badge badge-uncertain';
+    statusBadgeEl.textContent = '⚠️ COMANDO BLOCCATO: MOTORE DISARMATO';
+    return;
+  }
   playBeep(659, 0.2);
   appendLog('🚨 PANIC OVERRIDE: PLASTICA premuto!', 'warn');
   btnPanicPlastic.disabled = true;
@@ -137,6 +204,13 @@ btnPanicPlastic.addEventListener('click', async () => {
 });
 
 btnPanicReset.addEventListener('click', async () => {
+  if (!isMotorArmed) {
+    playBeep(330, 0.2);
+    appendLog('⚠️ Reset bloccato: Attuazione motore DISARMATA. Riattiva "MOTORE: ARMATO" per centrare il piatto.', 'warn');
+    statusBadgeEl.className = 'state-badge badge-uncertain';
+    statusBadgeEl.textContent = '⚠️ RESET BLOCCATO: MOTORE DISARMATO';
+    return;
+  }
   playBeep(523, 0.1);
   appendLog('🔄 RESET / CENTRATURA Piatto richiesta', 'info');
   const res = await sendServoCommand('RESET');
@@ -159,7 +233,7 @@ async function updateServerStatus() {
 
 // Inference Loop
 async function runInferenceLoop() {
-  if (isRunningInference) return;
+  if (isRunningInference || isCameraSuspended) return;
   isRunningInference = true;
 
   try {
@@ -190,19 +264,32 @@ async function runInferenceLoop() {
           statusBadgeEl.textContent = `🔍 RILEVATO ${typeLabel} (${result.stableFrames}/${result.requiredFrames})`;
         } else if (result.state === 'CONFIRMED' && result.shouldTrigger) {
           const typeLabel = result.detectedClass === 'paper' ? 'CARTA' : 'PLASTICA';
-          statusBadgeEl.className = 'state-badge badge-confirmed';
-          statusBadgeEl.textContent = `✅ CONFERMATO: ${typeLabel}! SCARICO IN CORSO`;
 
-          playBeep(result.detectedClass === 'paper' ? 880 : 587, 0.3);
-          appendLog(`Decisione AI confermata: ${typeLabel} (conf: ${Math.round(result.maxScore * 100)}%)`, 'success');
+          if (!isMotorArmed) {
+            statusBadgeEl.className = 'state-badge badge-stabilizing';
+            statusBadgeEl.textContent = `⚠️ ${typeLabel} CONFERMATO (MOTORE DISARMATO - MOVIMENTO BLOCCATO)`;
 
-          // Send request to server
-          const sortRes = await triggerSort(result.detectedClass, result.maxScore);
-          appendLog(`Server sort response: ${JSON.stringify(sortRes)}`, sortRes.success ? 'success' : 'error');
+            playBeep(result.detectedClass === 'paper' ? 880 : 587, 0.2);
+            appendLog(`Decisione AI: ${typeLabel} (${Math.round(result.maxScore * 100)}%), ma ATTUAZIONE MOTORE DISARMATA. Piatto fermo.`, 'warn');
 
-          setTimeout(() => {
-            classifier.notifyDumpCompleted();
-          }, 4000);
+            setTimeout(() => {
+              classifier.notifyDumpCompleted();
+            }, 3500);
+          } else {
+            statusBadgeEl.className = 'state-badge badge-confirmed';
+            statusBadgeEl.textContent = `✅ CONFERMATO: ${typeLabel}! SCARICO IN CORSO`;
+
+            playBeep(result.detectedClass === 'paper' ? 880 : 587, 0.3);
+            appendLog(`Decisione AI confermata: ${typeLabel} (conf: ${Math.round(result.maxScore * 100)}%)`, 'success');
+
+            // Send request to server
+            const sortRes = await triggerSort(result.detectedClass, result.maxScore);
+            appendLog(`Server sort response: ${JSON.stringify(sortRes)}`, sortRes.success ? 'success' : 'error');
+
+            setTimeout(() => {
+              classifier.notifyDumpCompleted();
+            }, 4000);
+          }
         }
       }
     }

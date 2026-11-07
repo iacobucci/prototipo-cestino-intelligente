@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Cestino Intelligente - AI Sorting & Demo Console</title>
-  <script type="module" crossorigin src="./assets/index-_wUwrBcX.js"></script>
+  <script type="module" crossorigin src="./assets/index-DcN96HFM.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/tfjs-D6N39pgu.js">
-  <link rel="stylesheet" crossorigin href="./assets/index-BWfxjJ_R.css">
+  <link rel="stylesheet" crossorigin href="./assets/index-DZJ3uxaA.css">
 </head>
 <body>
   <header>
@@ -22,10 +22,14 @@
     <!-- Viewport Fotocamera -->
     <div class="camera-card">
       <video id="cameraFeed" playsinline autoplay muted></video>
+      <div id="camSuspendedOverlay" class="cam-suspended-overlay hidden">
+        <span>⏸️ FOTOCAMERA SOSPESA</span>
+      </div>
       <div class="reticle-overlay">
         <div class="reticle-circle"></div>
       </div>
       <div class="camera-controls">
+        <button id="btnToggleCam" class="btn-icon">⏸️ Sospendi Cam</button>
         <button id="btnSwitchCam" class="btn-icon">📷 Cambia Cam</button>
         <button id="btnToggleAi" class="btn-icon">⏸️ Sospendi AI</button>
       </div>
@@ -71,6 +75,22 @@
         <span>Angolo Servo Piatto:</span>
         <strong id="servoAngle">90° (Orizzontale)</strong>
       </div>
+    </div>
+
+    <!-- ATTUAZIONE SERVO MOTORE: ARMA / DISARMA -->
+    <div class="arm-section">
+      <button id="btnToggleArm" class="btn-arm btn-armed" type="button">
+        <div class="arm-indicator"></div>
+        <div class="arm-labels">
+          <div class="arm-title">
+            <span id="armIcon">🛡️</span>
+            <strong id="armStatusText">ATTUAZIONE MOTORE: ARMATO</strong>
+          </div>
+          <div id="armDescription" class="arm-desc">
+            Inclinazione fisica abilitata: il piatto si muoverà al rilevamento
+          </div>
+        </div>
+      </button>
     </div>
 
     <!-- COMANDI DI PANIC PER LA DEMO -->

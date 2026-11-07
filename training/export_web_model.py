@@ -43,8 +43,9 @@ def export_model_for_web(model_path: Path, output_dir: Path):
         w_bytes = w_np.tobytes()
         w_len = len(w_bytes)
 
+        weight_name = getattr(weight, "path", getattr(weight, "name", f"weight_{idx}"))
         weights_manifest.append({
-            "name": weight.name,
+            "name": weight_name,
             "index": idx,
             "shape": list(w_np.shape),
             "dtype": "float32",
@@ -73,39 +74,21 @@ def export_model_for_web(model_path: Path, output_dir: Path):
         json.dump(manifest_data, f, indent=2)
     print(f"[+] Saved manifest: {manifest_path}")
 
-    # 3. Standard TF.js group1-shard1of1.bin and model.json
-    shard_bin_path = output_dir / "group1-shard1of1.bin"
-    with open(shard_bin_path, "wb") as f:
-        f.write(all_weight_bytes)
-
-    tfjs_weights = [
-        {"name": w["name"], "shape": w["shape"], "dtype": "float32"}
-        for w in weights_manifest
-    ]
-
-    tfjs_model_json = {
-        "format": "layers-model",
-        "generatedBy": "TensorFlow 2.x / Keras",
-        "convertedBy": "CestinoIntelligente Web Exporter",
-        "weightsManifest": [
-            {
-                "paths": ["group1-shard1of1.bin"],
-                "weights": tfjs_weights
-            }
-        ]
-    }
-    model_json_path = output_dir / "model.json"
-    with open(model_json_path, "w") as f:
-        json.dump(tfjs_model_json, f, indent=2)
-    print(f"[+] Saved TF.js model.json: {model_json_path}")
-
-    # 4. Copy to web/public/model if present
+    # 3. Synchronize to web public model directory
     WEB_PUBLIC_MODEL.mkdir(parents=True, exist_ok=True)
-    for fname in ["weights.bin", "model_manifest.json", "model.json", "group1-shard1of1.bin"]:
-        src = output_dir / fname
-        dst = WEB_PUBLIC_MODEL / fname
-        shutil.copy2(src, dst)
-    print(f"[+] Synchronized web assets to: {WEB_PUBLIC_MODEL}")
+    shutil.copy2(weights_bin_path, WEB_PUBLIC_MODEL / "weights.bin")
+    shutil.copy2(manifest_path, WEB_PUBLIC_MODEL / "model_manifest.json")
+
+    # 4. Invoke TFJS exporter to build valid modelTopology
+    node_exporter = PROJECT_ROOT / "web" / "scripts" / "export_tfjs.js"
+    if node_exporter.exists():
+        import subprocess
+        print(f"[*] Invoking TFJS exporter: {node_exporter}...")
+        res = subprocess.run(["node", str(node_exporter)], cwd=PROJECT_ROOT)
+        if res.returncode == 0:
+            print("[+] TFJS layers model and topology generated successfully.")
+        else:
+            print(f"[!] Warning: TFJS exporter exited with status {res.returncode}")
 
 
 def main():

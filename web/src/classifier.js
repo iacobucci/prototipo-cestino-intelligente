@@ -67,36 +67,50 @@ export class WasteClassifier {
         filters: 32,
         kernelSize: 3,
         padding: 'same',
-        activation: 'relu'
+        activation: 'relu',
+        name: 'conv1'
       }));
-      model.add(tf.layers.batchNormalization());
-      model.add(tf.layers.maxPooling2d({ poolSize: [2, 2] }));
+      model.add(tf.layers.batchNormalization({ name: 'bn1' }));
+      model.add(tf.layers.maxPooling2d({ poolSize: [2, 2], name: 'pool1' }));
 
-      model.add(tf.layers.conv2d({ filters: 64, kernelSize: 3, padding: 'same', activation: 'relu' }));
-      model.add(tf.layers.batchNormalization());
-      model.add(tf.layers.maxPooling2d({ poolSize: [2, 2] }));
+      model.add(tf.layers.conv2d({ filters: 64, kernelSize: 3, padding: 'same', activation: 'relu', name: 'conv2' }));
+      model.add(tf.layers.batchNormalization({ name: 'bn2' }));
+      model.add(tf.layers.maxPooling2d({ poolSize: [2, 2], name: 'pool2' }));
 
-      model.add(tf.layers.conv2d({ filters: 128, kernelSize: 3, padding: 'same', activation: 'relu' }));
-      model.add(tf.layers.batchNormalization());
-      model.add(tf.layers.maxPooling2d({ poolSize: [2, 2] }));
+      model.add(tf.layers.conv2d({ filters: 128, kernelSize: 3, padding: 'same', activation: 'relu', name: 'conv3' }));
+      model.add(tf.layers.batchNormalization({ name: 'bn3' }));
+      model.add(tf.layers.maxPooling2d({ poolSize: [2, 2], name: 'pool3' }));
 
-      model.add(tf.layers.conv2d({ filters: 128, kernelSize: 3, padding: 'same', activation: 'relu' }));
-      model.add(tf.layers.batchNormalization());
-      model.add(tf.layers.maxPooling2d({ poolSize: [2, 2] }));
+      model.add(tf.layers.conv2d({ filters: 128, kernelSize: 3, padding: 'same', activation: 'relu', name: 'conv4' }));
+      model.add(tf.layers.batchNormalization({ name: 'bn4' }));
+      model.add(tf.layers.maxPooling2d({ poolSize: [2, 2], name: 'pool4' }));
 
-      model.add(tf.layers.globalAveragePooling2d());
-      model.add(tf.layers.dense({ units: 64, activation: 'relu' }));
-      model.add(tf.layers.dense({ units: 2, activation: 'softmax' }));
+      model.add(tf.layers.globalAveragePooling2d({}));
+      model.add(tf.layers.dense({ units: 64, activation: 'relu', name: 'fc1' }));
+      model.add(tf.layers.dense({ units: 2, activation: 'softmax', name: 'out' }));
 
-      // Map weight byte slices
-      const tensors = [];
-      for (const w of manifest.weights) {
-        const slice = new Float32Array(buffer, w.byte_offset, w.byte_length / 4);
-        const t = tf.tensor(slice, w.shape, 'float32');
-        tensors.push(t);
-      }
+      // Map weight byte slices according to Sequential model order in TFJS:
+      // Trainable weights: conv1 (0,1), bn1 (2,3), conv2 (6,7), bn2 (8,9), conv3 (12,13), bn3 (14,15), conv4 (18,19), bn4 (20,21), fc1 (24,25), out (26,27)
+      // Non-trainable weights: bn1 (4,5), bn2 (10,11), bn3 (16,17), bn4 (22,23)
+      const slices = manifest.weights.map(w => {
+        const raw = new Float32Array(buffer, w.byte_offset, w.byte_length / 4);
+        return tf.tensor(raw, w.shape, 'float32');
+      });
 
-      model.setWeights(tensors);
+      const orderedIndices = [
+        0, 1, 2, 3,
+        6, 7, 8, 9,
+        12, 13, 14, 15,
+        18, 19, 20, 21,
+        24, 25,
+        26, 27,
+        4, 5,
+        10, 11,
+        16, 17,
+        22, 23
+      ];
+
+      model.setWeights(orderedIndices.map(i => slices[i]));
       this.model = model;
       this.isModelLoaded = true;
       console.log('[+] Fallback model reconstructed and weights assigned successfully!');
@@ -136,8 +150,7 @@ export class WasteClassifier {
     const result = tf.tidy(() => {
       const tensor = tf.browser.fromPixels(this.canvas)
         .toFloat()
-        .div(127.5)
-        .sub(1.0) // Normalize to [-1, 1]
+        .div(255.0) // Normalize [0, 255] to [0, 1] matching trained CustomWasteCNN
         .expandDims(0);
 
       const prediction = this.model.predict(tensor);

@@ -1,15 +1,15 @@
 {
-  "accuracy": 88.07,
+  "accuracy": 78.9,
   "total_test_samples": 109,
-  "correct_predictions": 96,
+  "correct_predictions": 86,
   "confusion_matrix": [
     [
-      47,
-      13
+      43,
+      17
     ],
     [
-      0,
-      49
+      6,
+      43
     ]
   ],
   "classes": [
@@ -17,11 +17,11 @@
     "plastic"
   ],
   "paper": {
-    "precision": 100.0,
-    "recall": 78.33
+    "precision": 87.76,
+    "recall": 71.67
   },
   "plastic": {
-    "precision": 79.03,
-    "recall": 100.0
+    "precision": 71.67,
+    "recall": 87.76
   }
 }

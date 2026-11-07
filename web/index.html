@@ -20,10 +20,14 @@
     <!-- Viewport Fotocamera -->
     <div class="camera-card">
       <video id="cameraFeed" playsinline autoplay muted></video>
+      <div id="camSuspendedOverlay" class="cam-suspended-overlay hidden">
+        <span>⏸️ FOTOCAMERA SOSPESA</span>
+      </div>
       <div class="reticle-overlay">
         <div class="reticle-circle"></div>
       </div>
       <div class="camera-controls">
+        <button id="btnToggleCam" class="btn-icon">⏸️ Sospendi Cam</button>
         <button id="btnSwitchCam" class="btn-icon">📷 Cambia Cam</button>
         <button id="btnToggleAi" class="btn-icon">⏸️ Sospendi AI</button>
       </div>
@@ -69,6 +73,22 @@
         <span>Angolo Servo Piatto:</span>
         <strong id="servoAngle">90° (Orizzontale)</strong>
       </div>
+    </div>
+
+    <!-- ATTUAZIONE SERVO MOTORE: ARMA / DISARMA -->
+    <div class="arm-section">
+      <button id="btnToggleArm" class="btn-arm btn-armed" type="button">
+        <div class="arm-indicator"></div>
+        <div class="arm-labels">
+          <div class="arm-title">
+            <span id="armIcon">🛡️</span>
+            <strong id="armStatusText">ATTUAZIONE MOTORE: ARMATO</strong>
+          </div>
+          <div id="armDescription" class="arm-desc">
+            Inclinazione fisica abilitata: il piatto si muoverà al rilevamento
+          </div>
+        </div>
+      </button>
     </div>
 
     <!-- COMANDI DI PANIC PER LA DEMO -->
