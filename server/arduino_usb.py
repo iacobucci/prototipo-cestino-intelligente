@@ -2,6 +2,9 @@
 Arduino USB & Serial Communication Layer.
 Supports:
 1. PyUSB directly (talking to USB endpoints - ideal for rooted Termux on BlackBerry Key2)
+   - Auto-locates libusb-1.0.so on Android/Termux and Linux
+   - Handles USB CDC-ACM control requests (SET_LINE_CODING 115200, SET_CONTROL_LINE_STATE DTR/RTS)
+   - Interface claiming and kernel driver detachment
 2. PySerial (/dev/ttyACM* or /dev/ttyUSB*)
 3. Mock mode (fallback for offline host testing)
 """
@@ -9,8 +12,10 @@ Supports:
 import os
 import sys
 import time
+import glob
 import logging
 import threading
+import ctypes.util
 
 logger = logging.getLogger("ArduinoUSB")
 
@@ -18,9 +23,9 @@ logger = logging.getLogger("ArduinoUSB")
 KNOWN_USB_IDS = [
     # Arduino Uno R3 / Leonardo / Mega
     (0x2341, 0x0043), (0x2341, 0x0001), (0x2341, 0x8036), (0x2341, 0x0042),
-    # Arduino Nano / Uno clones (CH340 / CH341)
+    # Arduino Uno / Nano clones (CH340 / CH341)
     (0x1a86, 0x7523), (0x1a86, 0x5523),
-    # CP2102 / CP2104 (NodeMCU, ESP32, Cardputer)
+    # CP2102 / CP2104
     (0x10c4, 0xea60),
     # FTDI FT232R
     (0x0403, 0x6001),
@@ -29,6 +34,54 @@ KNOWN_USB_IDS = [
     # Espressif USB JTAG/serial (ESP32-S3 / Cardputer CDC)
     (0x303a, 0x1001), (0x303a, 0x0002)
 ]
+
+# Possible paths for libusb-1.0 on Termux, Android and standard Linux
+LIBUSB_CANDIDATE_PATHS = [
+    "/data/data/com.termux/files/usr/lib/libusb-1.0.so",
+    "/data/data/com.termux/files/usr/lib/libusb-1.0.so.0",
+    "/usr/lib/libusb-1.0.so",
+    "/usr/lib/libusb-1.0.so.0",
+    "/usr/lib64/libusb-1.0.so",
+    "/usr/lib/x86_64-linux-gnu/libusb-1.0.so",
+    "/usr/lib/aarch64-linux-gnu/libusb-1.0.so",
+    "/system/lib64/libusb.so",
+    "/system/lib/libusb.so",
+]
+
+
+def get_libusb_backend():
+    """
+    Finds and initializes libusb backend, especially for Termux on Android
+    where find_library('usb-1.0') fails because LD_LIBRARY_PATH isn't searched by ctypes.
+    """
+    try:
+        import usb.backend.libusb1
+    except ImportError:
+        logger.error("[-] Modulo pyusb (usb.backend.libusb1) non disponibile.")
+        return None
+
+    # 1. Try finding explicit library file in candidate paths
+    for path in LIBUSB_CANDIDATE_PATHS:
+        if os.path.exists(path):
+            try:
+                backend = usb.backend.libusb1.get_backend(find_library=lambda x, p=path: p)
+                if backend is not None:
+                    logger.info(f"[+] Backend libusb-1.0 caricato con successo da: {path}")
+                    return backend
+            except Exception as e:
+                logger.debug(f"Tentativo caricamento {path} fallito: {e}")
+
+    # 2. Check if LD_LIBRARY_PATH or ctypes find_library works
+    try:
+        backend = usb.backend.libusb1.get_backend()
+        if backend is not None:
+            logger.info("[+] Backend libusb-1.0 caricato tramite ctypes.util.find_library standard.")
+            return backend
+    except Exception as e:
+        logger.debug(f"Caricamento backend standard fallito: {e}")
+
+    logger.warning("[-] Impossibile caricare il backend libusb-1.0. Verifica che 'libusb' sia installato (pkg install libusb).")
+    return None
 
 
 class ArduinoController:
@@ -39,6 +92,8 @@ class ArduinoController:
         self.endpoint_out = None
         self.endpoint_in = None
         self.serial_conn = None
+        self.intf_comm = None
+        self.intf_data = None
         self.connected = False
         self.port_info = "None"
         self.last_status = "READY"
@@ -54,16 +109,16 @@ class ArduinoController:
                 self._init_mock()
                 return True
 
-            # 1. Try PyUSB first
+            # 1. Prova PyUSB (comunicazione diretta USB bulk/CDC)
             if self._try_connect_pyusb():
                 return True
 
-            # 2. Try PySerial second
+            # 2. Prova PySerial (/dev/ttyACM* o /dev/ttyUSB*)
             if self._try_connect_serial():
                 return True
 
-            # 3. Fallback to mock simulation so server stays alive and responsive
-            logger.warning("[!] Hardware not detected. Starting in SIMULATION (Mock) mode.")
+            # 3. Fallback a simulazione Mock se nessun hardware è raggiungibile
+            logger.warning("[!] Hardware non rilevato o non accessibile. Avvio in modalità SIMULATION (Mock).")
             self._init_mock()
             return False
 
@@ -71,94 +126,168 @@ class ArduinoController:
         try:
             import usb.core
             import usb.util
+        except ImportError:
+            logger.warning("[-] Libreria 'pyusb' non installata nel virtualenv.")
+            return False
 
-            logger.info("[*] Scanning for Arduino via PyUSB...")
-            dev = None
-            for vid, pid in KNOWN_USB_IDS:
-                found = usb.core.find(idVendor=vid, idProduct=pid)
+        backend = get_libusb_backend()
+        if backend is None:
+            logger.warning("[-] Nessun backend libusb disponibile per PyUSB.")
+            return False
+
+        logger.info("[*] Scansione dispositivi USB con PyUSB...")
+        dev = None
+
+        # 1. Ricerca tramite VendorID / ProductID noti
+        for vid, pid in KNOWN_USB_IDS:
+            try:
+                found = usb.core.find(backend=backend, idVendor=vid, idProduct=pid)
                 if found is not None:
                     dev = found
-                    logger.info(f"[+] Found USB device with VID: 0x{vid:04x}, PID: 0x{pid:04x}")
+                    logger.info(f"[+] Rilevato dispositivo Arduino compatibile: VID 0x{vid:04x}, PID 0x{pid:04x}")
                     break
+            except Exception as e:
+                logger.warning(f"Errore durante find(0x{vid:04x}:0x{pid:04x}): {e}")
 
-            if dev is None:
-                # Search for any CDC / Communications class device (bDeviceClass == 2)
-                dev = usb.core.find(bDeviceClass=2)
-                if dev is not None:
-                    logger.info(f"[+] Found generic CDC USB device VID: 0x{dev.idVendor:04x}, PID: 0x{dev.idProduct:04x}")
-
-            if dev is None:
-                return False
-
-            # On Linux/Android, detach kernel driver if active
+        # 2. Ricerca generica tra tutti i dispositivi USB
+        if dev is None:
             try:
-                if dev.is_kernel_driver_active(0):
-                    dev.detach_kernel_driver(0)
-            except Exception:
+                for d in usb.core.find(backend=backend, find_all=True):
+                    # Se è un dispositivo CDC ACM (bDeviceClass == 2) o vendor specifico
+                    if d.bDeviceClass == 2 or (d.idVendor in [0x2341, 0x1a86, 0x10c4, 0x0403]):
+                        dev = d
+                        logger.info(f"[+] Rilevato dispositivo CDC generico: VID 0x{d.idVendor:04x}, PID 0x{d.idProduct:04x}")
+                        break
+            except Exception as e:
+                logger.warning(f"Errore scansione generica USB: {e}")
+
+        if dev is None:
+            logger.info("[-] Nessun Arduino trovato sul bus USB.")
+            return False
+
+        logger.info(f"[+] Inizializzazione protocollo USB per dispositivo VID:0x{dev.idVendor:04x} PID:0x{dev.idProduct:04x}...")
+
+        try:
+            # Stacca driver del kernel se attivi (es. cdc-acm) su tutte le interfacce
+            for intf_num in range(4):
+                try:
+                    if dev.is_kernel_driver_active(intf_num):
+                        dev.detach_kernel_driver(intf_num)
+                        logger.info(f"[+] Driver kernel staccato per interfaccia {intf_num}.")
+                except Exception:
+                    pass
+
+            # Imposta configurazione USB attiva
+            try:
+                dev.set_configuration()
+            except usb.core.USBError:
+                # Spesso solleva 'Device or resource busy' se la config è già 1, ignorabile
                 pass
 
-            dev.set_configuration()
             cfg = dev.get_active_configuration()
-            intf = cfg[(0, 0)]
-
-            # Locate bulk OUT and IN endpoints
             ep_out = None
             ep_in = None
-            for ep in intf:
-                if usb.util.endpoint_direction(ep.bEndpointAddress) == usb.util.ENDPOINT_OUT:
-                    ep_out = ep
-                elif usb.util.endpoint_direction(ep.bEndpointAddress) == usb.util.ENDPOINT_IN:
-                    ep_in = ep
+            intf_comm_num = 0
+            intf_data_num = 1
+
+            # Ispezione interfacce e individuazione endpoint BULK
+            for intf in cfg:
+                bClass = intf.bInterfaceClass
+                bNum = intf.bInterfaceNumber
+
+                if bClass == 2: # CDC Communication
+                    intf_comm_num = bNum
+                elif bClass == 10 or bClass == 0xFF or bClass == 0: # CDC Data or Vendor
+                    intf_data_num = bNum
+
+                for ep in intf:
+                    ep_dir = usb.util.endpoint_direction(ep.bEndpointAddress)
+                    ep_type = usb.util.endpoint_type(ep.bmAttributes)
+
+                    if ep_type == usb.util.ENDPOINT_TYPE_BULK:
+                        if ep_dir == usb.util.ENDPOINT_OUT and ep_out is None:
+                            ep_out = ep
+                            intf_data_num = bNum
+                        elif ep_dir == usb.util.ENDPOINT_IN and ep_in is None:
+                            ep_in = ep
+
+            # Fallback se non trovati specificamente come BULK
+            if ep_out is None or ep_in is None:
+                for intf in cfg:
+                    for ep in intf:
+                        ep_dir = usb.util.endpoint_direction(ep.bEndpointAddress)
+                        if ep_dir == usb.util.ENDPOINT_OUT and ep_out is None:
+                            ep_out = ep
+                            intf_data_num = intf.bInterfaceNumber
+                        elif ep_dir == usb.util.ENDPOINT_IN and ep_in is None:
+                            ep_in = ep
 
             if ep_out is None:
-                # Try finding in other interfaces (e.g. data interface of CDC ACM)
-                for i in cfg:
-                    for ep in i:
-                        if usb.util.endpoint_direction(ep.bEndpointAddress) == usb.util.ENDPOINT_OUT and ep_out is None:
-                            ep_out = ep
-                        elif usb.util.endpoint_direction(ep.bEndpointAddress) == usb.util.ENDPOINT_IN and ep_in is None:
-                            ep_in = ep
+                logger.error("[-] Impossibile trovare endpoint OUT per scrittura USB.")
+                return False
+
+            # Claim interfaccia dati
+            try:
+                usb.util.claim_interface(dev, intf_data_num)
+                logger.info(f"[+] Interfaccia dati USB {intf_data_num} acquisita (Claimed).")
+            except Exception as e:
+                logger.warning(f"[!] Claim interfaccia {intf_data_num}: {e}")
+
+            # Configurazione CDC-ACM: SET_LINE_CODING (115200 8N1) e SET_CONTROL_LINE_STATE (DTR=1, RTS=1)
+            # Questo è indispensabile per far funzionare la seriale USB dell'Arduino Uno (ATmega16U2)
+            try:
+                # 115200 baud, 1 stop bit, no parity, 8 data bits
+                line_coding = (115200).to_bytes(4, byteorder='little') + bytes([0x00, 0x00, 0x08])
+                dev.ctrl_transfer(0x21, 0x20, 0, intf_comm_num, line_coding, timeout=1000)
+                # DTR (bit 0 = 1) e RTS (bit 1 = 1) -> 0x03
+                dev.ctrl_transfer(0x21, 0x22, 0x03, intf_comm_num, None, timeout=1000)
+                logger.info("[+] Line Coding CDC-ACM impostato (115200 baud, DTR/RTS abilitati).")
+            except Exception as e:
+                logger.debug(f"Control transfer CDC-ACM opzionale: {e}")
 
             self.device = dev
             self.endpoint_out = ep_out
             self.endpoint_in = ep_in
+            self.intf_comm = intf_comm_num
+            self.intf_data = intf_data_num
             self.backend = "pyusb"
             self.connected = True
-            self.port_info = f"PyUSB (VID:{dev.idVendor:04x}:PID:{dev.idProduct:04x})"
-            logger.info(f"[+] Connected to Arduino via {self.port_info}")
+            self.port_info = f"PyUSB (VID:0x{dev.idVendor:04x}:PID:0x{dev.idProduct:04x} EP:{hex(ep_out.bEndpointAddress)})"
+            logger.info(f"[+] Connessione stabilita con successo ad Arduino via {self.port_info}")
 
-            # Send ping
+            # Attendi 1.5s per eventuale reset DTR dell'ATmega328P
+            time.sleep(1.5)
+
+            # Invia PING iniziale
             self._write_raw(b"PING\n")
             return True
 
         except Exception as e:
-            logger.debug(f"PyUSB connection attempt failed: {e}")
+            logger.error(f"[-] Errore configurazione PyUSB: {e}", exc_info=True)
             return False
 
     def _try_connect_serial(self):
         try:
             import serial
-            import glob
-
-            # Candidates on Linux / Android Termux
             candidates = glob.glob("/dev/ttyACM*") + glob.glob("/dev/ttyUSB*") + glob.glob("/dev/tty.*")
             if not candidates:
+                logger.info("[-] Nessuna porta /dev/ttyACM* o /dev/ttyUSB* presente.")
                 return False
 
             port = candidates[0]
-            logger.info(f"[*] Trying serial port: {port}")
+            logger.info(f"[*] Tentativo di connessione seriale su: {port}")
             ser = serial.Serial(port, 115200, timeout=1.0)
-            time.sleep(1.5)  # Wait for Arduino DTR reset
+            time.sleep(1.5)
 
             self.serial_conn = ser
             self.backend = "serial"
             self.connected = True
             self.port_info = f"Serial ({port})"
-            logger.info(f"[+] Connected to Arduino via {self.port_info}")
+            logger.info(f"[+] Connesso ad Arduino via {self.port_info}")
             return True
 
         except Exception as e:
-            logger.debug(f"PySerial connection attempt failed: {e}")
+            logger.debug(f"Tentativo PySerial fallito: {e}")
             return False
 
     def _init_mock(self):
@@ -167,15 +296,14 @@ class ArduinoController:
         self.port_info = "Virtual Simulation (Mock Driver)"
         self.last_status = "READY"
         self.last_angle = 90
-        logger.info("[+] Virtual Arduino Mock initialized.")
+        logger.info("[+] Virtual Arduino Mock inizializzato.")
 
     def _write_raw(self, data: bytes):
         if self.backend == "pyusb":
             if self.endpoint_out:
                 self.endpoint_out.write(data, timeout=1000)
             elif self.device:
-                # Fallback to endpoint 1 or 2
-                self.device.write(1, data, 1000)
+                self.device.write(1, data, timeout=1000)
         elif self.backend == "serial":
             if self.serial_conn and self.serial_conn.is_open:
                 self.serial_conn.write(data)
@@ -184,24 +312,22 @@ class ArduinoController:
             pass
 
     def send_command(self, cmd_str: str) -> dict:
-        """
-        Sends a command ('PAPER', 'PLASTIC', 'RESET', 'PING', etc.)
-        Returns status dictionary.
-        """
         cmd_clean = cmd_str.strip().upper()
         with self.lock:
-            if not self.connected:
-                # Attempt reconnect
-                self.connect()
+            if not self.connected or self.backend == "mock":
+                # Se eravamo in mock, proviamo una riconnessione hardware veloce se disponibile
+                if not self.force_mock:
+                    if self._try_connect_pyusb() or self._try_connect_serial():
+                        logger.info("[+] Hardware rilevato durante il ciclo di comando!")
 
-            logger.info(f"[*] Sending command to Arduino: {cmd_clean}")
+            logger.info(f"[*] Invio comando ad Arduino: {cmd_clean}")
             self.last_action = cmd_clean
 
-            if cmd_clean == "PAPER":
-                self.last_angle = 40
+            if cmd_clean in ["PAPER", "CARTA"]:
+                self.last_angle = 20
                 self.last_status = "SORTING_PAPER"
-            elif cmd_clean == "PLASTIC":
-                self.last_angle = 140
+            elif cmd_clean in ["PLASTIC", "PLASTICA"]:
+                self.last_angle = 160
                 self.last_status = "SORTING_PLASTIC"
             elif cmd_clean in ["RESET", "CENTER"]:
                 self.last_angle = 90
@@ -214,7 +340,7 @@ class ArduinoController:
                 response = "OK"
                 if self.backend == "pyusb" and self.endpoint_in:
                     try:
-                        raw = self.endpoint_in.read(64, timeout=500)
+                        raw = self.endpoint_in.read(64, timeout=800)
                         response = bytes(raw).decode("utf-8", errors="ignore").strip()
                     except Exception:
                         pass
@@ -226,7 +352,6 @@ class ArduinoController:
                     except Exception:
                         pass
                 elif self.backend == "mock":
-                    # Simulate small mechanical delay in a background thread or return OK
                     response = f"OK:{cmd_clean}"
 
                 return {
@@ -239,7 +364,7 @@ class ArduinoController:
                 }
 
             except Exception as e:
-                logger.error(f"[-] Error writing command '{cmd_clean}': {e}")
+                logger.error(f"[-] Errore invio comando '{cmd_clean}': {e}")
                 self.connected = False
                 return {
                     "success": False,
