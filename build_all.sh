@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # ==============================================================================
 # Master Build & Pre-bundle Script - Cestino Intelligente (Host msi)
+# Gestito con Poetry, Vite e PlatformIO
 # ==============================================================================
 set -e
 
@@ -33,25 +34,33 @@ else
     echo "[!] Avviso: 'arduino-cli' non installato, verifica saltata."
 fi
 
-# 3. Compilazione Firmware Cardputer
-echo ""
-echo "[3/4] Compilazione firmware M5Stack Cardputer..."
-cd "$SCRIPT_DIR/cardputer"
-if [ -x "./build.sh" ]; then
-    ./build.sh
-    echo "[+] Firmware Cardputer pronto in: cardputer/.pio/build/m5stack-cardputer/firmware.bin"
+# 3. Compilazione Firmware Cardputer (se presente)
+if [ -d "$SCRIPT_DIR/cardputer" ]; then
+    echo ""
+    echo "[3/4] Compilazione firmware M5Stack Cardputer..."
+    cd "$SCRIPT_DIR/cardputer"
+    if [ -x "./build.sh" ]; then
+        ./build.sh
+        echo "[+] Firmware Cardputer pronto in: cardputer/.pio/build/m5stack-cardputer/firmware.bin"
+    fi
 fi
 
-# 4. Verifica Server Python
+# 4. Verifica Server Python (Poetry)
 echo ""
-echo "[4/4] Verifica componenti server Python..."
+echo "[4/4] Verifica componenti server Python gestiti da Poetry..."
 cd "$SCRIPT_DIR/server"
-python3 -c "import arduino_usb; print('[+] Modulo arduino_usb caricato correttamente')"
+if command -v poetry &> /dev/null; then
+    poetry run python -c "import arduino_usb; print('[+] Modulo arduino_usb caricato correttamente tramite Poetry')"
+else
+    python3 -c "import arduino_usb; print('[+] Modulo arduino_usb caricato correttamente')"
+fi
 
 echo ""
 echo "================================================================="
 echo "   TUTTI I COMPONENTI SONO PRONTI PER IL DEPLOY E LA DEMO!"
 echo "================================================================="
 echo "Per avviare il server in locale o su BlackBerry Key2:"
+echo "   cd server && poetry run python server.py"
+echo "   oppure:"
 echo "   cd server && ./run.sh"
 echo "================================================================="

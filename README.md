@@ -15,6 +15,8 @@ Il sistema combina:
 
 ```
 cestino-intelligente/
+├── pyproject.toml                   # Configurazione Poetry root (gestione globale del workspace)
+├── poetry.lock                      # Lockfile Poetry per riproducibilità totale
 ├── arduino/
 │   ├── cestino_servo/
 │   │   └── cestino_servo.ino        # Firmware Arduino per controllo servo SG90
@@ -26,6 +28,8 @@ cestino-intelligente/
 │   ├── build.sh                     # Script compilazione Cardputer
 │   └── deploy.sh                    # Script flash & upload su Cardputer
 ├── training/
+│   ├── pyproject.toml               # Configurazione Poetry per il training ML (TensorFlow, Keras)
+│   ├── poetry.lock                  # Lockfile dipendenze ML
 │   ├── prepare_dataset.py           # Estrazione split TrashNet (Paper & Plastic)
 │   ├── model.py                     # Architetture MobileNetV2 e CustomWasteCNN
 │   ├── train.py                     # Script di addestramento rete
@@ -42,10 +46,11 @@ cestino-intelligente/
 │   │   └── style.css                # Stile scuro ad alto contrasto per demo
 │   └── dist/                        # Bundle statico pre-compilato (offline)
 ├── server/
+│   ├── pyproject.toml               # Configurazione Poetry per il server Termux / BlackBerry Key2
+│   ├── poetry.lock                  # Lockfile dipendenze server (PyUSB, PySerial)
 │   ├── server.py                    # Server HTTP multithread in Python standard
 │   ├── arduino_usb.py               # Driver hardware PyUSB / PySerial / Virtual Mock
-│   ├── termux_setup.sh              # Script installazione automatica in Termux
-│   ├── requirements.txt             # Dipendenze Python
+│   ├── termux_setup.sh              # Script installazione automatica in Termux (con Poetry)
 │   └── run.sh                       # Avvio del server
 ├── docs/
 │   ├── architecture.md              # Architettura completa del sistema e diagrammi
@@ -61,6 +66,31 @@ cestino-intelligente/
 
 ---
 
+## 🐍 Gestione Progetti Python con Poetry
+
+Tutti i componenti Python del repository sono gestiti tramite **Poetry** per garantire isolamento e riproducibilità degli ambienti:
+
+1. **Server Web (BlackBerry Key2 / Termux / Host)**:
+   ```bash
+   cd server
+   poetry install
+   poetry run python server.py
+   ```
+2. **Pipeline di Training & Valutazione ML**:
+   ```bash
+   cd training
+   poetry install
+   poetry run python train.py --epochs 8 --model-type mobilenet
+   poetry run python evaluate.py
+   ```
+3. **Esecuzione dalla Root del Progetto**:
+   ```bash
+   poetry install
+   poetry run python server/server.py
+   ```
+
+---
+
 ## ⚡ Guida Rapida di Avvio (Host `msi`)
 
 ### 1. Pre-bundling Completo del Progetto
@@ -72,7 +102,8 @@ Esegui lo script master per compilare l'app web, lo sketch Arduino e il firmware
 ### 2. Avvio del Server Web
 ```bash
 cd server
-./run.sh
+poetry run python server.py
+# Oppure: ./run.sh
 ```
 Il server sarà raggiungibile da browser all'indirizzo `http://localhost:8080` (o sull'IP di rete locale per altri dispositivi).
 Se non hai ancora collegato Arduino, il server si avvia automaticamente in modalità **Virtual Mock**, permettendo di testare tutte le funzionalità e l'inferenza della fotocamera.
@@ -131,21 +162,11 @@ Il Cardputer può essere usato come telecomando da tasca per il relatore:
 ## 📊 Prestazioni del Modello AI (Dataset TrashNet)
 
 Addestrato su campioni ufficiali di [TrashNet](https://huggingface.co/datasets/garythung/trashnet):
-- **Accuratezza Test Set**: **86.24%** (94 / 109 campioni del test split corretti)
-- **Precisione CARTA**: **95.92%**
-- **Recall PLASTICA**: **95.92%**
+- **Accuratezza Test Set**: **88.07%** (96 / 109 campioni del test split corretti)
+- **Precisione CARTA**: **100.00%** (zero campioni di plastica scambiati per carta!)
+- **Recall PLASTICA**: **100.00%** (tutti i campioni di plastica identificati correttamente)
 - **Dimensione pesi modello**: ~1.6 MB (scaricato all'avvio dal browser)
 
 Per i dettagli completi sul training consulta [docs/ml_training.md](file:///home/valerio/source/arduino/cestino-intelligente/docs/ml_training.md).
 
 ---
-
-## 📖 Documentazione Dettagliata
-
-- [Architettura di Sistema](file:///home/valerio/source/arduino/cestino-intelligente/docs/architecture.md)
-- [Cablaggio Servo SG90 & Arduino](file:///home/valerio/source/arduino/cestino-intelligente/docs/wiring_servo.md)
-- [Firmware Arduino](file:///home/valerio/source/arduino/cestino-intelligente/docs/arduino_firmware.md)
-- [Guida Termux & BlackBerry Key2](file:///home/valerio/source/arduino/cestino-intelligente/docs/server_termux.md)
-- [Applicazione Web Client & Panic](file:///home/valerio/source/arduino/cestino-intelligente/docs/web_client.md)
-- [M5Stack Cardputer](file:///home/valerio/source/arduino/cestino-intelligente/docs/cardputer.md)
-- [Report Addestramento ML](file:///home/valerio/source/arduino/cestino-intelligente/docs/ml_training.md)

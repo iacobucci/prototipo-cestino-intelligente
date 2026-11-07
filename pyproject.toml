@@ -1,0 +1,20 @@
+[project]
+name = "cestino-intelligente"
+version = "1.0.0"
+description = "Progetto Cestino Intelligente - AI Waste Sorting System"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "pyusb>=1.2.1",
+    "pyserial>=3.5",
+]
+
+[project.scripts]
+cestino-server = "server.server:main"
+
+[build-system]
+requires = ["poetry-core>=2.0.0"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.poetry]
+package-mode = false

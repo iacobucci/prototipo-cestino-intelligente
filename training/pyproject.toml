@@ -1,0 +1,18 @@
+[project]
+name = "cestino-training"
+version = "1.0.0"
+description = "Machine Learning training and export pipeline for Cestino Intelligente"
+readme = "README.md"
+requires-python = ">=3.10, <3.13"
+dependencies = [
+    "tensorflow>=2.16.0",
+    "numpy>=1.26.0",
+    "pillow>=10.0.0",
+]
+
+[build-system]
+requires = ["poetry-core>=2.0.0"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.poetry]
+package-mode = false
