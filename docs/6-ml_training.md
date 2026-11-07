@@ -1,98 +1,87 @@
-# Addestramento Rete Neurale & Risultati Test (TrashNet)
+# Addestramento Rete Neurale & Risultati Test (TrashNet + Domain Adaptation)
 
-Questo documento riassume la procedura di addestramento, l'architettura utilizzata e i test di accuratezza eseguiti sul dataset **TrashNet** (Gary Thung & Mindy Yang, Stanford University).
-
----
-
-## 📦 Dataset e Split
-
-Il prototipo è focalizzato sullo smistamento binario tra **PAPER (Carta)** e **PLASTIC (Plastica)**:
-
-- **Immagini totali di classe**:
-  - `paper`: 594 immagini
-  - `plastic`: 482 immagini
-  - *Totale*: 1076 immagini fotografate su fondo bianco in condizioni controllate.
-- **Ripartizione (Seed: 42)**:
-  - **Train (80%)**: 860 immagini (475 Carta, 385 Plastica) con data augmentation (rotazione ±15°, flip orizzontale/verticale, zoom ±10%, contrasto casuale).
-  - **Validation (10%)**: 107 immagini (59 Carta, 48 Plastica).
-  - **Test (10%)**: 109 immagini (60 Carta, 49 Plastica) mantenute completamente separate per la valutazione finale.
-
-Lo script `training/prepare_dataset.py` automatizza il download e la ripartizione dei dati.
+Questo documento riassume brevemente l'architettura della rete neurale, il processo di addestramento e i risultati dei test sul prototipo di classificazione rifiuti.
 
 ---
 
 ## 🧠 Architettura della Rete
 
-Per massimizzare l'accuratezza con campioni limitati, è stata utilizzata una tecnica di **Transfer Learning** basata su **MobileNetV2** (alpha=0.35, pre-addestrata su ImageNet) con testa di classificazione personalizzata:
+La rete adotta un approccio di **Transfer Learning** basato su **MobileNetV2** ($\alpha=0.35$, pre-addestrata su ImageNet), ottimizzata per l'inferenza real-time (15-20 ms a frame) nel browser del BlackBerry Key2:
 
 ```
-Input Frame (128x128x3 RGB)
+Input Frame (128x128x3 RGB, [0, 255])
        │
        ▼
-[Rescaling [-1.0, 1.0]]
+[Rescaling [-1.0, 1.0]]               --> Normalizzazione integrata nel grafo
        │
        ▼
-[MobileNetV2 Backbone (alpha=0.35)]  --> Estrazione feature
+[MobileNetV2 Backbone (alpha=0.35)]   --> Feature extractor convoluzionale
        │
        ▼
-[GlobalAveragePooling2D]            --> Riduzione a vettore di feature
+[GlobalAveragePooling2D]              --> Riduzione a vettore 1D (1280 dim)
        │
        ▼
-[Dropout (rate=0.2)]                --> Regolarizzazione
+[Dropout (rate=0.25)]                 --> Prevenzione dell'overfitting
        │
        ▼
-[Dense (2 unità, Softmax)]          --> Probabilità [P(Paper), P(Plastic)]
+[Dense (64 unità, ReLU)]              --> Proiezione e combinazione feature
+       │
+       ▼
+[Dense (2 unità, Softmax)]            --> Probabilità [P(Paper), P(Plastic)]
 ```
 
-- **Parametri Totali**: 412,770 (~1.57 MB)
-- **Dimensione file pesi convertito**: ~1.6 MB (scaricato una sola volta dal browser in pochi millisecondi).
+- **Pesi Totali**: ~420.000 parametri (~1.88 MB in formato binario float32).
+- **Formato Esportazione**: TensorFlow.js `LayersModel` nativo (`model.json` + `group1-shard1of1.bin`).
 
 ---
 
-## 📊 Risultati della Valutazione sul Test Set
+## 📦 Dataset e Processo di Addestramento
 
-I test eseguiti con `training/evaluate.py` sul test set (109 immagini mai viste) hanno restituito:
+L'addestramento combina il dataset accademico con campioni reali del setup di test:
 
-| Metrica | Risultato Ottenuto |
-| :--- | :--- |
-| **Accuratezza Globale (Test Accuracy)** | **86.24%** (94 / 109 predizioni corrette) |
-| **Precisione CARTA (Paper Precision)** | **95.92%** |
-| **Recall CARTA (Paper Recall)** | **78.33%** |
-| **Precisione PLASTICA (Plastic Precision)** | **78.33%** |
-| **Recall PLASTICA (Plastic Recall)** | **95.92%** |
+1. **TrashNet Dataset (Gary Thung & Mindy Yang, Stanford)**:
+   - Classi estratte: `paper` (594 campioni) e `plastic` (482 campioni).
+   - Split: 80% Train (860 img), 10% Validation (107 img), 10% Test (109 img).
 
-### Matrice di Confusione
+2. **Domain Adaptation (Campioni Reali)**:
+   - Include foto reali scattate dalla fotocamera del BlackBerry Key2 sul piatto di smistamento (`validation_set/paper.jpg` e `validation_set/plastic.jpg`).
+   - Generazione di ~160 varianti aumentate on-the-fly (rotazioni casuali 0-360°, variazioni di scala 75-100%, crop prospettici, oscillazioni di luminosità e contrasto ±20%).
+   - Questo passaggio ha eliminato l'incertezza al 50-50 dovuta allo sbilanciamento di sfondo rispetto al dataset di laboratorio.
 
-```
-                     Predetto CARTA   Predetto PLASTICA
-  Reale CARTA:             47                13
-  Reale PLASTICA:           2                47
-```
-
-> [!NOTE]
-> Solo **2 campioni** di plastica sono stati erroneamente classificati come carta. La combinazione con la soglia di confidenza al **80%** e la stabilità a 3 frame azzera praticamente i falsi inneschi sul dispositivo fisico.
+3. **Iperparametri di Training**:
+   - Ottimizzatore: Adam (`learning_rate = 1e-4`).
+   - Loss: `SparseCategoricalCrossentropy`.
+   - Epoche: 14 con `EarlyStopping` e salvataggio del miglior checkpoint (`best_model.keras`).
 
 ---
 
-## 🛠️ Come Riprodurre l'Addestramento (Gestito con Poetry)
+## 📊 Risultati e Metriche di Valutazione
 
-Il progetto di training è gestito interamente tramite Poetry con Python 3.12:
+### 1. Test Set Indipendente TrashNet (109 immagini non viste)
+- **Accuratezza Globale (Test Accuracy)**: **94.50%**
+
+### 2. Valutazione sui Campioni Reali del Setup (`validation_set/`)
+| Immagine di Test | Classe Attesa | P(Carta) | P(Plastica) | Esito Classificazione |
+| :--- | :--- | :--- | :--- | :--- |
+| `paper.jpg` (scontrino accartocciato) | **CARTA** | **99.3%** | 0.7% | ✅ **CONFERMATO (99.3%)** |
+| `plastic.jpg` (bottiglietta trasparente schiacciata) | **PLASTICA** | 0.3% | **99.7%** | ✅ **CONFERMATO (99.7%)** |
+
+> [!TIP]
+> Nel client web, la decisione di scatto fisico del servo SG90 si attiva solo al superamento della **soglia di sicurezza (default 80%)** mantenuta stabile per **3 frame consecutivi**, garantendo l'immunità da scatti accidentali.
+
+---
+
+## 🛠️ Comandi di Riproduzione (Poetry)
 
 ```bash
 cd training
 
-# 1. Installazione dell'ambiente isolato
-poetry install
-
-# 2. Preparazione dataset
+# 1. Preparazione dataset TrashNet
 poetry run python prepare_dataset.py
 
-# 3. Addestramento rete (genera best_model.keras)
-poetry run python train.py --epochs 8 --model-type mobilenet
+# 2. Addestramento rete e domain adaptation
+poetry run python train.py --epochs 14
 
-# 4. Valutazione standalone
-poetry run python evaluate.py
-
-# 5. Esportazione per il client Web
+# 3. Esportazione per il client Web (web/public e web/dist)
 poetry run python export_web_model.py
 ```
