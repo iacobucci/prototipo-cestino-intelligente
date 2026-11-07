@@ -1,5 +1,5 @@
 """
-Model definitions for Waste Classification (Paper vs Plastic).
+Model definitions for Waste Classification (Paper vs Plastic vs Empty).
 Supports:
 1. CustomWasteCNN: Fast, lightweight 4-stage convolutional neural network.
 2. MobileNetV2Transfer: MobileNetV2 transfer learning model for maximum accuracy.
@@ -10,7 +10,7 @@ from tensorflow import keras
 from tensorflow.keras import layers
 
 
-def build_custom_cnn(input_shape=(128, 128, 3), num_classes=2, dropout_rate=0.3):
+def build_custom_cnn(input_shape=(128, 128, 3), num_classes=3, dropout_rate=0.3):
     """
     Compact Convolutional Network designed for low latency client-side inference.
     """
@@ -46,13 +46,13 @@ def build_custom_cnn(input_shape=(128, 128, 3), num_classes=2, dropout_rate=0.3)
     x = layers.Dense(64, activation="relu", name="fc1")(x)
     outputs = layers.Dense(num_classes, activation="softmax", name="output_probabilities")(x)
 
-    model = keras.Model(inputs=inputs, outputs=outputs, name="WasteCNN_PaperPlastic")
+    model = keras.Model(inputs=inputs, outputs=outputs, name="WasteCNN_PaperPlasticEmpty")
     return model
 
 
-def build_mobilenetv2_model(input_shape=(128, 128, 3), num_classes=2, dropout_rate=0.2):
+def build_mobilenetv2_model(input_shape=(128, 128, 3), num_classes=3, dropout_rate=0.2):
     """
-    MobileNetV2 feature extractor fine-tuned for Paper vs Plastic.
+    MobileNetV2 feature extractor fine-tuned for Paper vs Plastic vs Empty.
     """
     inputs = keras.Input(shape=input_shape, name="input_image")
     # MobileNetV2 expects [-1, 1]
@@ -72,5 +72,5 @@ def build_mobilenetv2_model(input_shape=(128, 128, 3), num_classes=2, dropout_ra
         x = layers.Dropout(dropout_rate, name="dropout")(x)
     outputs = layers.Dense(num_classes, activation="softmax", name="output_probabilities")(x)
 
-    model = keras.Model(inputs=inputs, outputs=outputs, name="MobileNetV2_PaperPlastic")
+    model = keras.Model(inputs=inputs, outputs=outputs, name="MobileNetV2_PaperPlasticEmpty")
     return model

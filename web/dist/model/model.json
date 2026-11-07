@@ -2,7 +2,7 @@
   "modelTopology": {
     "class_name": "Functional",
     "config": {
-      "name": "MobileNetV2_PaperPlastic",
+      "name": "MobileNetV2_PaperPlasticEmpty",
       "trainable": true,
       "layers": [
         {
@@ -8709,7 +8709,7 @@
             "name": "output_probabilities",
             "trainable": true,
             "dtype": "float32",
-            "units": 2,
+            "units": 3,
             "activation": "softmax",
             "use_bias": true,
             "kernel_initializer": {
@@ -10774,14 +10774,14 @@
           "name": "output_probabilities/kernel",
           "shape": [
             64,
-            2
+            3
           ],
           "dtype": "float32"
         },
         {
           "name": "output_probabilities/bias",
           "shape": [
-            2
+            3
           ],
           "dtype": "float32"
         }

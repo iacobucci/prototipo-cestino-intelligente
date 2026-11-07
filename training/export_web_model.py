@@ -22,7 +22,7 @@ BASE_DIR = Path(__file__).resolve().parent
 PROJECT_ROOT = BASE_DIR.parent
 WEB_PUBLIC_MODEL = PROJECT_ROOT / "web" / "public" / "model"
 WEB_DIST_MODEL = PROJECT_ROOT / "web" / "dist" / "model"
-CLASSES = ["paper", "plastic"]
+CLASSES = ["paper", "plastic", "empty"]
 
 
 def export_model_for_web(model_path: Path, output_dir: Path):

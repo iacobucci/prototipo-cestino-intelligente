@@ -23,14 +23,19 @@ BASE_DIR = Path(__file__).resolve().parent
 PROJECT_ROOT = BASE_DIR.parent
 DATA_DIR = BASE_DIR / "data" / "split"
 VAL_SET_DIR = PROJECT_ROOT / "validation_set"
-CLASSES = ["paper", "plastic"]
+CLASSES = ["paper", "plastic", "empty"]
 
 
 def get_validation_augmented_samples(count_per_class=80, target_size=(128, 128)):
     """Generate diverse augmented samples from real validation images."""
     data = []
     labels = []
-    for cls_idx, fname in enumerate(["paper.jpg", "plastic.jpg"]):
+    samples = [
+        ("paper.jpg", 0),
+        ("plastic.jpg", 1),
+        ("empty.jpg", 2)
+    ]
+    for fname, cls_idx in samples:
         fpath = VAL_SET_DIR / fname
         if not fpath.exists():
             continue
@@ -61,7 +66,7 @@ def get_validation_augmented_samples(count_per_class=80, target_size=(128, 128))
     return np.array(data, dtype=np.float32), np.array(labels, dtype=np.int32)
 
 
-def build_mobilenet_model(input_shape=(128, 128, 3), num_classes=2):
+def build_mobilenet_model(input_shape=(128, 128, 3), num_classes=3):
     inputs = keras.Input(shape=input_shape, name="input_1")
     # MobileNetV2 normalization: scale [0, 255] to [-1, 1]
     x = layers.Rescaling(scale=1.0 / 127.5, offset=-1.0, name="rescaling_mobilenet")(inputs)
@@ -80,7 +85,7 @@ def build_mobilenet_model(input_shape=(128, 128, 3), num_classes=2):
     x = layers.Dense(64, activation="relu", name="fc1")(x)
     outputs = layers.Dense(num_classes, activation="softmax", name="output_probabilities")(x)
 
-    model = keras.Model(inputs=inputs, outputs=outputs, name="MobileNetV2_PaperPlastic")
+    model = keras.Model(inputs=inputs, outputs=outputs, name="MobileNetV2_PaperPlasticEmpty")
     return model
 
 
@@ -144,7 +149,7 @@ def main():
 
     val_ds = val_ds.prefetch(tf.data.AUTOTUNE)
 
-    model = build_mobilenet_model((args.img_size, args.img_size, 3), num_classes=2)
+    model = build_mobilenet_model((args.img_size, args.img_size, 3), num_classes=len(CLASSES))
     model.compile(
         optimizer=keras.optimizers.Adam(learning_rate=1e-4),
         loss="sparse_categorical_crossentropy",
@@ -176,7 +181,7 @@ def main():
     acc = float(np.mean(np.array(y_true) == np.array(y_pred)) * 100.0)
 
     val_predictions = {}
-    for name, expected in [("paper.jpg", "paper"), ("plastic.jpg", "plastic")]:
+    for name, expected in [("paper.jpg", "paper"), ("plastic.jpg", "plastic"), ("empty.jpg", "empty")]:
         fpath = VAL_SET_DIR / name
         if fpath.exists():
             img = Image.open(fpath)
@@ -190,6 +195,7 @@ def main():
             val_predictions[name] = {
                 "paper": float(prob[0]),
                 "plastic": float(prob[1]),
+                "empty": float(prob[2]),
                 "predicted": CLASSES[int(np.argmax(prob))]
             }
 

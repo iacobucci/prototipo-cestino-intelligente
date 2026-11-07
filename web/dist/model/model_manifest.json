@@ -7,9 +7,10 @@
   ],
   "classes": [
     "paper",
-    "plastic"
+    "plastic",
+    "empty"
   ],
-  "total_weights_bytes": 1969288,
+  "total_weights_bytes": 1969548,
   "weights": [
     {
       "name": "Conv1/kernel",
@@ -2793,21 +2794,21 @@
       "index": 262,
       "shape": [
         64,
-        2
+        3
       ],
       "dtype": "float32",
       "byte_offset": 1968768,
-      "byte_length": 512
+      "byte_length": 768
     },
     {
       "name": "output_probabilities/bias",
       "index": 263,
       "shape": [
-        2
+        3
       ],
       "dtype": "float32",
-      "byte_offset": 1969280,
-      "byte_length": 8
+      "byte_offset": 1969536,
+      "byte_length": 12
     }
   ]
 }

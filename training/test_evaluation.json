@@ -1,27 +1,23 @@
 {
-  "accuracy": 78.9,
-  "total_test_samples": 109,
-  "correct_predictions": 86,
-  "confusion_matrix": [
-    [
-      43,
-      17
-    ],
-    [
-      6,
-      43
-    ]
-  ],
-  "classes": [
-    "paper",
-    "plastic"
-  ],
-  "paper": {
-    "precision": 87.76,
-    "recall": 71.67
-  },
-  "plastic": {
-    "precision": 71.67,
-    "recall": 87.76
+  "accuracy": 96.75,
+  "validation_samples_eval": {
+    "paper.jpg": {
+      "paper": 0.9991069436073303,
+      "plastic": 0.0008175137336365879,
+      "empty": 7.554265903308988e-05,
+      "predicted": "paper"
+    },
+    "plastic.jpg": {
+      "paper": 0.0010715987300500274,
+      "plastic": 0.9989138841629028,
+      "empty": 1.4556227142747957e-05,
+      "predicted": "plastic"
+    },
+    "empty.jpg": {
+      "paper": 7.867693057050928e-06,
+      "plastic": 5.8856745454249904e-05,
+      "empty": 0.9999332427978516,
+      "predicted": "empty"
+    }
   }
 }

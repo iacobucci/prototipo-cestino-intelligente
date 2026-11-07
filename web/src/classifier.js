@@ -10,7 +10,7 @@
 
 import * as tf from '@tensorflow/tfjs';
 
-export const CLASSES = ['paper', 'plastic'];
+export const CLASSES = ['paper', 'plastic', 'empty'];
 
 export class WasteClassifier {
   constructor(options = {}) {
@@ -87,7 +87,7 @@ export class WasteClassifier {
 
       model.add(tf.layers.globalAveragePooling2d({}));
       model.add(tf.layers.dense({ units: 64, activation: 'relu', name: 'fc1' }));
-      model.add(tf.layers.dense({ units: 2, activation: 'softmax', name: 'out' }));
+      model.add(tf.layers.dense({ units: 3, activation: 'softmax', name: 'out' }));
 
       // Map weight byte slices according to Sequential model order in TFJS:
       // Trainable weights: conv1 (0,1), bn1 (2,3), conv2 (6,7), bn2 (8,9), conv3 (12,13), bn3 (14,15), conv4 (18,19), bn4 (20,21), fc1 (24,25), out (26,27)
@@ -159,10 +159,19 @@ export class WasteClassifier {
 
     const paperScore = Number(result[0]);
     const plasticScore = Number(result[1]);
+    const emptyScore = Number(result[2]);
 
-    const isPaperDominant = paperScore >= plasticScore;
-    const maxScore = isPaperDominant ? paperScore : plasticScore;
-    const detectedClass = isPaperDominant ? 'paper' : 'plastic';
+    let detectedClass = 'empty';
+    let maxScore = emptyScore;
+
+    if (paperScore > maxScore) {
+      detectedClass = 'paper';
+      maxScore = paperScore;
+    }
+    if (plasticScore > maxScore) {
+      detectedClass = 'plastic';
+      maxScore = plasticScore;
+    }
 
     let state = 'ANALYZING';
     let shouldTrigger = false;
@@ -176,8 +185,14 @@ export class WasteClassifier {
       state = 'UNCERTAIN';
       this.stableFrames = 0;
       this.candidateClass = null;
+    } else if (detectedClass === 'empty') {
+      // Plate is empty -> reset candidate and DO NOT DROP!
+      state = 'EMPTY';
+      shouldTrigger = false;
+      this.stableFrames = 0;
+      this.candidateClass = null;
     } else {
-      // Confident prediction
+      // Confident waste prediction ('paper' or 'plastic')
       if (this.candidateClass === detectedClass) {
         this.stableFrames++;
       } else {
@@ -199,6 +214,7 @@ export class WasteClassifier {
       classes: CLASSES,
       paperScore,
       plasticScore,
+      emptyScore,
       detectedClass,
       maxScore,
       threshold: this.confidenceThreshold,

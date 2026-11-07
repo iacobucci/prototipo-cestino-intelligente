@@ -28,7 +28,7 @@ echo ""
 echo "[2/4] Verifica compilazione sketch Arduino..."
 cd "$SCRIPT_DIR"
 if command -v arduino-cli &> /dev/null; then
-    arduino-cli compile --fqbn arduino:avr:uno arduino/cestino_servo/
+    arduino-cli compile --fqbn arduino:avr:uno --libraries arduino/libraries arduino/cestino_servo/
     echo "[+] Sketch Arduino compilato con successo!"
 else
     echo "[!] Avviso: 'arduino-cli' non installato, verifica saltata."

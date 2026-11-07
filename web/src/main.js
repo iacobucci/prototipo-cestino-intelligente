@@ -25,8 +25,10 @@ const btnPanicReset = document.getElementById('btnPanicReset');
 const statusBadgeEl = document.getElementById('statusBadge');
 const paperBarEl = document.getElementById('barPaper');
 const plasticBarEl = document.getElementById('barPlastic');
+const emptyBarEl = document.getElementById('barEmpty');
 const paperValEl = document.getElementById('valPaper');
 const plasticValEl = document.getElementById('valPlastic');
+const emptyValEl = document.getElementById('valEmpty');
 
 const thresholdSlider = document.getElementById('sliderThreshold');
 const thresholdValEl = document.getElementById('valThreshold');
@@ -274,8 +276,9 @@ async function runInferenceLoop() {
 
       if (result) {
         // Update Confidence Bars
-        const pPaper = Math.round(result.paperScore * 100);
-        const pPlastic = Math.round(result.plasticScore * 100);
+        const pPaper = Math.round((result.paperScore || 0) * 100);
+        const pPlastic = Math.round((result.plasticScore || 0) * 100);
+        const pEmpty = Math.round((result.emptyScore || 0) * 100);
 
         paperBarEl.style.width = `${pPaper}%`;
         paperValEl.textContent = `${pPaper}%`;
@@ -283,10 +286,16 @@ async function runInferenceLoop() {
         plasticBarEl.style.width = `${pPlastic}%`;
         plasticValEl.textContent = `${pPlastic}%`;
 
+        emptyBarEl.style.width = `${pEmpty}%`;
+        emptyValEl.textContent = `${pEmpty}%`;
+
         // Update Status Badge
         if (result.inCooldown) {
           statusBadgeEl.className = 'state-badge badge-cooldown';
           statusBadgeEl.textContent = '⏳ SCARICO IN CORSO / ATTESA PIATTO...';
+        } else if (result.state === 'EMPTY') {
+          statusBadgeEl.className = 'state-badge badge-empty';
+          statusBadgeEl.textContent = '🍽️ PIATTO VUOTO - In attesa di rifiuto...';
         } else if (result.state === 'UNCERTAIN') {
           statusBadgeEl.className = 'state-badge badge-uncertain';
           statusBadgeEl.textContent = `⚠️ INCERTO (< ${Math.round(result.threshold * 100)}%) - NESSUNA AZIONE`;
