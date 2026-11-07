@@ -1,0 +1,21 @@
+# Node / Web
+web/node_modules/
+.npm/
+
+# PlatformIO / Build artifacts
+cardputer/.pio/libdeps/
+cardputer/.pio/build/
+arduino/cestino_servo/build/
+
+# Python
+__pycache__/
+*.pyc
+training/data/raw/
+training/data/split/
+training/export/
+training/best_model.keras
+
+# OS / Editor
+.DS_Store
+*.swp
+*~

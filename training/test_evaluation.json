@@ -1,0 +1,27 @@
+{
+  "accuracy": 86.24,
+  "total_test_samples": 109,
+  "correct_predictions": 94,
+  "confusion_matrix": [
+    [
+      47,
+      13
+    ],
+    [
+      2,
+      47
+    ]
+  ],
+  "classes": [
+    "paper",
+    "plastic"
+  ],
+  "paper": {
+    "precision": 95.92,
+    "recall": 78.33
+  },
+  "plastic": {
+    "precision": 78.33,
+    "recall": 95.92
+  }
+}

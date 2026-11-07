@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Cestino Intelligente - AI Sorting & Demo Console</title>
+  <script type="module" crossorigin src="./assets/index-_wUwrBcX.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/tfjs-D6N39pgu.js">
+  <link rel="stylesheet" crossorigin href="./assets/index-BWfxjJ_R.css">
+</head>
+<body>
+  <header>
+    <div>
+      <h1>♻️ CESTINO INTELLIGENTE</h1>
+    </div>
+    <div class="system-status">
+      <span id="arduinoStatus" class="status-pill status-offline">In attesa Arduino...</span>
+    </div>
+  </header>
+
+  <main>
+    <!-- Viewport Fotocamera -->
+    <div class="camera-card">
+      <video id="cameraFeed" playsinline autoplay muted></video>
+      <div class="reticle-overlay">
+        <div class="reticle-circle"></div>
+      </div>
+      <div class="camera-controls">
+        <button id="btnSwitchCam" class="btn-icon">📷 Cambia Cam</button>
+        <button id="btnToggleAi" class="btn-icon">⏸️ Sospendi AI</button>
+      </div>
+    </div>
+
+    <!-- Badge Stato Riconoscimento -->
+    <div class="state-banner">
+      <span id="statusBadge" class="state-badge badge-ready">Inizializzazione Modello AI...</span>
+    </div>
+
+    <!-- Metriche e Barre di Confidenza -->
+    <div class="metrics-card">
+      <!-- Carta -->
+      <div class="metric-row">
+        <div class="metric-header">
+          <span>📄 CARTA (PAPER)</span>
+          <span id="valPaper">0%</span>
+        </div>
+        <div class="progress-track">
+          <div id="barPaper" class="progress-fill fill-paper"></div>
+        </div>
+      </div>
+
+      <!-- Plastica -->
+      <div class="metric-row">
+        <div class="metric-header">
+          <span>🧴 PLASTICA (PLASTIC)</span>
+          <span id="valPlastic">0%</span>
+        </div>
+        <div class="progress-track">
+          <div id="barPlastic" class="progress-fill fill-plastic"></div>
+        </div>
+      </div>
+
+      <!-- Soglia di Confidenza -->
+      <div class="slider-row">
+        <label for="sliderThreshold">Soglia Minima di Sicurezza:</label>
+        <input type="range" id="sliderThreshold" min="60" max="95" value="80" />
+        <span id="valThreshold">80%</span>
+      </div>
+
+      <div class="slider-row">
+        <span>Angolo Servo Piatto:</span>
+        <strong id="servoAngle">90° (Orizzontale)</strong>
+      </div>
+    </div>
+
+    <!-- COMANDI DI PANIC PER LA DEMO -->
+    <div class="panic-section">
+      <div class="panic-title">
+        <span>🚨 Comandi Rapidi di Panic (Override Manuale)</span>
+      </div>
+      <div class="panic-grid">
+        <button id="btnPanicPaper" class="btn-panic btn-paper">
+          <span>📄 SCARTA CARTA</span>
+          <small>Inclina Sinistra (40°)</small>
+        </button>
+        <button id="btnPanicPlastic" class="btn-panic btn-plastic">
+          <span>🧴 SCARTA PLASTICA</span>
+          <small>Inclina Destra (140°)</small>
+        </button>
+        <button id="btnPanicReset" class="btn-panic btn-reset">
+          <span>🔄 CENTRA PIATTO (90°)</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Console di Log Eventi -->
+    <div id="logConsole" class="log-card">
+      <div class="log-line log-info">Pronto. Inquadra il rifiuto posizionato sul piatto.</div>
+    </div>
+  </main>
+
+</body>
+</html>

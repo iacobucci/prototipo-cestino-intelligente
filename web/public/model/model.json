@@ -1,0 +1,2005 @@
+{
+  "format": "layers-model",
+  "generatedBy": "TensorFlow 2.x / Keras",
+  "convertedBy": "CestinoIntelligente Web Exporter",
+  "weightsManifest": [
+    {
+      "paths": [
+        "group1-shard1of1.bin"
+      ],
+      "weights": [
+        {
+          "name": "kernel",
+          "shape": [
+            3,
+            3,
+            3,
+            16
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "gamma",
+          "shape": [
+            16
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "beta",
+          "shape": [
+            16
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "moving_mean",
+          "shape": [
+            16
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "moving_variance",
+          "shape": [
+            16
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "kernel",
+          "shape": [
+            3,
+            3,
+            16,
+            1
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "gamma",
+          "shape": [
+            16
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "beta",
+          "shape": [
+            16
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "moving_mean",
+          "shape": [
+            16
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "moving_variance",
+          "shape": [
+            16
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "kernel",
+          "shape": [
+            1,
+            1,
+            16,
+            8
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "gamma",
+          "shape": [
+            8
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "beta",
+          "shape": [
+            8
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "moving_mean",
+          "shape": [
+            8
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "moving_variance",
+          "shape": [
+            8
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "kernel",
+          "shape": [
+            1,
+            1,
+            8,
+            48
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "gamma",
+          "shape": [
+            48
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "beta",
+          "shape": [
+            48
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "moving_mean",
+          "shape": [
+            48
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "moving_variance",
+          "shape": [
+            48
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "kernel",
+          "shape": [
+            3,
+            3,
+            48,
+            1
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "gamma",
+          "shape": [
+            48
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "beta",
+          "shape": [
+            48
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "moving_mean",
+          "shape": [
+            48
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "moving_variance",
+          "shape": [
+            48
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "kernel",
+          "shape": [
+            1,
+            1,
+            48,
+            8
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "gamma",
+          "shape": [
+            8
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "beta",
+          "shape": [
+            8
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "moving_mean",
+          "shape": [
+            8
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "moving_variance",
+          "shape": [
+            8
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "kernel",
+          "shape": [
+            1,
+            1,
+            8,
+            48
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "gamma",
+          "shape": [
+            48
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "beta",
+          "shape": [
+            48
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "moving_mean",
+          "shape": [
+            48
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "moving_variance",
+          "shape": [
+            48
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "kernel",
+          "shape": [
+            3,
+            3,
+            48,
+            1
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "gamma",
+          "shape": [
+            48
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "beta",
+          "shape": [
+            48
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "moving_mean",
+          "shape": [
+            48
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "moving_variance",
+          "shape": [
+            48
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "kernel",
+          "shape": [
+            1,
+            1,
+            48,
+            8
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "gamma",
+          "shape": [
+            8
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "beta",
+          "shape": [
+            8
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "moving_mean",
+          "shape": [
+            8
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "moving_variance",
+          "shape": [
+            8
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "kernel",
+          "shape": [
+            1,
+            1,
+            8,
+            48
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "gamma",
+          "shape": [
+            48
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "beta",
+          "shape": [
+            48
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "moving_mean",
+          "shape": [
+            48
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "moving_variance",
+          "shape": [
+            48
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "kernel",
+          "shape": [
+            3,
+            3,
+            48,
+            1
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "gamma",
+          "shape": [
+            48
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "beta",
+          "shape": [
+            48
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "moving_mean",
+          "shape": [
+            48
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "moving_variance",
+          "shape": [
+            48
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "kernel",
+          "shape": [
+            1,
+            1,
+            48,
+            16
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "gamma",
+          "shape": [
+            16
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "beta",
+          "shape": [
+            16
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "moving_mean",
+          "shape": [
+            16
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "moving_variance",
+          "shape": [
+            16
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "kernel",
+          "shape": [
+            1,
+            1,
+            16,
+            96
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "gamma",
+          "shape": [
+            96
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "beta",
+          "shape": [
+            96
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "moving_mean",
+          "shape": [
+            96
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "moving_variance",
+          "shape": [
+            96
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "kernel",
+          "shape": [
+            3,
+            3,
+            96,
+            1
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "gamma",
+          "shape": [
+            96
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "beta",
+          "shape": [
+            96
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "moving_mean",
+          "shape": [
+            96
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "moving_variance",
+          "shape": [
+            96
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "kernel",
+          "shape": [
+            1,
+            1,
+            96,
+            16
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "gamma",
+          "shape": [
+            16
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "beta",
+          "shape": [
+            16
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "moving_mean",
+          "shape": [
+            16
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "moving_variance",
+          "shape": [
+            16
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "kernel",
+          "shape": [
+            1,
+            1,
+            16,
+            96
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "gamma",
+          "shape": [
+            96
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "beta",
+          "shape": [
+            96
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "moving_mean",
+          "shape": [
+            96
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "moving_variance",
+          "shape": [
+            96
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "kernel",
+          "shape": [
+            3,
+            3,
+            96,
+            1
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "gamma",
+          "shape": [
+            96
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "beta",
+          "shape": [
+            96
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "moving_mean",
+          "shape": [
+            96
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "moving_variance",
+          "shape": [
+            96
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "kernel",
+          "shape": [
+            1,
+            1,
+            96,
+            16
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "gamma",
+          "shape": [
+            16
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "beta",
+          "shape": [
+            16
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "moving_mean",
+          "shape": [
+            16
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "moving_variance",
+          "shape": [
+            16
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "kernel",
+          "shape": [
+            1,
+            1,
+            16,
+            96
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "gamma",
+          "shape": [
+            96
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "beta",
+          "shape": [
+            96
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "moving_mean",
+          "shape": [
+            96
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "moving_variance",
+          "shape": [
+            96
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "kernel",
+          "shape": [
+            3,
+            3,
+            96,
+            1
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "gamma",
+          "shape": [
+            96
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "beta",
+          "shape": [
+            96
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "moving_mean",
+          "shape": [
+            96
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "moving_variance",
+          "shape": [
+            96
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "kernel",
+          "shape": [
+            1,
+            1,
+            96,
+            24
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "gamma",
+          "shape": [
+            24
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "beta",
+          "shape": [
+            24
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "moving_mean",
+          "shape": [
+            24
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "moving_variance",
+          "shape": [
+            24
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "kernel",
+          "shape": [
+            1,
+            1,
+            24,
+            144
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "gamma",
+          "shape": [
+            144
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "beta",
+          "shape": [
+            144
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "moving_mean",
+          "shape": [
+            144
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "moving_variance",
+          "shape": [
+            144
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "kernel",
+          "shape": [
+            3,
+            3,
+            144,
+            1
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "gamma",
+          "shape": [
+            144
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "beta",
+          "shape": [
+            144
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "moving_mean",
+          "shape": [
+            144
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "moving_variance",
+          "shape": [
+            144
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "kernel",
+          "shape": [
+            1,
+            1,
+            144,
+            24
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "gamma",
+          "shape": [
+            24
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "beta",
+          "shape": [
+            24
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "moving_mean",
+          "shape": [
+            24
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "moving_variance",
+          "shape": [
+            24
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "kernel",
+          "shape": [
+            1,
+            1,
+            24,
+            144
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "gamma",
+          "shape": [
+            144
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "beta",
+          "shape": [
+            144
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "moving_mean",
+          "shape": [
+            144
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "moving_variance",
+          "shape": [
+            144
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "kernel",
+          "shape": [
+            3,
+            3,
+            144,
+            1
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "gamma",
+          "shape": [
+            144
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "beta",
+          "shape": [
+            144
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "moving_mean",
+          "shape": [
+            144
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "moving_variance",
+          "shape": [
+            144
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "kernel",
+          "shape": [
+            1,
+            1,
+            144,
+            24
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "gamma",
+          "shape": [
+            24
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "beta",
+          "shape": [
+            24
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "moving_mean",
+          "shape": [
+            24
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "moving_variance",
+          "shape": [
+            24
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "kernel",
+          "shape": [
+            1,
+            1,
+            24,
+            144
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "gamma",
+          "shape": [
+            144
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "beta",
+          "shape": [
+            144
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "moving_mean",
+          "shape": [
+            144
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "moving_variance",
+          "shape": [
+            144
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "kernel",
+          "shape": [
+            3,
+            3,
+            144,
+            1
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "gamma",
+          "shape": [
+            144
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "beta",
+          "shape": [
+            144
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "moving_mean",
+          "shape": [
+            144
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "moving_variance",
+          "shape": [
+            144
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "kernel",
+          "shape": [
+            1,
+            1,
+            144,
+            24
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "gamma",
+          "shape": [
+            24
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "beta",
+          "shape": [
+            24
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "moving_mean",
+          "shape": [
+            24
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "moving_variance",
+          "shape": [
+            24
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "kernel",
+          "shape": [
+            1,
+            1,
+            24,
+            144
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "gamma",
+          "shape": [
+            144
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "beta",
+          "shape": [
+            144
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "moving_mean",
+          "shape": [
+            144
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "moving_variance",
+          "shape": [
+            144
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "kernel",
+          "shape": [
+            3,
+            3,
+            144,
+            1
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "gamma",
+          "shape": [
+            144
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "beta",
+          "shape": [
+            144
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "moving_mean",
+          "shape": [
+            144
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "moving_variance",
+          "shape": [
+            144
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "kernel",
+          "shape": [
+            1,
+            1,
+            144,
+            32
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "gamma",
+          "shape": [
+            32
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "beta",
+          "shape": [
+            32
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "moving_mean",
+          "shape": [
+            32
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "moving_variance",
+          "shape": [
+            32
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "kernel",
+          "shape": [
+            1,
+            1,
+            32,
+            192
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "gamma",
+          "shape": [
+            192
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "beta",
+          "shape": [
+            192
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "moving_mean",
+          "shape": [
+            192
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "moving_variance",
+          "shape": [
+            192
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "kernel",
+          "shape": [
+            3,
+            3,
+            192,
+            1
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "gamma",
+          "shape": [
+            192
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "beta",
+          "shape": [
+            192
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "moving_mean",
+          "shape": [
+            192
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "moving_variance",
+          "shape": [
+            192
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "kernel",
+          "shape": [
+            1,
+            1,
+            192,
+            32
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "gamma",
+          "shape": [
+            32
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "beta",
+          "shape": [
+            32
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "moving_mean",
+          "shape": [
+            32
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "moving_variance",
+          "shape": [
+            32
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "kernel",
+          "shape": [
+            1,
+            1,
+            32,
+            192
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "gamma",
+          "shape": [
+            192
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "beta",
+          "shape": [
+            192
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "moving_mean",
+          "shape": [
+            192
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "moving_variance",
+          "shape": [
+            192
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "kernel",
+          "shape": [
+            3,
+            3,
+            192,
+            1
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "gamma",
+          "shape": [
+            192
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "beta",
+          "shape": [
+            192
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "moving_mean",
+          "shape": [
+            192
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "moving_variance",
+          "shape": [
+            192
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "kernel",
+          "shape": [
+            1,
+            1,
+            192,
+            32
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "gamma",
+          "shape": [
+            32
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "beta",
+          "shape": [
+            32
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "moving_mean",
+          "shape": [
+            32
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "moving_variance",
+          "shape": [
+            32
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "kernel",
+          "shape": [
+            1,
+            1,
+            32,
+            192
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "gamma",
+          "shape": [
+            192
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "beta",
+          "shape": [
+            192
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "moving_mean",
+          "shape": [
+            192
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "moving_variance",
+          "shape": [
+            192
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "kernel",
+          "shape": [
+            3,
+            3,
+            192,
+            1
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "gamma",
+          "shape": [
+            192
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "beta",
+          "shape": [
+            192
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "moving_mean",
+          "shape": [
+            192
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "moving_variance",
+          "shape": [
+            192
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "kernel",
+          "shape": [
+            1,
+            1,
+            192,
+            56
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "gamma",
+          "shape": [
+            56
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "beta",
+          "shape": [
+            56
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "moving_mean",
+          "shape": [
+            56
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "moving_variance",
+          "shape": [
+            56
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "kernel",
+          "shape": [
+            1,
+            1,
+            56,
+            336
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "gamma",
+          "shape": [
+            336
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "beta",
+          "shape": [
+            336
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "moving_mean",
+          "shape": [
+            336
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "moving_variance",
+          "shape": [
+            336
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "kernel",
+          "shape": [
+            3,
+            3,
+            336,
+            1
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "gamma",
+          "shape": [
+            336
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "beta",
+          "shape": [
+            336
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "moving_mean",
+          "shape": [
+            336
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "moving_variance",
+          "shape": [
+            336
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "kernel",
+          "shape": [
+            1,
+            1,
+            336,
+            56
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "gamma",
+          "shape": [
+            56
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "beta",
+          "shape": [
+            56
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "moving_mean",
+          "shape": [
+            56
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "moving_variance",
+          "shape": [
+            56
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "kernel",
+          "shape": [
+            1,
+            1,
+            56,
+            336
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "gamma",
+          "shape": [
+            336
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "beta",
+          "shape": [
+            336
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "moving_mean",
+          "shape": [
+            336
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "moving_variance",
+          "shape": [
+            336
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "kernel",
+          "shape": [
+            3,
+            3,
+            336,
+            1
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "gamma",
+          "shape": [
+            336
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "beta",
+          "shape": [
+            336
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "moving_mean",
+          "shape": [
+            336
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "moving_variance",
+          "shape": [
+            336
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "kernel",
+          "shape": [
+            1,
+            1,
+            336,
+            56
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "gamma",
+          "shape": [
+            56
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "beta",
+          "shape": [
+            56
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "moving_mean",
+          "shape": [
+            56
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "moving_variance",
+          "shape": [
+            56
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "kernel",
+          "shape": [
+            1,
+            1,
+            56,
+            336
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "gamma",
+          "shape": [
+            336
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "beta",
+          "shape": [
+            336
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "moving_mean",
+          "shape": [
+            336
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "moving_variance",
+          "shape": [
+            336
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "kernel",
+          "shape": [
+            3,
+            3,
+            336,
+            1
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "gamma",
+          "shape": [
+            336
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "beta",
+          "shape": [
+            336
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "moving_mean",
+          "shape": [
+            336
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "moving_variance",
+          "shape": [
+            336
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "kernel",
+          "shape": [
+            1,
+            1,
+            336,
+            112
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "gamma",
+          "shape": [
+            112
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "beta",
+          "shape": [
+            112
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "moving_mean",
+          "shape": [
+            112
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "moving_variance",
+          "shape": [
+            112
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "kernel",
+          "shape": [
+            1,
+            1,
+            112,
+            1280
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "gamma",
+          "shape": [
+            1280
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "beta",
+          "shape": [
+            1280
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "moving_mean",
+          "shape": [
+            1280
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "moving_variance",
+          "shape": [
+            1280
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "kernel",
+          "shape": [
+            1280,
+            2
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "bias",
+          "shape": [
+            2
+          ],
+          "dtype": "float32"
+        }
+      ]
+    }
+  ]
+}
