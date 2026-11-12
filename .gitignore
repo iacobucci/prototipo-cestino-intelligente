@@ -1,5 +1,10 @@
-# Node / Web
-web/node_modules/
+# Node / Web / Slidev
+node_modules/
+**/node_modules/
+dist/
+**/dist/
+.slidev/
+**/.slidev/
 .npm/
 
 # PlatformIO / Build artifacts
