@@ -35,5 +35,8 @@ plastic:
 reset:
 	./servo_control.sh -p $(PORT) reset
 
+zero:
+	./servo_control.sh -p $(PORT) zero $(DEG)
+
 status:
 	./servo_control.sh -p $(PORT) status

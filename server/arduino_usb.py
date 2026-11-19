@@ -97,6 +97,8 @@ class ArduinoController:
         self.connected = False
         self.port_info = "None"
         self.last_status = "READY"
+        self.zero_angle = 90
+        self.rotation_delta = 70
         self.last_angle = 90
         self.last_action = "NONE"
         self.force_mock = use_mock
@@ -295,8 +297,28 @@ class ArduinoController:
         self.connected = True
         self.port_info = "Virtual Simulation (Mock Driver)"
         self.last_status = "READY"
-        self.last_angle = 90
+        self.last_angle = self.zero_angle
         logger.info("[+] Virtual Arduino Mock inizializzato.")
+
+    def _parse_response_tags(self, response: str):
+        if not response:
+            return
+        # Parse tags like ZERO:85, ANGLE:90, STATUS:READY
+        for part in response.replace(",", " ").split():
+            if ":" in part:
+                try:
+                    k, v = part.split(":", 1)
+                    k = k.upper().strip()
+                    v = v.strip()
+                    if k == "ZERO" and v.isdigit():
+                        self.zero_angle = int(v)
+                    elif k == "ANGLE" and v.isdigit():
+                        self.last_angle = int(v)
+                except Exception:
+                    pass
+
+    def set_zero(self, zero_angle: int) -> dict:
+        return self.send_command(f"ZERO:{zero_angle}")
 
     def _write_raw(self, data: bytes):
         if self.backend == "pyusb":
@@ -323,15 +345,30 @@ class ArduinoController:
             logger.info(f"[*] Invio comando ad Arduino: {cmd_clean}")
             self.last_action = cmd_clean
 
-            if cmd_clean in ["PAPER", "CARTA"]:
-                self.last_angle = 20
+            if cmd_clean.startswith("ZERO:") or cmd_clean.startswith("SET_ZERO:"):
+                try:
+                    colon_idx = cmd_clean.find(":")
+                    deg = int(cmd_clean[colon_idx + 1:])
+                    self.zero_angle = max(50, min(130, deg))
+                    self.last_angle = self.zero_angle
+                    self.last_status = "READY"
+                except Exception:
+                    pass
+            elif cmd_clean in ["PAPER", "CARTA"]:
+                self.last_angle = max(0, min(180, self.zero_angle - self.rotation_delta))
                 self.last_status = "SORTING_PAPER"
             elif cmd_clean in ["PLASTIC", "PLASTICA"]:
-                self.last_angle = 160
+                self.last_angle = max(0, min(180, self.zero_angle + self.rotation_delta))
                 self.last_status = "SORTING_PLASTIC"
             elif cmd_clean in ["RESET", "CENTER"]:
-                self.last_angle = 90
+                self.last_angle = self.zero_angle
                 self.last_status = "READY"
+            elif cmd_clean.startswith("ANGLE:"):
+                try:
+                    deg = int(cmd_clean.split(":")[1])
+                    self.last_angle = max(0, min(180, deg))
+                except Exception:
+                    pass
 
             try:
                 payload = (cmd_clean + "\n").encode("utf-8")
@@ -342,6 +379,7 @@ class ArduinoController:
                     try:
                         raw = self.endpoint_in.read(64, timeout=800)
                         response = bytes(raw).decode("utf-8", errors="ignore").strip()
+                        self._parse_response_tags(response)
                     except Exception:
                         pass
                 elif self.backend == "serial" and self.serial_conn:
@@ -349,10 +387,21 @@ class ArduinoController:
                         line = self.serial_conn.readline().decode("utf-8", errors="ignore").strip()
                         if line:
                             response = line
+                            self._parse_response_tags(response)
                     except Exception:
                         pass
                 elif self.backend == "mock":
-                    response = f"OK:{cmd_clean}"
+                    if cmd_clean.startswith("ZERO:") or cmd_clean.startswith("SET_ZERO:"):
+                        response = f"OK:ZERO:{self.zero_angle},PAPER:{max(0, self.zero_angle - self.rotation_delta)},PLASTIC:{min(180, self.zero_angle + self.rotation_delta)}"
+                    elif cmd_clean == "GET_ZERO":
+                        response = f"ZERO:{self.zero_angle}"
+                    elif cmd_clean == "STATUS":
+                        response = f"STATUS:{self.last_status},ANGLE:{self.last_angle},ZERO:{self.zero_angle},PAPER:{max(0, self.zero_angle - self.rotation_delta)},PLASTIC:{min(180, self.zero_angle + self.rotation_delta)}"
+                    else:
+                        response = f"OK:{cmd_clean}"
+
+                paper_angle = max(0, min(180, self.zero_angle - self.rotation_delta))
+                plastic_angle = max(0, min(180, self.zero_angle + self.rotation_delta))
 
                 return {
                     "success": True,
@@ -360,6 +409,10 @@ class ArduinoController:
                     "response": response,
                     "backend": self.backend,
                     "angle": self.last_angle,
+                    "zero_angle": self.zero_angle,
+                    "paper_angle": paper_angle,
+                    "plastic_angle": plastic_angle,
+                    "rotation_delta": self.rotation_delta,
                     "status": self.last_status
                 }
 
@@ -374,11 +427,17 @@ class ArduinoController:
                 }
 
     def get_info(self) -> dict:
+        paper_angle = max(0, min(180, self.zero_angle - self.rotation_delta))
+        plastic_angle = max(0, min(180, self.zero_angle + self.rotation_delta))
         return {
             "connected": self.connected,
             "backend": self.backend,
             "port_info": self.port_info,
             "last_status": self.last_status,
             "current_angle": self.last_angle,
+            "zero_angle": self.zero_angle,
+            "paper_angle": paper_angle,
+            "plastic_angle": plastic_angle,
+            "rotation_delta": self.rotation_delta,
             "last_action": self.last_action
         }

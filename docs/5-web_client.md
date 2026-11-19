@@ -53,12 +53,25 @@ Per soddisfare questa specifica, la classe `WasteClassifier` implementa un filtr
 
 ---
 
+## 📐 Calibrazione Zero Piatto Orizzontale
+
+L'interfaccia web include un modulo dedicato per impostare e calibrare il punto di **Zero** (la rotazione del servo che corrisponde al piatto perfettamente orizzontale in piano):
+- **Slider & Pulsanti Passo-Passo (`-5°`, `-1°`, `+1°`, `+5°`)**: Permettono una regolazione precisa dell'angolo di zero (intervallo ammesso: 50° - 130°, default 90°).
+- **Ricalcolo Dinamico delle Rotazioni (Δ 70°)**:
+  - Inclinazione Carta = `Zero - 70°`
+  - Inclinazione Plastica = `Zero + 70°`
+- **🎯 Testa Posizione**: Muove temporaneamente il piatto all'angolo selezionato per consentire una verifica visiva dell'allineamento orizzontale.
+- **💾 Salva Nuovo Zero**: Trasmette il valore ad Arduino (`POST /api/zero`) che lo memorizza in modo persistente nella sua EEPROM, e salva la preferenza nel `localStorage` del browser.
+- **↺ Default 90°**: Ripristina velocemente la centratura di fabbrica standard a 90°.
+
+---
+
 ## 🚨 Comandi Rapidi di Panic (Override Manuale)
 
 Durante una presentazione live, l'ordine di smistamento non è prevedibile: il pubblico può decidere se buttare prima plastica o carta, oppure possono verificarsi condizioni di luce impreviste.
 
 I pulsanti di **PANIC OVERRIDE** bypassano istantaneamente l'inferenza client e forzano l'azione desiderata:
-- 📄 **SCARTA CARTA (PANIC)**: Invia `POST /api/panic` con `override=paper`. Il piatto si inclina a sinistra (40°).
-- 🧴 **SCARTA PLASTICA (PANIC)**: Invia `POST /api/panic` con `override=plastic`. Il piatto si inclina a destra (140°).
-- 🔄 **CENTRA PIATTO (RESET)**: Riporta immediatamente il servo a 90° orizzontale.
+- 📄 **SCARTA CARTA (PANIC)**: Invia `POST /api/panic` con `override=paper`. Il piatto si inclina verso Carta (`Zero - 70°`).
+- 🧴 **SCARTA PLASTICA (PANIC)**: Invia `POST /api/panic` con `override=plastic`. Il piatto si inclina verso Plastica (`Zero + 70°`).
+- 🔄 **CENTRA PIATTO (RESET)**: Riporta immediatamente il servo all'angolo di zero orizzontale memorizzato.
 - ⏸️ **Sospendi AI**: Mette in pausa l'attivazione automatica lasciando attiva la visualizzazione della fotocamera.

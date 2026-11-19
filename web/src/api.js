@@ -19,6 +19,29 @@ export async function fetchServerStatus() {
   }
 }
 
+export async function fetchZeroAngle() {
+  try {
+    const res = await fetch(`${API_BASE}/api/zero`, { cache: 'no-store' });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    return await res.json();
+  } catch (err) {
+    return { success: false, error: err.message };
+  }
+}
+
+export async function setZeroAngle(zeroAngle) {
+  try {
+    const res = await fetch(`${API_BASE}/api/zero`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ zero: Number(zeroAngle) })
+    });
+    return await res.json();
+  } catch (err) {
+    return { success: false, error: err.message };
+  }
+}
+
 export async function triggerSort(wasteType, confidence) {
   try {
     const res = await fetch(`${API_BASE}/api/sort`, {

@@ -123,8 +123,13 @@ run_single_command() {
             send_cmd "PLASTIC" 4
             ;;
         RESET|CENTER|CENTRA)
-            echo -e "${CYAN}[*] Invio comando RESET / CENTRO (90°)...${NC}"
+            echo -e "${CYAN}[*] Invio comando RESET / CENTRO al riferimento zero...${NC}"
             send_cmd "RESET" 2
+            ;;
+        ZERO)
+            local deg="${EXTRA_ARG:-90}"
+            echo -e "${CYAN}[*] Impostazione e salvataggio riferimento ZERO: ${deg}°...${NC}"
+            send_cmd "ZERO:${deg}" 2
             ;;
         STATUS|STATO)
             echo -e "${CYAN}[*] Richiesta STATO servo...${NC}"
@@ -150,7 +155,7 @@ run_single_command() {
             ;;
         *)
             echo -e "${RED}[-] Comando non riconosciuto: '$COMMAND_ARG'${NC}"
-            echo -e "Uso: $0 [paper|plastic|reset|status|ping|angle <deg>|test]"
+            echo -e "Uso: $0 [paper|plastic|reset|zero <deg>|status|ping|angle <deg>|test]"
             exit 1
             ;;
     esac
@@ -161,10 +166,11 @@ interactive_menu() {
     while true; do
         print_header
         echo -e " Scegli un'azione:"
-        echo -e "   ${BOLD}[P]${NC} o ${BOLD}[1]${NC}  -> 📄 Scarica CARTA (Inclina a 40°)"
-        echo -e "   ${BOLD}[L]${NC} o ${BOLD}[2]${NC}  -> 🧴 Scarica PLASTICA (Inclina a 140°)"
-        echo -e "   ${BOLD}[R]${NC} o ${BOLD}[0]${NC}  -> 🔄 Centra piatto (90° orizzontale)"
-        echo -e "   ${BOLD}[A]${NC}        -> 📐 Imposta angolo personalizzato"
+        echo -e "   ${BOLD}[P]${NC} o ${BOLD}[1]${NC}  -> 📄 Scarica CARTA (Zero - 70°)"
+        echo -e "   ${BOLD}[L]${NC} o ${BOLD}[2]${NC}  -> 🧴 Scarica PLASTICA (Zero + 70°)"
+        echo -e "   ${BOLD}[R]${NC} o ${BOLD}[0]${NC}  -> 🔄 Centra piatto (riferimento zero)"
+        echo -e "   ${BOLD}[Z]${NC}        -> ⚖️  Imposta e salva ZERO (Default orizzontale)"
+        echo -e "   ${BOLD}[A]${NC}        -> 📐 Imposta angolo manuale"
         echo -e "   ${BOLD}[S]${NC}        -> ℹ️  Verifica stato servo"
         echo -e "   ${BOLD}[T]${NC}        -> 🧪 Esegui test ciclo automatico"
         echo -e "   ${BOLD}[Q]${NC}        -> 🚪 Esci"
@@ -184,8 +190,18 @@ interactive_menu() {
                 send_cmd "PLASTIC" 4
                 ;;
             r|R|0)
-                echo -e "\n${CYAN}▶ Invio comando RESET (90°)...${NC}"
+                echo -e "\n${CYAN}▶ Invio comando RESET (ritorno a zero)...${NC}"
                 send_cmd "RESET" 2
+                ;;
+            z|Z)
+                echo -ne "\n${CYAN}Inserisci nuovo angolo di ZERO orizzontale (50 - 130 gradi): ${NC}"
+                read -r input_zero
+                if [[ "$input_zero" =~ ^[0-9]+$ ]] && [ "$input_zero" -ge 50 ] && [ "$input_zero" -le 130 ]; then
+                    echo -e "${CYAN}▶ Invio ZERO:${input_zero}...${NC}"
+                    send_cmd "ZERO:${input_zero}" 2
+                else
+                    echo -e "${RED}Angolo di zero non valido (deve essere tra 50 e 130).${NC}"
+                fi
                 ;;
             a|A)
                 echo -ne "\n${CYAN}Inserisci angolo desiderato (20 - 160 gradi): ${NC}"

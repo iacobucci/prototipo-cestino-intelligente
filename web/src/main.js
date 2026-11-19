@@ -4,7 +4,14 @@
  */
 
 import { WasteClassifier } from './classifier.js';
-import { fetchServerStatus, triggerSort, triggerPanic, sendServoCommand } from './api.js';
+import {
+  fetchServerStatus,
+  triggerSort,
+  triggerPanic,
+  sendServoCommand,
+  setZeroAngle,
+  fetchZeroAngle
+} from './api.js';
 
 // DOM Elements
 const videoEl = document.getElementById('cameraFeed');
@@ -21,6 +28,26 @@ const armDescriptionEl = document.getElementById('armDescription');
 const btnPanicPaper = document.getElementById('btnPanicPaper');
 const btnPanicPlastic = document.getElementById('btnPanicPlastic');
 const btnPanicReset = document.getElementById('btnPanicReset');
+const labelPanicPaper = document.getElementById('labelPanicPaper');
+const labelPanicPlastic = document.getElementById('labelPanicPlastic');
+const labelPanicReset = document.getElementById('labelPanicReset');
+
+// Calibration DOM Elements
+const badgeZeroAngle = document.getElementById('badgeZeroAngle');
+const valZeroSlider = document.getElementById('valZeroSlider');
+const sliderZero = document.getElementById('sliderZero');
+const btnStepMinus5 = document.getElementById('btnStepMinus5');
+const btnStepMinus1 = document.getElementById('btnStepMinus1');
+const btnStepPlus1 = document.getElementById('btnStepPlus1');
+const btnStepPlus5 = document.getElementById('btnStepPlus5');
+
+const previewPaperAngle = document.getElementById('previewPaperAngle');
+const previewZeroAngle = document.getElementById('previewZeroAngle');
+const previewPlasticAngle = document.getElementById('previewPlasticAngle');
+
+const btnTestZero = document.getElementById('btnTestZero');
+const btnSaveZero = document.getElementById('btnSaveZero');
+const btnResetDefaultZero = document.getElementById('btnResetDefaultZero');
 
 const statusBadgeEl = document.getElementById('statusBadge');
 const paperBarEl = document.getElementById('barPaper');
@@ -44,6 +71,12 @@ let isMotorArmed = true;
 let currentFacingMode = 'environment';
 let isRunningInference = false;
 let audioCtx = null;
+
+// Zero and Rotation Reference (Default 90°, Delta 70°)
+const ROTATION_DELTA = 70;
+let currentZero = 90;
+let previewZero = 90;
+let hasSyncedInitialZero = false;
 
 // Instantiate ML classifier
 const classifier = new WasteClassifier({
@@ -79,6 +112,97 @@ function appendLog(msg, type = 'info') {
   line.textContent = `[${time}] ${msg}`;
   logConsoleEl.appendChild(line);
   logConsoleEl.scrollTop = logConsoleEl.scrollHeight;
+}
+
+// Zero angle mathematical derivations
+function calcPaperAngle(zero) {
+  return Math.max(0, Math.min(180, zero - ROTATION_DELTA));
+}
+
+function calcPlasticAngle(zero) {
+  return Math.max(0, Math.min(180, zero + ROTATION_DELTA));
+}
+
+function updateZeroPreview(val) {
+  previewZero = Math.max(50, Math.min(130, val));
+  if (sliderZero) sliderZero.value = previewZero;
+  if (valZeroSlider) valZeroSlider.textContent = `${previewZero}°`;
+  if (previewZeroAngle) previewZeroAngle.textContent = `${previewZero}°`;
+  if (previewPaperAngle) previewPaperAngle.textContent = `${calcPaperAngle(previewZero)}°`;
+  if (previewPlasticAngle) previewPlasticAngle.textContent = `${calcPlasticAngle(previewZero)}°`;
+}
+
+function applyZeroConfiguration(val, notify = false) {
+  currentZero = Math.max(50, Math.min(130, val));
+  updateZeroPreview(currentZero);
+  if (badgeZeroAngle) badgeZeroAngle.textContent = `${currentZero}°`;
+  if (labelPanicPaper) labelPanicPaper.textContent = `Inclina Sinistra (${calcPaperAngle(currentZero)}°)`;
+  if (labelPanicPlastic) labelPanicPlastic.textContent = `Inclina Destra (${calcPlasticAngle(currentZero)}°)`;
+  if (labelPanicReset) labelPanicReset.textContent = `🔄 CENTRA PIATTO (${currentZero}°)`;
+
+  try {
+    localStorage.setItem('cestino_zero_angle', currentZero.toString());
+  } catch (e) {}
+
+  if (notify) {
+    appendLog(`✅ Riferimento Zero salvato a ${currentZero}°. Rotazione Carta: ${calcPaperAngle(currentZero)}°, Plastica: ${calcPlasticAngle(currentZero)}°`, 'success');
+  }
+}
+
+// Calibration Slider & Buttons Listeners
+if (sliderZero) {
+  sliderZero.addEventListener('input', (e) => {
+    updateZeroPreview(Number(e.target.value));
+  });
+}
+
+function adjustZeroStep(delta) {
+  updateZeroPreview(previewZero + delta);
+}
+
+if (btnStepMinus5) btnStepMinus5.addEventListener('click', () => adjustZeroStep(-5));
+if (btnStepMinus1) btnStepMinus1.addEventListener('click', () => adjustZeroStep(-1));
+if (btnStepPlus1) btnStepPlus1.addEventListener('click', () => adjustZeroStep(1));
+if (btnStepPlus5) btnStepPlus5.addEventListener('click', () => adjustZeroStep(5));
+
+if (btnTestZero) {
+  btnTestZero.addEventListener('click', async () => {
+    if (!isMotorArmed) {
+      playBeep(330, 0.2);
+      appendLog('⚠️ Test bloccato: Attuazione motore DISARMATA. Riattiva "MOTORE: ARMATO" per muovere il piatto.', 'warn');
+      return;
+    }
+    playBeep(700, 0.15);
+    appendLog(`🎯 Allineamento piatto a ${previewZero}° per verifica visiva...`, 'info');
+    const res = await sendServoCommand('ANGLE', previewZero);
+    appendLog(`Risposta allineamento (${previewZero}°): ${JSON.stringify(res)}`, res.success ? 'success' : 'error');
+  });
+}
+
+if (btnSaveZero) {
+  btnSaveZero.addEventListener('click', async () => {
+    playBeep(880, 0.2);
+    appendLog(`💾 Invio e salvataggio riferimento zero (${previewZero}°)...`, 'info');
+    const res = await setZeroAngle(previewZero);
+    if (res.success) {
+      applyZeroConfiguration(previewZero, true);
+    } else {
+      appendLog(`[-] Errore salvataggio zero: ${res.error || 'Server error'}`, 'error');
+    }
+  });
+}
+
+if (btnResetDefaultZero) {
+  btnResetDefaultZero.addEventListener('click', async () => {
+    playBeep(520, 0.15);
+    appendLog('↺ Ripristino riferimento zero predefinito a 90°...', 'info');
+    const res = await setZeroAngle(90);
+    if (res.success) {
+      applyZeroConfiguration(90, true);
+    } else {
+      appendLog(`[-] Errore ripristino default zero: ${res.error || 'Server error'}`, 'error');
+    }
+  });
 }
 
 // Camera Management
@@ -214,7 +338,7 @@ btnPanicPaper.addEventListener('click', async () => {
     return;
   }
   playBeep(987, 0.2);
-  appendLog('🚨 PANIC OVERRIDE: CARTA premuto!', 'warn');
+  appendLog(`🚨 PANIC OVERRIDE: CARTA premuto! (Inclinazione a ${calcPaperAngle(currentZero)}°)`, 'warn');
   btnPanicPaper.disabled = true;
   const res = await triggerPanic('paper');
   appendLog(`Risposta Arduino: ${JSON.stringify(res)}`, res.success ? 'success' : 'error');
@@ -230,7 +354,7 @@ btnPanicPlastic.addEventListener('click', async () => {
     return;
   }
   playBeep(659, 0.2);
-  appendLog('🚨 PANIC OVERRIDE: PLASTICA premuto!', 'warn');
+  appendLog(`🚨 PANIC OVERRIDE: PLASTICA premuto! (Inclinazione a ${calcPlasticAngle(currentZero)}°)`, 'warn');
   btnPanicPlastic.disabled = true;
   const res = await triggerPanic('plastic');
   appendLog(`Risposta Arduino: ${JSON.stringify(res)}`, res.success ? 'success' : 'error');
@@ -246,9 +370,9 @@ btnPanicReset.addEventListener('click', async () => {
     return;
   }
   playBeep(523, 0.1);
-  appendLog('🔄 RESET / CENTRATURA Piatto richiesta', 'info');
+  appendLog(`🔄 RESET / CENTRATURA Piatto richiesta (Zero: ${currentZero}°)`, 'info');
   const res = await sendServoCommand('RESET');
-  appendLog(`Piatto centrato a 90°: ${JSON.stringify(res)}`, 'success');
+  appendLog(`Piatto centrato allo zero (${currentZero}°): ${JSON.stringify(res)}`, 'success');
 });
 
 // Periodic Arduino status polling
@@ -257,7 +381,21 @@ async function updateServerStatus() {
   if (status.connected) {
     arduinoStatusEl.className = 'status-pill status-online';
     arduinoStatusEl.textContent = `Arduino Connesso (${status.backend.toUpperCase()} - ${status.port_info})`;
-    servoAngleEl.textContent = `${status.current_angle ?? 90}° (${status.last_status})`;
+    const sZero = status.zero_angle ?? currentZero;
+    servoAngleEl.textContent = `${status.current_angle ?? sZero}° (Zero: ${sZero}°)`;
+
+    if (!hasSyncedInitialZero && status.zero_angle !== undefined) {
+      hasSyncedInitialZero = true;
+      const storedZero = localStorage.getItem('cestino_zero_angle');
+      if (storedZero && Number(storedZero) !== status.zero_angle) {
+        // Synchronize hardware to saved client preference if exists
+        setZeroAngle(Number(storedZero)).then(() => {
+          applyZeroConfiguration(Number(storedZero));
+        });
+      } else {
+        applyZeroConfiguration(status.zero_angle);
+      }
+    }
   } else {
     arduinoStatusEl.className = 'status-pill status-offline';
     arduinoStatusEl.textContent = `Disconnesso (${status.port_info})`;
@@ -305,6 +443,7 @@ async function runInferenceLoop() {
           statusBadgeEl.textContent = `🔍 RILEVATO ${typeLabel} (${result.stableFrames}/${result.requiredFrames})`;
         } else if (result.state === 'CONFIRMED' && result.shouldTrigger) {
           const typeLabel = result.detectedClass === 'paper' ? 'CARTA' : 'PLASTICA';
+          const targetDeg = result.detectedClass === 'paper' ? calcPaperAngle(currentZero) : calcPlasticAngle(currentZero);
 
           if (!isMotorArmed) {
             statusBadgeEl.className = 'state-badge badge-stabilizing';
@@ -318,10 +457,10 @@ async function runInferenceLoop() {
             }, 3500);
           } else {
             statusBadgeEl.className = 'state-badge badge-confirmed';
-            statusBadgeEl.textContent = `✅ CONFERMATO: ${typeLabel}! SCARICO IN CORSO`;
+            statusBadgeEl.textContent = `✅ CONFERMATO: ${typeLabel}! SCARICO IN CORSO (${targetDeg}°)`;
 
             playBeep(result.detectedClass === 'paper' ? 880 : 587, 0.3);
-            appendLog(`Decisione AI confermata: ${typeLabel} (conf: ${Math.round(result.maxScore * 100)}%)`, 'success');
+            appendLog(`Decisione AI confermata: ${typeLabel} (conf: ${Math.round(result.maxScore * 100)}%, rotazione target: ${targetDeg}°)`, 'success');
 
             // Send request to server
             const sortRes = await triggerSort(result.detectedClass, result.maxScore);
@@ -344,6 +483,18 @@ async function runInferenceLoop() {
 // Initialization
 async function initApp() {
   appendLog('Inizializzazione Cestino Intelligente Client Web...', 'info');
+
+  // Load initial zero from localStorage if present
+  try {
+    const savedZero = localStorage.getItem('cestino_zero_angle');
+    if (savedZero) {
+      applyZeroConfiguration(Number(savedZero));
+    } else {
+      applyZeroConfiguration(90);
+    }
+  } catch (e) {
+    applyZeroConfiguration(90);
+  }
 
   // Start polling Arduino link
   updateServerStatus();

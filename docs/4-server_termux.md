@@ -103,7 +103,9 @@ All'avvio, la console mostrerà:
 
 ## 🛠️ API REST Esposte
 
-- `GET /api/status`: Restituisce lo stato hardware di Arduino (`connected`, `backend`, `current_angle`, `last_action`).
-- `POST /api/sort`: Payload `{"type": "paper"|"plastic", "confidence": 0.88}`. Attiva la rotazione del servo.
+- `GET /api/status`: Restituisce lo stato hardware di Arduino (`connected`, `backend`, `current_angle`, `zero_angle`, `paper_angle`, `plastic_angle`, `rotation_delta`, `last_action`).
+- `GET /api/zero`: Restituisce lo zero orizzontale corrente e gli angoli di scarico derivati (±70°).
+- `POST /api/zero`: Payload `{"zero": 85}`. Calibra e memorizza il riferimento di zero orizzontale in Arduino (EEPROM).
+- `POST /api/sort`: Payload `{"type": "paper"|"plastic", "confidence": 0.88}`. Attiva la rotazione del servo rispetto allo zero.
 - `POST /api/panic`: Payload `{"override": "paper"|"plastic"|"reset"}`. Forza immediatamente il movimento desiderato.
-- `POST /api/servo`: Payload `{"command": "RESET"}` o `{"angle": 90}`.
+- `POST /api/servo`: Payload `{"command": "RESET"}`, `{"angle": 90}` o `{"zero": 85}`.

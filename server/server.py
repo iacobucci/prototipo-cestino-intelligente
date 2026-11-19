@@ -92,6 +92,18 @@ class CestinoHTTPHandler(SimpleHTTPRequestHandler):
             self._send_json(200, info)
             return
 
+        if parsed.path == "/api/zero":
+            info = arduino.get_info()
+            self._send_json(200, {
+                "success": True,
+                "zero_angle": info["zero_angle"],
+                "paper_angle": info["paper_angle"],
+                "plastic_angle": info["plastic_angle"],
+                "rotation_delta": info["rotation_delta"],
+                "current_angle": info["current_angle"]
+            })
+            return
+
         if parsed.path == "/api/ping":
             res = arduino.send_command("PING")
             self._send_json(200, res)
@@ -147,16 +159,38 @@ class CestinoHTTPHandler(SimpleHTTPRequestHandler):
                 self._send_json(400, {"success": False, "error": f"Invalid panic override: '{override_type}'"})
             return
 
+        if parsed.path == "/api/zero":
+            zero = payload.get("zero", None)
+            if zero is None:
+                zero = payload.get("angle", None)
+            if zero is not None:
+                try:
+                    zero_val = int(zero)
+                    if 50 <= zero_val <= 130:
+                        logger.info(f"[+] Impostazione nuovo ZERO piatto: {zero_val}°")
+                        res = arduino.set_zero(zero_val)
+                        self._send_json(200, res)
+                    else:
+                        self._send_json(400, {"success": False, "error": "Zero angle out of bounds (50-130)"})
+                except (ValueError, TypeError) as e:
+                    self._send_json(400, {"success": False, "error": f"Invalid zero value: {e}"})
+            else:
+                self._send_json(400, {"success": False, "error": "Missing 'zero' in request body"})
+            return
+
         if parsed.path == "/api/servo":
             cmd = payload.get("command", "").upper()
             angle = payload.get("angle", None)
+            zero = payload.get("zero", None)
 
-            if angle is not None:
+            if zero is not None:
+                res = arduino.set_zero(int(zero))
+            elif angle is not None:
                 res = arduino.send_command(f"ANGLE:{angle}")
             elif cmd:
                 res = arduino.send_command(cmd)
             else:
-                res = {"success": False, "error": "Missing 'command' or 'angle'"}
+                res = {"success": False, "error": "Missing 'command', 'angle' or 'zero'"}
             self._send_json(200, res)
             return
 
