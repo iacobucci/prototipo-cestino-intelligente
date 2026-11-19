@@ -97,9 +97,9 @@ class ArduinoController:
         self.connected = False
         self.port_info = "None"
         self.last_status = "READY"
-        self.zero_angle = 90
+        self.zero_angle = 105
         self.rotation_delta = 70
-        self.last_angle = 90
+        self.last_angle = 105
         self.last_action = "NONE"
         self.force_mock = use_mock
 

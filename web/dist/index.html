@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Cestino Intelligente - AI Sorting & Demo Console</title>
-  <script type="module" crossorigin src="./assets/index-YzvBi75S.js"></script>
+  <script type="module" crossorigin src="./assets/index-BWB6sFXW.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/tfjs-D6N39pgu.js">
-  <link rel="stylesheet" crossorigin href="./assets/index-BUbabDZw.css">
+  <link rel="stylesheet" crossorigin href="./assets/index-CGsWpwCu.css">
 </head>
 <body>
   <header>
@@ -85,7 +85,7 @@
 
       <div class="slider-row">
         <span>Angolo Servo Piatto:</span>
-        <strong id="servoAngle">90° (Zero: 90°)</strong>
+        <strong id="servoAngle">105° (Zero: 105°)</strong>
       </div>
     </div>
 
@@ -94,7 +94,7 @@
       <div class="calibration-header">
         <div class="calib-title">
           <span>📐 ZERO PIATTO ORIZZONTALE</span>
-          <span id="badgeZeroAngle" class="zero-badge">90°</span>
+          <span id="badgeZeroAngle" class="zero-badge">105°</span>
         </div>
         <span class="calib-tag">Δ 70°</span>
       </div>
@@ -106,9 +106,9 @@
       <div class="zero-slider-container">
         <div class="zero-slider-header">
           <label for="sliderZero">Riferimento Zero:</label>
-          <strong id="valZeroSlider">90°</strong>
+          <strong id="valZeroSlider">105°</strong>
         </div>
-        <input type="range" id="sliderZero" min="50" max="130" value="90" step="1" />
+        <input type="range" id="sliderZero" min="50" max="130" value="105" step="1" />
         <div class="step-buttons">
           <button id="btnStepMinus5" class="btn-step" type="button">-5°</button>
           <button id="btnStepMinus1" class="btn-step" type="button">-1°</button>
@@ -121,15 +121,15 @@
       <div class="angles-preview-grid">
         <div class="angle-preview-item preview-paper">
           <span class="preview-label">📄 CARTA (-70°)</span>
-          <strong id="previewPaperAngle" class="preview-val">20°</strong>
+          <strong id="previewPaperAngle" class="preview-val">35°</strong>
         </div>
         <div class="angle-preview-item preview-zero">
           <span class="preview-label">⚖️ ZERO (REST)</span>
-          <strong id="previewZeroAngle" class="preview-val">90°</strong>
+          <strong id="previewZeroAngle" class="preview-val">105°</strong>
         </div>
         <div class="angle-preview-item preview-plastic">
           <span class="preview-label">🧴 PLASTICA (+70°)</span>
-          <strong id="previewPlasticAngle" class="preview-val">160°</strong>
+          <strong id="previewPlasticAngle" class="preview-val">175°</strong>
         </div>
       </div>
 
@@ -142,7 +142,7 @@
           💾 Salva Nuovo Zero
         </button>
         <button id="btnResetDefaultZero" class="btn-calib btn-default" type="button">
-          ↺ Default 90°
+          ↺ Default 105°
         </button>
       </div>
     </div>
@@ -166,19 +166,20 @@
     <!-- COMANDI DI PANIC PER LA DEMO -->
     <div class="panic-section">
       <div class="panic-title">
-        <span>🚨 Comandi Rapidi di Panic (Override Manuale)</span>
+        <span>🚨 Comandi Rapidi di Panic</span>
+        <span class="cardputer-badge">⌨️ Cardputer: [P / ]] Carta | [L / '] Plastica</span>
       </div>
       <div class="panic-grid">
         <button id="btnPanicPaper" class="btn-panic btn-paper">
           <span>📄 SCARTA CARTA</span>
-          <small id="labelPanicPaper">Inclina Sinistra (20°)</small>
+          <small id="labelPanicPaper">Tasti [P] o [ ] ] • Inclina Sinistra (35°)</small>
         </button>
         <button id="btnPanicPlastic" class="btn-panic btn-plastic">
           <span>🧴 SCARTA PLASTICA</span>
-          <small id="labelPanicPlastic">Inclina Destra (160°)</small>
+          <small id="labelPanicPlastic">Tasti [L] o [ ' ] • Inclina Destra (175°)</small>
         </button>
         <button id="btnPanicReset" class="btn-panic btn-reset">
-          <span id="labelPanicReset">🔄 CENTRA PIATTO (90°)</span>
+          <span id="labelPanicReset">🔄 CENTRA PIATTO (105°)</span>
         </button>
       </div>
     </div>

@@ -56,13 +56,13 @@ Per soddisfare questa specifica, la classe `WasteClassifier` implementa un filtr
 ## 📐 Calibrazione Zero Piatto Orizzontale
 
 L'interfaccia web include un modulo dedicato per impostare e calibrare il punto di **Zero** (la rotazione del servo che corrisponde al piatto perfettamente orizzontale in piano):
-- **Slider & Pulsanti Passo-Passo (`-5°`, `-1°`, `+1°`, `+5°`)**: Permettono una regolazione precisa dell'angolo di zero (intervallo ammesso: 50° - 130°, default 90°).
+- **Slider & Pulsanti Passo-Passo (`-5°`, `-1°`, `+1°`, `+5°`)**: Permettono una regolazione precisa dell'angolo di zero (intervallo ammesso: 50° - 130°, default globale 105°).
 - **Ricalcolo Dinamico delle Rotazioni (Δ 70°)**:
-  - Inclinazione Carta = `Zero - 70°`
-  - Inclinazione Plastica = `Zero + 70°`
+  - Inclinazione Carta = `Zero - 70°` (es. 105° - 70° = 35°)
+  - Inclinazione Plastica = `Zero + 70°` (es. 105° + 70° = 175°)
 - **🎯 Testa Posizione**: Muove temporaneamente il piatto all'angolo selezionato per consentire una verifica visiva dell'allineamento orizzontale.
 - **💾 Salva Nuovo Zero**: Trasmette il valore ad Arduino (`POST /api/zero`) che lo memorizza in modo persistente nella sua EEPROM, e salva la preferenza nel `localStorage` del browser.
-- **↺ Default 90°**: Ripristina velocemente la centratura di fabbrica standard a 90°.
+- **↺ Default 105°**: Ripristina velocemente la centratura predefinita globale a 105°.
 
 ---
 
@@ -75,3 +75,10 @@ I pulsanti di **PANIC OVERRIDE** bypassano istantaneamente l'inferenza client e 
 - 🧴 **SCARTA PLASTICA (PANIC)**: Invia `POST /api/panic` con `override=plastic`. Il piatto si inclina verso Plastica (`Zero + 70°`).
 - 🔄 **CENTRA PIATTO (RESET)**: Riporta immediatamente il servo all'angolo di zero orizzontale memorizzato.
 - ⏸️ **Sospendi AI**: Mette in pausa l'attivazione automatica lasciando attiva la visualizzazione della fotocamera.
+
+### ⌨️ Scorciatoie Hardware Cardputer (Bluetooth BLE / Bruce Firmware)
+La pagina web è permanentemente in ascolto a livello di `window` (fase di cattura eventi) per i tasti inviati dal Cardputer collegato via Bluetooth:
+- **`P`** / **`p`** oppure **`]`** (`BracketRight`): attiva lo scarico **CARTA**.
+- **`L`** / **`l`** oppure **`'`** (`Quote`): attiva lo scarico **PLASTICA**.
+- **`R`** / **`r`**: centra il piatto sul valore di **ZERO**.
+I tasti funzionano anche se il focus è su un altro elemento della pagina e disabilitano l'auto-repeat continuo per prevenire comandi doppi.

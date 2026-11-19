@@ -72,10 +72,11 @@ let currentFacingMode = 'environment';
 let isRunningInference = false;
 let audioCtx = null;
 
-// Zero and Rotation Reference (Default 90°, Delta 70°)
+// Zero and Rotation Reference (Default 105°, Delta 70°)
 const ROTATION_DELTA = 70;
-let currentZero = 90;
-let previewZero = 90;
+const DEFAULT_GLOBAL_ZERO = 105;
+let currentZero = DEFAULT_GLOBAL_ZERO;
+let previewZero = DEFAULT_GLOBAL_ZERO;
 let hasSyncedInitialZero = false;
 
 // Instantiate ML classifier
@@ -136,8 +137,8 @@ function applyZeroConfiguration(val, notify = false) {
   currentZero = Math.max(50, Math.min(130, val));
   updateZeroPreview(currentZero);
   if (badgeZeroAngle) badgeZeroAngle.textContent = `${currentZero}°`;
-  if (labelPanicPaper) labelPanicPaper.textContent = `Inclina Sinistra (${calcPaperAngle(currentZero)}°)`;
-  if (labelPanicPlastic) labelPanicPlastic.textContent = `Inclina Destra (${calcPlasticAngle(currentZero)}°)`;
+  if (labelPanicPaper) labelPanicPaper.textContent = `Tasti [P] o [ ] ] • Inclina Sinistra (${calcPaperAngle(currentZero)}°)`;
+  if (labelPanicPlastic) labelPanicPlastic.textContent = `Tasti [L] o [ ' ] • Inclina Destra (${calcPlasticAngle(currentZero)}°)`;
   if (labelPanicReset) labelPanicReset.textContent = `🔄 CENTRA PIATTO (${currentZero}°)`;
 
   try {
@@ -195,10 +196,10 @@ if (btnSaveZero) {
 if (btnResetDefaultZero) {
   btnResetDefaultZero.addEventListener('click', async () => {
     playBeep(520, 0.15);
-    appendLog('↺ Ripristino riferimento zero predefinito a 90°...', 'info');
-    const res = await setZeroAngle(90);
+    appendLog(`↺ Ripristino riferimento zero predefinito a ${DEFAULT_GLOBAL_ZERO}°...`, 'info');
+    const res = await setZeroAngle(DEFAULT_GLOBAL_ZERO);
     if (res.success) {
-      applyZeroConfiguration(90, true);
+      applyZeroConfiguration(DEFAULT_GLOBAL_ZERO, true);
     } else {
       appendLog(`[-] Errore ripristino default zero: ${res.error || 'Server error'}`, 'error');
     }
@@ -328,52 +329,157 @@ thresholdSlider.addEventListener('input', (e) => {
   thresholdValEl.textContent = `${Math.round(val * 100)}%`;
 });
 
-// Panic Buttons Handlers
-btnPanicPaper.addEventListener('click', async () => {
+// --- AZIONI DI SCARICO RIFIUTO E RESET (UI & CARDPUTER BLUETOOTH) ---
+let isDumpingActive = false;
+
+async function executePaperDump(source = 'UI') {
+  if (isDumpingActive) {
+    appendLog(`⏳ Azione ignorata: scarico già in corso...`, 'warn');
+    return;
+  }
   if (!isMotorArmed) {
     playBeep(330, 0.2);
-    appendLog('⚠️ Override bloccato: Attuazione motore DISARMATA. Riattiva "MOTORE: ARMATO" per abilitare il movimento.', 'warn');
+    appendLog(`⚠️ Override bloccato (${source}): Attuazione motore DISARMATA. Riattiva "MOTORE: ARMATO" per abilitare il movimento.`, 'warn');
     statusBadgeEl.className = 'state-badge badge-uncertain';
     statusBadgeEl.textContent = '⚠️ COMANDO BLOCCATO: MOTORE DISARMATO';
     return;
   }
-  playBeep(987, 0.2);
-  appendLog(`🚨 PANIC OVERRIDE: CARTA premuto! (Inclinazione a ${calcPaperAngle(currentZero)}°)`, 'warn');
+
+  isDumpingActive = true;
+  playBeep(987, 0.25);
+
+  btnPanicPaper.classList.add('btn-active-key');
   btnPanicPaper.disabled = true;
-  const res = await triggerPanic('paper');
-  appendLog(`Risposta Arduino: ${JSON.stringify(res)}`, res.success ? 'success' : 'error');
-  setTimeout(() => { btnPanicPaper.disabled = false; }, 3000);
-});
 
-btnPanicPlastic.addEventListener('click', async () => {
+  const targetAngle = calcPaperAngle(currentZero);
+  statusBadgeEl.className = 'state-badge badge-confirmed';
+  statusBadgeEl.textContent = `📄 CARTA CONFERMATO (${source})! SCARICO IN CORSO (${targetAngle}°)`;
+  appendLog(`🚨 SCARICO CARTA avviato [${source}] -> Inclinazione a ${targetAngle}°`, 'warn');
+
+  try {
+    const res = await triggerPanic('paper');
+    appendLog(`Risposta Arduino: ${JSON.stringify(res)}`, res.success ? 'success' : 'error');
+  } catch (err) {
+    appendLog(`Errore invio scarico carta: ${err.message}`, 'error');
+  }
+
+  setTimeout(() => {
+    btnPanicPaper.classList.remove('btn-active-key');
+    btnPanicPaper.disabled = false;
+    isDumpingActive = false;
+    classifier.notifyDumpCompleted();
+  }, 3500);
+}
+
+async function executePlasticDump(source = 'UI') {
+  if (isDumpingActive) {
+    appendLog(`⏳ Azione ignorata: scarico già in corso...`, 'warn');
+    return;
+  }
   if (!isMotorArmed) {
     playBeep(330, 0.2);
-    appendLog('⚠️ Override bloccato: Attuazione motore DISARMATA. Riattiva "MOTORE: ARMATO" per abilitare il movimento.', 'warn');
+    appendLog(`⚠️ Override bloccato (${source}): Attuazione motore DISARMATA. Riattiva "MOTORE: ARMATO" per abilitare il movimento.`, 'warn');
     statusBadgeEl.className = 'state-badge badge-uncertain';
     statusBadgeEl.textContent = '⚠️ COMANDO BLOCCATO: MOTORE DISARMATO';
     return;
   }
-  playBeep(659, 0.2);
-  appendLog(`🚨 PANIC OVERRIDE: PLASTICA premuto! (Inclinazione a ${calcPlasticAngle(currentZero)}°)`, 'warn');
-  btnPanicPlastic.disabled = true;
-  const res = await triggerPanic('plastic');
-  appendLog(`Risposta Arduino: ${JSON.stringify(res)}`, res.success ? 'success' : 'error');
-  setTimeout(() => { btnPanicPlastic.disabled = false; }, 3000);
-});
 
-btnPanicReset.addEventListener('click', async () => {
+  isDumpingActive = true;
+  playBeep(659, 0.25);
+
+  btnPanicPlastic.classList.add('btn-active-key');
+  btnPanicPlastic.disabled = true;
+
+  const targetAngle = calcPlasticAngle(currentZero);
+  statusBadgeEl.className = 'state-badge badge-confirmed';
+  statusBadgeEl.textContent = `🧴 PLASTICA CONFERMATO (${source})! SCARICO IN CORSO (${targetAngle}°)`;
+  appendLog(`🚨 SCARICO PLASTICA avviato [${source}] -> Inclinazione a ${targetAngle}°`, 'warn');
+
+  try {
+    const res = await triggerPanic('plastic');
+    appendLog(`Risposta Arduino: ${JSON.stringify(res)}`, res.success ? 'success' : 'error');
+  } catch (err) {
+    appendLog(`Errore invio scarico plastica: ${err.message}`, 'error');
+  }
+
+  setTimeout(() => {
+    btnPanicPlastic.classList.remove('btn-active-key');
+    btnPanicPlastic.disabled = false;
+    isDumpingActive = false;
+    classifier.notifyDumpCompleted();
+  }, 3500);
+}
+
+async function executeResetPlate(source = 'UI') {
   if (!isMotorArmed) {
     playBeep(330, 0.2);
-    appendLog('⚠️ Reset bloccato: Attuazione motore DISARMATA. Riattiva "MOTORE: ARMATO" per centrare il piatto.', 'warn');
+    appendLog(`⚠️ Reset bloccato (${source}): Attuazione motore DISARMATA. Riattiva "MOTORE: ARMATO" per centrare il piatto.`, 'warn');
     statusBadgeEl.className = 'state-badge badge-uncertain';
     statusBadgeEl.textContent = '⚠️ RESET BLOCCATO: MOTORE DISARMATO';
     return;
   }
   playBeep(523, 0.1);
-  appendLog(`🔄 RESET / CENTRATURA Piatto richiesta (Zero: ${currentZero}°)`, 'info');
+  appendLog(`🔄 RESET / CENTRATURA Piatto richiesta [${source}] (Zero: ${currentZero}°)`, 'info');
   const res = await sendServoCommand('RESET');
   appendLog(`Piatto centrato allo zero (${currentZero}°): ${JSON.stringify(res)}`, 'success');
-});
+}
+
+// Handlers pulsanti click
+btnPanicPaper.addEventListener('click', () => executePaperDump('Pulsante UI'));
+btnPanicPlastic.addEventListener('click', () => executePlasticDump('Pulsante UI'));
+btnPanicReset.addEventListener('click', () => executeResetPlate('Pulsante UI'));
+
+// --- RICEZIONE EVENTI TASTIERA GLOBALI (CARDPUTER BLE / BRUCE FIRMWARE) ---
+// La pagina rimane SEMPRE sensibile a:
+// - Tasti 'P', 'p' o ']' (BracketRight) -> Scarico CARTA
+// - Tasti 'L', 'l' o '\'' (Quote)        -> Scarico PLASTICA
+// - Tasti 'R', 'r'                       -> Centratura Piatto (Zero)
+function handleGlobalCardputerKey(e) {
+  // Ignora tasto premuto continuamente in auto-repeat
+  if (e.repeat) return;
+
+  const key = e.key;
+  const keyLower = key ? key.toLowerCase() : '';
+  const code = e.code;
+
+  // Tasti per CARTA: 'p', 'P' oppure ']'
+  if (keyLower === 'p' || key === ']' || code === 'KeyP' || code === 'BracketRight') {
+    e.preventDefault();
+    e.stopPropagation();
+    if (document.activeElement && typeof document.activeElement.blur === 'function') {
+      document.activeElement.blur();
+    }
+    const label = (keyLower === 'p' || code === 'KeyP') ? "Cardputer 'P'" : "Cardputer ']'";
+    executePaperDump(label);
+    return;
+  }
+
+  // Tasti per PLASTICA: 'l', 'L' oppure '\''
+  if (keyLower === 'l' || key === "'" || key === '’' || key === '‘' || code === 'KeyL' || code === 'Quote') {
+    e.preventDefault();
+    e.stopPropagation();
+    if (document.activeElement && typeof document.activeElement.blur === 'function') {
+      document.activeElement.blur();
+    }
+    const label = (keyLower === 'l' || code === 'KeyL') ? "Cardputer 'L'" : "Cardputer '''";
+    executePlasticDump(label);
+    return;
+  }
+
+  // Tasti per RESET: 'r', 'R'
+  if ((keyLower === 'r' || code === 'KeyR') && !e.ctrlKey && !e.altKey && !e.metaKey) {
+    const tag = document.activeElement ? document.activeElement.tagName.toLowerCase() : '';
+    if (tag !== 'input' && tag !== 'textarea') {
+      e.preventDefault();
+      executeResetPlate("Cardputer 'R'");
+    }
+  }
+}
+
+// Registrazione in fase di cattura (useCapture: true) sia su window che su document
+// Garantisce che l'evento venga intercettato a prescindere dal focus corrente
+window.addEventListener('keydown', handleGlobalCardputerKey, true);
+document.addEventListener('keydown', handleGlobalCardputerKey, true);
 
 // Periodic Arduino status polling
 async function updateServerStatus() {
@@ -490,10 +596,10 @@ async function initApp() {
     if (savedZero) {
       applyZeroConfiguration(Number(savedZero));
     } else {
-      applyZeroConfiguration(90);
+      applyZeroConfiguration(DEFAULT_GLOBAL_ZERO);
     }
   } catch (e) {
-    applyZeroConfiguration(90);
+    applyZeroConfiguration(DEFAULT_GLOBAL_ZERO);
   }
 
   // Start polling Arduino link

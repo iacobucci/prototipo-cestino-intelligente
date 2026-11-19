@@ -11,10 +11,22 @@ Il dispositivo **M5Stack Cardputer** (basato su ESP32-S3 con tastiera QWERTY com
 
 | Tasto Cardputer | Azione Eseguita | Risposta Acustica / Visiva |
 | :--- | :--- | :--- |
-| **`[P]`** | Scarta **CARTA** (Inclinazione 40°) | Beep acuto (800 Hz) + Display "PANIC: PAPER" |
-| **`[L]`** | Scarta **PLASTICA** (Inclinazione 140°) | Beep bitonale (1400 Hz) + Display "PANIC: PLASTIC" |
-| **`[R]`** | **RESET** / Centratura Piatto (90°) | Beep breve (1000 Hz) + Display "RESET CENTRO" |
+| **`[P]`** | Scarta **CARTA** (Inclinazione 35°) | Beep acuto (800 Hz) + Display "PANIC: PAPER" |
+| **`[L]`** | Scarta **PLASTICA** (Inclinazione 175°) | Beep bitonale (1400 Hz) + Display "PANIC: PLASTIC" |
+| **`[R]`** | **RESET** / Centratura Piatto (105°) | Beep breve (1000 Hz) + Display "RESET CENTRO" |
 | **`[SPAZIO]`** | **DEMO CYCLE**: Esegue carta poi plastica | Ciclo completo automatico di test |
+
+---
+
+## 📱 Modalità BLE Keyboard (Firmware Bruce)
+
+Se il Cardputer esegue il firmware **Bruce** in modalità tastiera Bluetooth (BLE Keyboard / BadUSB / HID):
+- Associa il Cardputer via Bluetooth al BlackBerry Key2 o al dispositivo su cui gira l'app web.
+- L'interfaccia web cattura globalmente i tasti (anche se il focus è altrove o su un elemento della pagina):
+  - **`P`** oppure **`]`**: attiva istantaneamente lo scarico **CARTA** (35°).
+  - **`L`** oppure **`'`**: attiva istantaneamente lo scarico **PLASTICA** (175°).
+  - **`R`**: centra il piatto al riferimento **ZERO** (105°).
+- La pagina web riproduce il feedback sonoro, anima visivamente il pulsante corrispondente e blocca eventuali doppi invii accidentali.
 
 ---
 

@@ -127,7 +127,7 @@ run_single_command() {
             send_cmd "RESET" 2
             ;;
         ZERO)
-            local deg="${EXTRA_ARG:-90}"
+            local deg="${EXTRA_ARG:-105}"
             echo -e "${CYAN}[*] Impostazione e salvataggio riferimento ZERO: ${deg}°...${NC}"
             send_cmd "ZERO:${deg}" 2
             ;;
@@ -140,7 +140,7 @@ run_single_command() {
             send_cmd "PING" 2
             ;;
         ANGLE|ANGOLO)
-            local deg="${EXTRA_ARG:-90}"
+            local deg="${EXTRA_ARG:-105}"
             echo -e "${CYAN}[*] Impostazione angolo: ${deg}°...${NC}"
             send_cmd "ANGLE:${deg}" 2
             ;;

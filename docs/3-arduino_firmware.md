@@ -16,7 +16,7 @@ Il firmware risiede in `arduino/cestino_servo/cestino_servo.ino` ed è responsab
   5. Ritorno controllato in posizione orizzontale neutra (angolo di Zero memorizzato).
   6. Notifica seriale di completamento (`ACTION_DONE:<TIPO>`).
 - **Calibrazione Zero e Persistenza EEPROM**:
-  L'angolo orizzontale di default (90° di fabbrica) può essere calibrato e salvato in EEPROM (indirizzi 0-1) con il comando `ZERO:<deg>`. Anche in caso di riavvio o distacco USB, Arduino ricorda la posizione orizzontale calibrata.
+  L'angolo orizzontale di default (105° di riferimento globale) può essere calibrato e salvato in EEPROM (indirizzi 0-1) con il comando `ZERO:<deg>`. Anche in caso di riavvio o distacco USB, Arduino ricorda la posizione orizzontale calibrata.
 
 ---
 
@@ -27,7 +27,7 @@ Il firmware comunica tramite la porta seriale/USB collegata al BlackBerry Key2 o
 | Comando (inviato dal server) | Risposta Arduino | Descrizione |
 | :--- | :--- | :--- |
 | `PING\n` | `PONG\n` | Heartbeat / test presenza connessione. |
-| `STATUS\n` | `STATUS:READY,ANGLE:90,ZERO:90,PAPER:20,PLASTIC:160\n` | Verifica stato, angolo attuale, zero e angoli di scarico. |
+| `STATUS\n` | `STATUS:READY,ANGLE:105,ZERO:105,PAPER:35,PLASTIC:175\n` | Verifica stato, angolo attuale, zero e angoli di scarico. |
 | `ZERO:<valore>\n` | `OK:ZERO:<valore>,PAPER:<p>,PLASTIC:<l>\n` | Imposta e memorizza in EEPROM il nuovo zero orizzontale. |
 | `GET_ZERO\n` | `ZERO:<valore>\n` | Restituisce il valore corrente di zero orizzontale. |
 | `PAPER\n` o `CARTA\n` | `OK:PAPER\n` ... `ACTION_DONE:PAPER\n` | Esegue la routine di scarico CARTA (Zero - 70°). |

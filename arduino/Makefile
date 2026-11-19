@@ -2,6 +2,7 @@
 FQBN ?= arduino:avr:uno
 PORT ?= /dev/ttyACM0
 SKETCH_DIR = cestino_servo
+LIB_DIR = libraries
 
 .PHONY: all compile upload monitor clean control paper plastic reset status
 
@@ -11,7 +12,7 @@ all:
 	make monitor
 
 compile:
-	arduino-cli compile --fqbn $(FQBN) $(SKETCH_DIR)
+	arduino-cli compile --fqbn $(FQBN) --libraries $(LIB_DIR) $(SKETCH_DIR)
 
 upload: compile
 	arduino-cli upload -p $(PORT) --fqbn $(FQBN) $(SKETCH_DIR)

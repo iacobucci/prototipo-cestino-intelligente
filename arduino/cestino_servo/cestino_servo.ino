@@ -28,7 +28,7 @@ const int SERVO_PIN = 9;         // Pin PWM di controllo del servo SG90
 const int STATUS_LED_PIN = 13;   // LED integrato per segnalazione di stato
 
 const int ROTATION_DELTA = 70;   // Rotazione di 70 gradi rispetto allo zero per far cadere il rifiuto
-const int DEFAULT_ZERO = 90;     // Angolo zero di fabbrica (90 gradi)
+const int DEFAULT_ZERO = 105;    // Angolo zero di riferimento globale (105 gradi)
 const int MIN_ZERO = 50;         // Limite inferiore per calibrazione zero
 const int MAX_ZERO = 130;        // Limite superiore per calibrazione zero
 
