@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Riconoscimento rifiuti · Cestino Intelligente</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <a href="./">Cestino Intelligente</a>
+      <span class="offline">Elaborazione locale</span>
+    </header>
+    <h1>Riconoscimento rifiuti</h1>
+    <div class="actions">
+      <button id="camera" type="button">Avvia fotocamera</button>
+      <label class="file">
+        Carica foto
+        <input id="photo" type="file" accept="image/*">
+      </label>
+      <button id="sample" type="button" class="secondary">Prova un esempio</button>
+    </div>
+    <section class="workspace" aria-label="Analisi dell'immagine">
+      <div class="preview">
+        <p id="placeholder">Carica una foto o avvia la fotocamera.</p>
+        <canvas id="preview" aria-label="Immagine con i riquadri rilevati" hidden></canvas>
+      </div>
+      <aside class="results">
+        <h2>Rilevamenti</h2>
+        <p id="status" role="status">In attesa di un’immagine</p>
+        <ul id="detections" aria-label="Oggetti rilevati"></ul>
+      </aside>
+    </section>
+    <video id="video" playsinline muted hidden></video>
+  </main>
+</body>
+</html>

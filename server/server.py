@@ -10,8 +10,8 @@ Features:
 - Pure Python standard library HTTP server + multithreading (zero fragile pip web framework dependencies).
 """
 
+import argparse
 import os
-import sys
 import json
 import time
 import socket
@@ -88,7 +88,7 @@ class CestinoHTTPHandler(SimpleHTTPRequestHandler):
             info = arduino.get_info()
             info["server_time"] = time.time()
             info["host_ip"] = get_local_ip()
-            info["port"] = PORT
+            info["port"] = self.server.server_port
             self._send_json(200, info)
             return
 
@@ -200,8 +200,24 @@ class CestinoHTTPHandler(SimpleHTTPRequestHandler):
 def main():
     global arduino
 
-    use_mock = "--mock" in sys.argv
-    arduino = ArduinoController(use_mock=use_mock)
+    parser = argparse.ArgumentParser(description="Cestino Intelligente")
+    parser.add_argument("--mock", action="store_true", help="Simulate Arduino")
+    parser.add_argument("--recognition", action="store_true", help="Start the local RF-DETR camera and photo interface")
+    parser.add_argument("--model", type=Path, help="Override the ONNX model used with --recognition")
+    parser.add_argument("--port", type=int, default=PORT)
+    args = parser.parse_args()
+    if args.recognition:
+        from recognition import serve
+
+        try:
+            serve(PROJECT_ROOT, args.port, args.model)
+        except (ImportError, OSError, RuntimeError) as error:
+            parser.exit(1, f"Riconoscimento offline: {error}\n")
+        return
+    if args.model is not None:
+        parser.error("--model requires --recognition")
+
+    arduino = ArduinoController(use_mock=args.mock)
 
     lan_ip = get_local_ip()
     print("=" * 65)
@@ -209,12 +225,12 @@ def main():
     print("=" * 65)
     print(f"[*] Arduino Connection : {arduino.port_info}")
     print(f"[*] Backend Mode       : {arduino.backend}")
-    print(f"[*] Local URL          : http://localhost:{PORT}")
-    print(f"[*] Network URL (Phone): http://{lan_ip}:{PORT}")
+    print(f"[*] Local URL          : http://localhost:{args.port}")
+    print(f"[*] Network URL (Phone): http://{lan_ip}:{args.port}")
     print("=" * 65)
     print("[*] Server avviato. Premi Ctrl+C per interrompere.\n")
 
-    server = ThreadingHTTPServer((HOST, PORT), CestinoHTTPHandler)
+    server = ThreadingHTTPServer((HOST, args.port), CestinoHTTPHandler)
     try:
         server.serve_forever()
     except KeyboardInterrupt:
