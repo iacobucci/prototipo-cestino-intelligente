@@ -1,0 +1,56 @@
+{
+  "classes": [
+    "background",
+    "bag|paper",
+    "bag|plastic",
+    "bottle|glass",
+    "bottle|plastic",
+    "can|metal",
+    "cap|plastic",
+    "cup|paper",
+    "cup|plastic",
+    "film|plastic",
+    "other plastic|plastic",
+    "other|other",
+    "paper|paper",
+    "receipt|paper"
+  ],
+  "threshold": 0.55,
+  "calibration_f1": {
+    "0.15": 0.20967741935483872,
+    "0.25": 0.21052631578947367,
+    "0.35": 0.21415607985480944,
+    "0.45": 0.2077922077922078,
+    "0.55": 0.22631578947368422,
+    "0.65": 0.19607843137254902,
+    "0.75": 0.1953125,
+    "0.85": 0.18779342723004694
+  },
+  "queries": {
+    "bottle|plastic": 237,
+    "background": 12128,
+    "cap|plastic": 59,
+    "other|other": 744,
+    "film|plastic": 353,
+    "cup|plastic": 65,
+    "bag|plastic": 69,
+    "other plastic|plastic": 121,
+    "bottle|glass": 83,
+    "paper|paper": 83,
+    "can|metal": 131,
+    "cup|paper": 54,
+    "bag|paper": 8,
+    "receipt|paper": 290
+  },
+  "images": {
+    "train": 391,
+    "cal": 105
+  },
+  "training_batches": [
+    2,
+    7,
+    10
+  ],
+  "calibration_batch": 4,
+  "solver_iterations": 550
+}

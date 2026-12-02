@@ -1,0 +1,858 @@
+{
+  "taco_images": 60,
+  "taco_instances": 75,
+  "taco_image_ids": [
+    "taco-1381",
+    "taco-381",
+    "taco-120",
+    "taco-573",
+    "taco-1016",
+    "taco-683",
+    "taco-403",
+    "taco-609",
+    "taco-312",
+    "taco-1041",
+    "taco-58",
+    "taco-59",
+    "taco-17",
+    "taco-1306",
+    "taco-239",
+    "taco-1166",
+    "taco-865",
+    "taco-684",
+    "taco-36",
+    "taco-794",
+    "taco-1249",
+    "taco-1025",
+    "taco-1345",
+    "taco-1096",
+    "taco-486",
+    "taco-83",
+    "taco-1441",
+    "taco-306",
+    "taco-1349",
+    "taco-867",
+    "taco-643",
+    "taco-567",
+    "taco-418",
+    "taco-532",
+    "taco-1322",
+    "taco-373",
+    "taco-37",
+    "taco-539",
+    "taco-1339",
+    "taco-468",
+    "taco-793",
+    "taco-369",
+    "taco-29",
+    "taco-1148",
+    "taco-52",
+    "taco-807",
+    "taco-42",
+    "taco-438",
+    "taco-1044",
+    "taco-1110",
+    "taco-1446",
+    "taco-726",
+    "taco-295",
+    "taco-114",
+    "taco-830",
+    "taco-1494",
+    "taco-378",
+    "taco-1160",
+    "taco-673",
+    "taco-1317"
+  ],
+  "background_images": 6,
+  "composite_images": 6,
+  "cord_images": 12,
+  "heldout_taco_images": 56,
+  "heldout_taco_instances": 69,
+  "excluded_batch_ids": [
+    2,
+    4,
+    7,
+    10
+  ],
+  "models": {
+    "baseline": {
+      "perf": {
+        "p50_ms": 2.350384500001468,
+        "p95_ms": 2.4922580000001915,
+        "peak_rss_mib": 76.453125,
+        "frames": 72,
+        "weights_mib": 1.908945083618164
+      },
+      "env": {
+        "system": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+        "cpu_affinity": [
+          0,
+          1
+        ],
+        "cgroup": {
+          "memory.max": "3221225472",
+          "memory.swap.max": "0"
+        },
+        "network": [
+          "lo"
+        ],
+        "ort": "1.23.2"
+      },
+      "sha256": "6c8d61965631c45cb7f4e10d11f386fa27ece61a0c5404a34ad7ab7e5e210e7b",
+      "image_classification": {
+        "single_target_frames": 36,
+        "correct_top1": 18,
+        "correct_at_080": 16,
+        "no_target_taco_frames": 16,
+        "false_accept_taco": 8,
+        "false_accept_background": 3,
+        "cord_paper_at_080": 8
+      },
+      "validation_set": {
+        "paper": {
+          "paper": 0.9991069436073303,
+          "plastic": 0.0008175130351446569,
+          "empty": 7.554265903308988e-05
+        },
+        "plastic": {
+          "paper": 0.0010716029210016131,
+          "plastic": 0.9989138841629028,
+          "empty": 1.4556268070009537e-05
+        },
+        "empty": {
+          "paper": 7.867595741117839e-06,
+          "plastic": 5.885635255253874e-05,
+          "empty": 0.9999332427978516
+        }
+      }
+    },
+    "waste": {
+      "perf": {
+        "p50_ms": 61.21555000000356,
+        "p95_ms": 69.48098500000093,
+        "peak_rss_mib": 148.02734375,
+        "frames": 72,
+        "weights_mib": 11.686598777770996
+      },
+      "env": {
+        "system": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+        "cpu_affinity": [
+          0,
+          1
+        ],
+        "cgroup": {
+          "memory.max": "3221225472",
+          "memory.swap.max": "0"
+        },
+        "network": [
+          "lo"
+        ],
+        "ort": "1.23.2"
+      },
+      "sha256": "deecb3f48ce9265aef58883a6a2a55a8eb2275ae6189d425b7707dbb4bc0cb5c",
+      "taco_material": {
+        "paper": {
+          "gt": 22,
+          "tp": 0,
+          "fp": 0,
+          "fn": 22,
+          "precision": null,
+          "recall": 0.0
+        },
+        "plastic": {
+          "gt": 29,
+          "tp": 0,
+          "fp": 0,
+          "fn": 29,
+          "precision": null,
+          "recall": 0.0
+        },
+        "micro": {
+          "gt": 51,
+          "tp": 0,
+          "fp": 0,
+          "fn": 51,
+          "precision": null,
+          "recall": 0.0
+        }
+      },
+      "heldout_material": {
+        "paper": {
+          "gt": 20,
+          "tp": 0,
+          "fp": 0,
+          "fn": 20,
+          "precision": null,
+          "recall": 0.0
+        },
+        "plastic": {
+          "gt": 28,
+          "tp": 0,
+          "fp": 0,
+          "fn": 28,
+          "precision": null,
+          "recall": 0.0
+        },
+        "micro": {
+          "gt": 48,
+          "tp": 0,
+          "fp": 0,
+          "fn": 48,
+          "precision": null,
+          "recall": 0.0
+        }
+      },
+      "target_false_alarms_on_6_backgrounds": 0,
+      "false_receipt_on_60_taco": 0,
+      "composite_paper": {
+        "gt": 6,
+        "tp": 0,
+        "fp": 0,
+        "fn": 6,
+        "precision": null,
+        "recall": 0.0
+      },
+      "cord_paper": {
+        "gt": 12,
+        "tp": 0,
+        "fp": 0,
+        "fn": 12,
+        "precision": null,
+        "recall": 0.0
+      }
+    },
+    "bower": {
+      "perf": {
+        "p50_ms": 328.75045000000114,
+        "p95_ms": 389.65439500000093,
+        "peak_rss_mib": 389.8828125,
+        "frames": 72,
+        "weights_mib": 110.20574378967285
+      },
+      "env": {
+        "system": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+        "cpu_affinity": [
+          0,
+          1
+        ],
+        "cgroup": {
+          "memory.max": "3221225472",
+          "memory.swap.max": "0"
+        },
+        "network": [
+          "lo"
+        ],
+        "ort": "1.23.2"
+      },
+      "sha256": "dc8d8d3c472153337b3c81c975ca95793a37c79d337c5bd757fe600f5f0c9c8a",
+      "taco_material": {
+        "paper": {
+          "gt": 22,
+          "tp": 3,
+          "fp": 1,
+          "fn": 19,
+          "precision": 0.75,
+          "recall": 0.1364
+        },
+        "plastic": {
+          "gt": 29,
+          "tp": 7,
+          "fp": 12,
+          "fn": 22,
+          "precision": 0.3684,
+          "recall": 0.2414
+        },
+        "micro": {
+          "gt": 51,
+          "tp": 10,
+          "fp": 13,
+          "fn": 41,
+          "precision": 0.4348,
+          "recall": 0.1961
+        }
+      },
+      "heldout_material": {
+        "paper": {
+          "gt": 20,
+          "tp": 3,
+          "fp": 1,
+          "fn": 17,
+          "precision": 0.75,
+          "recall": 0.15
+        },
+        "plastic": {
+          "gt": 28,
+          "tp": 7,
+          "fp": 11,
+          "fn": 21,
+          "precision": 0.3889,
+          "recall": 0.25
+        },
+        "micro": {
+          "gt": 48,
+          "tp": 10,
+          "fp": 12,
+          "fn": 38,
+          "precision": 0.4545,
+          "recall": 0.2083
+        }
+      },
+      "taco_object": {
+        "bottle": {
+          "gt": 27,
+          "tp": 5,
+          "fp": 2,
+          "fn": 22,
+          "precision": 0.7143,
+          "recall": 0.1852
+        },
+        "cup": {
+          "gt": 14,
+          "tp": 2,
+          "fp": 1,
+          "fn": 12,
+          "precision": 0.6667,
+          "recall": 0.1429
+        },
+        "micro": {
+          "gt": 41,
+          "tp": 7,
+          "fp": 3,
+          "fn": 34,
+          "precision": 0.7,
+          "recall": 0.1707
+        }
+      },
+      "target_false_alarms_on_6_backgrounds": 2,
+      "false_receipt_on_60_taco": 0,
+      "composite_paper": {
+        "gt": 6,
+        "tp": 3,
+        "fp": 0,
+        "fn": 3,
+        "precision": 1.0,
+        "recall": 0.5
+      },
+      "cord_paper": {
+        "gt": 12,
+        "tp": 9,
+        "fp": 1,
+        "fn": 3,
+        "precision": 0.9,
+        "recall": 0.75
+      }
+    },
+    "rf": {
+      "perf": {
+        "p50_ms": 210.81574600000152,
+        "p95_ms": 218.80031284999862,
+        "peak_rss_mib": 278.88671875,
+        "frames": 72,
+        "weights_mib": 103.06822299957275
+      },
+      "env": {
+        "system": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+        "cpu_affinity": [
+          0,
+          1
+        ],
+        "cgroup": {
+          "memory.max": "3221225472",
+          "memory.swap.max": "0"
+        },
+        "network": [
+          "lo"
+        ],
+        "ort": "1.23.2"
+      },
+      "sha256": "9cbac6b11ce34a03034e4d5a24cfac5f18632fd6761d1311dd640232088d7fee",
+      "taco_object": {
+        "bottle": {
+          "gt": 27,
+          "tp": 19,
+          "fp": 7,
+          "fn": 8,
+          "precision": 0.7308,
+          "recall": 0.7037
+        },
+        "cup": {
+          "gt": 14,
+          "tp": 3,
+          "fp": 1,
+          "fn": 11,
+          "precision": 0.75,
+          "recall": 0.2143
+        },
+        "micro": {
+          "gt": 41,
+          "tp": 22,
+          "fp": 8,
+          "fn": 19,
+          "precision": 0.7333,
+          "recall": 0.5366
+        }
+      },
+      "target_false_alarms_on_6_backgrounds": null,
+      "false_receipt_on_60_taco": 0
+    },
+    "owl": {
+      "perf": {
+        "p50_ms": 653.9515219999998,
+        "p95_ms": 775.0959907500069,
+        "peak_rss_mib": 375.203125,
+        "frames": 72,
+        "weights_mib": 148.23122024536133
+      },
+      "env": {
+        "system": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+        "cpu_affinity": [
+          0,
+          1
+        ],
+        "cgroup": {
+          "memory.max": "3221225472",
+          "memory.swap.max": "0"
+        },
+        "network": [
+          "lo"
+        ],
+        "ort": "1.23.2"
+      },
+      "sha256": "06af49bd5db977936bcddad2b45d0031072673517579d15b8cb42bf015a94156",
+      "taco_material": {
+        "paper": {
+          "gt": 22,
+          "tp": 4,
+          "fp": 1,
+          "fn": 18,
+          "precision": 0.8,
+          "recall": 0.1818
+        },
+        "plastic": {
+          "gt": 29,
+          "tp": 3,
+          "fp": 7,
+          "fn": 26,
+          "precision": 0.3,
+          "recall": 0.1034
+        },
+        "micro": {
+          "gt": 51,
+          "tp": 7,
+          "fp": 8,
+          "fn": 44,
+          "precision": 0.4667,
+          "recall": 0.1373
+        }
+      },
+      "heldout_material": {
+        "paper": {
+          "gt": 20,
+          "tp": 4,
+          "fp": 1,
+          "fn": 16,
+          "precision": 0.8,
+          "recall": 0.2
+        },
+        "plastic": {
+          "gt": 28,
+          "tp": 3,
+          "fp": 7,
+          "fn": 25,
+          "precision": 0.3,
+          "recall": 0.1071
+        },
+        "micro": {
+          "gt": 48,
+          "tp": 7,
+          "fp": 8,
+          "fn": 41,
+          "precision": 0.4667,
+          "recall": 0.1458
+        }
+      },
+      "taco_object": {
+        "bottle": {
+          "gt": 27,
+          "tp": 8,
+          "fp": 1,
+          "fn": 19,
+          "precision": 0.8889,
+          "recall": 0.2963
+        },
+        "cup": {
+          "gt": 14,
+          "tp": 1,
+          "fp": 0,
+          "fn": 13,
+          "precision": 1.0,
+          "recall": 0.0714
+        },
+        "micro": {
+          "gt": 41,
+          "tp": 9,
+          "fp": 1,
+          "fn": 32,
+          "precision": 0.9,
+          "recall": 0.2195
+        }
+      },
+      "target_false_alarms_on_6_backgrounds": 0,
+      "false_receipt_on_60_taco": 0,
+      "composite_receipt": {
+        "gt": 6,
+        "tp": 0,
+        "fp": 0,
+        "fn": 6,
+        "precision": null,
+        "recall": 0.0
+      },
+      "composite_receipt_top1": {
+        "gt": 6,
+        "tp": 0,
+        "fp": 0,
+        "fn": 6,
+        "precision": null,
+        "recall": 0.0
+      },
+      "composite_paper": {
+        "gt": 6,
+        "tp": 0,
+        "fp": 0,
+        "fn": 6,
+        "precision": null,
+        "recall": 0.0
+      },
+      "cord_receipt": {
+        "gt": 12,
+        "tp": 4,
+        "fp": 0,
+        "fn": 8,
+        "precision": 1.0,
+        "recall": 0.3333
+      },
+      "cord_receipt_top1": {
+        "gt": 12,
+        "tp": 4,
+        "fp": 0,
+        "fn": 8,
+        "precision": 1.0,
+        "recall": 0.3333
+      },
+      "cord_paper": {
+        "gt": 12,
+        "tp": 11,
+        "fp": 1,
+        "fn": 1,
+        "precision": 0.9167,
+        "recall": 0.9167
+      }
+    },
+    "world": {
+      "perf": {
+        "p50_ms": 223.65300000000232,
+        "p95_ms": 247.84930724999708,
+        "peak_rss_mib": 318.4765625,
+        "frames": 72,
+        "weights_mib": 48.87377452850342
+      },
+      "env": {
+        "system": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+        "cpu_affinity": [
+          0,
+          1
+        ],
+        "cgroup": {
+          "memory.max": "3221225472",
+          "memory.swap.max": "0"
+        },
+        "network": [
+          "lo"
+        ],
+        "ort": "1.23.2"
+      },
+      "sha256": "ffb11faed5a86ce421e3e220de826b8e2f0b1e570c7c9bd71defdb8b0e9e1207",
+      "taco_material": {
+        "paper": {
+          "gt": 22,
+          "tp": 7,
+          "fp": 2,
+          "fn": 15,
+          "precision": 0.7778,
+          "recall": 0.3182
+        },
+        "plastic": {
+          "gt": 29,
+          "tp": 2,
+          "fp": 6,
+          "fn": 27,
+          "precision": 0.25,
+          "recall": 0.069
+        },
+        "micro": {
+          "gt": 51,
+          "tp": 9,
+          "fp": 8,
+          "fn": 42,
+          "precision": 0.5294,
+          "recall": 0.1765
+        }
+      },
+      "heldout_material": {
+        "paper": {
+          "gt": 20,
+          "tp": 7,
+          "fp": 2,
+          "fn": 13,
+          "precision": 0.7778,
+          "recall": 0.35
+        },
+        "plastic": {
+          "gt": 28,
+          "tp": 2,
+          "fp": 6,
+          "fn": 26,
+          "precision": 0.25,
+          "recall": 0.0714
+        },
+        "micro": {
+          "gt": 48,
+          "tp": 9,
+          "fp": 8,
+          "fn": 39,
+          "precision": 0.5294,
+          "recall": 0.1875
+        }
+      },
+      "taco_object": {
+        "bottle": {
+          "gt": 27,
+          "tp": 7,
+          "fp": 3,
+          "fn": 20,
+          "precision": 0.7,
+          "recall": 0.2593
+        },
+        "cup": {
+          "gt": 14,
+          "tp": 2,
+          "fp": 0,
+          "fn": 12,
+          "precision": 1.0,
+          "recall": 0.1429
+        },
+        "micro": {
+          "gt": 41,
+          "tp": 9,
+          "fp": 3,
+          "fn": 32,
+          "precision": 0.75,
+          "recall": 0.2195
+        }
+      },
+      "target_false_alarms_on_6_backgrounds": 0,
+      "false_receipt_on_60_taco": 0,
+      "composite_receipt": {
+        "gt": 6,
+        "tp": 0,
+        "fp": 0,
+        "fn": 6,
+        "precision": null,
+        "recall": 0.0
+      },
+      "composite_receipt_top1": {
+        "gt": 6,
+        "tp": 0,
+        "fp": 0,
+        "fn": 6,
+        "precision": null,
+        "recall": 0.0
+      },
+      "composite_paper": {
+        "gt": 6,
+        "tp": 0,
+        "fp": 0,
+        "fn": 6,
+        "precision": null,
+        "recall": 0.0
+      },
+      "cord_receipt": {
+        "gt": 12,
+        "tp": 0,
+        "fp": 0,
+        "fn": 12,
+        "precision": null,
+        "recall": 0.0
+      },
+      "cord_receipt_top1": {
+        "gt": 12,
+        "tp": 0,
+        "fp": 0,
+        "fn": 12,
+        "precision": null,
+        "recall": 0.0
+      },
+      "cord_paper": {
+        "gt": 12,
+        "tp": 0,
+        "fp": 0,
+        "fn": 12,
+        "precision": null,
+        "recall": 0.0
+      }
+    },
+    "adapted": {
+      "perf": {
+        "p50_ms": 203.58735799999295,
+        "p95_ms": 249.35769269998792,
+        "peak_rss_mib": 278.71875,
+        "frames": 72,
+        "weights_mib": 102.9926929473877
+      },
+      "env": {
+        "system": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+        "cpu_affinity": [
+          0,
+          1
+        ],
+        "cgroup": {
+          "memory.max": "3221225472",
+          "memory.swap.max": "0"
+        },
+        "network": [
+          "lo"
+        ],
+        "ort": "1.23.2"
+      },
+      "sha256": "cabbf7d68c302e643d1d534e5099b85e26d8f56e1506ab1857ebfadd99d80fdd",
+      "taco_material": {
+        "paper": {
+          "gt": 22,
+          "tp": 2,
+          "fp": 12,
+          "fn": 20,
+          "precision": 0.1429,
+          "recall": 0.0909
+        },
+        "plastic": {
+          "gt": 29,
+          "tp": 13,
+          "fp": 74,
+          "fn": 16,
+          "precision": 0.1494,
+          "recall": 0.4483
+        },
+        "micro": {
+          "gt": 51,
+          "tp": 15,
+          "fp": 86,
+          "fn": 36,
+          "precision": 0.1485,
+          "recall": 0.2941
+        }
+      },
+      "heldout_material": {
+        "paper": {
+          "gt": 20,
+          "tp": 2,
+          "fp": 12,
+          "fn": 18,
+          "precision": 0.1429,
+          "recall": 0.1
+        },
+        "plastic": {
+          "gt": 28,
+          "tp": 13,
+          "fp": 72,
+          "fn": 15,
+          "precision": 0.1529,
+          "recall": 0.4643
+        },
+        "micro": {
+          "gt": 48,
+          "tp": 15,
+          "fp": 84,
+          "fn": 33,
+          "precision": 0.1515,
+          "recall": 0.3125
+        }
+      },
+      "taco_object": {
+        "bottle": {
+          "gt": 27,
+          "tp": 13,
+          "fp": 39,
+          "fn": 14,
+          "precision": 0.25,
+          "recall": 0.4815
+        },
+        "cup": {
+          "gt": 14,
+          "tp": 1,
+          "fp": 6,
+          "fn": 13,
+          "precision": 0.1429,
+          "recall": 0.0714
+        },
+        "micro": {
+          "gt": 41,
+          "tp": 14,
+          "fp": 45,
+          "fn": 27,
+          "precision": 0.2373,
+          "recall": 0.3415
+        }
+      },
+      "target_false_alarms_on_6_backgrounds": 1,
+      "false_receipt_on_60_taco": 9,
+      "composite_receipt": {
+        "gt": 6,
+        "tp": 6,
+        "fp": 23,
+        "fn": 0,
+        "precision": 0.2069,
+        "recall": 1.0
+      },
+      "composite_receipt_top1": {
+        "gt": 6,
+        "tp": 6,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "composite_paper": {
+        "gt": 6,
+        "tp": 6,
+        "fp": 23,
+        "fn": 0,
+        "precision": 0.2069,
+        "recall": 1.0
+      },
+      "cord_receipt": {
+        "gt": 12,
+        "tp": 12,
+        "fp": 87,
+        "fn": 0,
+        "precision": 0.1212,
+        "recall": 1.0
+      },
+      "cord_receipt_top1": {
+        "gt": 12,
+        "tp": 10,
+        "fp": 2,
+        "fn": 2,
+        "precision": 0.8333,
+        "recall": 0.8333
+      },
+      "cord_paper": {
+        "gt": 12,
+        "tp": 12,
+        "fp": 87,
+        "fn": 0,
+        "precision": 0.1212,
+        "recall": 1.0
+      }
+    }
+  }
+}

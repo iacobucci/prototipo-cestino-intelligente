@@ -11,6 +11,20 @@ Il sistema combina:
 
 ---
 
+## Riconoscimento offline di oggetti e materiali
+
+Su questo PC, dalla radice del progetto in PowerShell, puoi avviare l'interfaccia RF-DETR con l'ambiente Python Windows preparato per il benchmark.
+
+```powershell
+& .\training\data\raw\edge-bench\windows-venv\Scripts\python.exe server/server.py --recognition
+```
+
+Apri `http://127.0.0.1:8080` e scegli **Prova un esempio**, **Carica foto** o **Avvia fotocamera**. Il browser invia il fotogramma alla API locale e disegna i riquadri con tipo di oggetto, materiale e punteggio. Il server carica il modello ONNX una volta all'avvio. Questa modalità è dedicata alla visione. Lo smistamento con Arduino si avvia con il comando standard documentato sotto.
+
+Su Linux, usa `python3 server/server.py --recognition` dall'ambiente con ONNX Runtime CPU, NumPy e Pillow. Il [benchmark](training/edge_benchmark/README.md) documenta anche come ricostruire il grafo ONNX da un clone pulito e le misure di accuratezza. `--model` consente di specificare il percorso del grafo RF-DETR adattato.
+
+---
+
 ## 📁 Struttura della Repository
 
 ```
