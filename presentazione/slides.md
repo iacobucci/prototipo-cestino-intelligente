@@ -238,10 +238,10 @@ TAM SAM SOM Opportunità di mercato europea Smart Home & Smart Waste Bin | CAGR 
           AI offline
         </h2>
         <p class="text-[0.92rem] text-[#64748B] leading-snug">
-          Privacy totale, zero costi ricorrenti
+          Elaborazione locale, zero costi ricorrenti
         </p>
       </div>
-      <img src="/images/inferenza_locale.png" alt="AI offline e privacy" class="h-48 w-auto object-contain" />
+      <img src="/images/inferenza_locale.png" alt="AI offline" class="h-48 w-auto object-contain" />
     </div>
     <div class="flex flex-col items-center text-center">
       <div class="h-32 flex flex-col items-center justify-start mb-3">
@@ -257,19 +257,19 @@ TAM SAM SOM Opportunità di mercato europea Smart Home & Smart Waste Bin | CAGR 
     <div class="flex flex-col items-center text-center">
       <div class="h-32 flex flex-col items-center justify-start mb-3">
         <h2 class="text-[1.45rem] font-extrabold text-[#0F172A] leading-snug mb-1.5">
-          Aggiornamenti automatici opt-in
+          Sicurezza by design
         </h2>
         <p class="text-[0.92rem] text-[#64748B] leading-snug">
-          Regole di smistamento sempre aggiornate
+          Nessun dato o immagine esce di casa
         </p>
       </div>
-      <img src="/images/ota.png" alt="Aggiornamenti OTA delle regole di smistamento" class="h-48 w-auto object-contain" />
+      <img src="/images/lock.png" alt="Sicurezza by design" class="h-48 w-auto object-contain" />
     </div>
   </div>
 </div>
 
 <!--
-⏱️ 15s SCRIPT RELATORE: "Il nostro vantaggio sta nella semplicità: l'AI gira offline sul dispositivo, con privacy totale e zero costi cloud. L'hardware usa componenti essenziali — più semplici di uno smartphone di fascia bassa — per un costo di 35 euro. E grazie agli aggiornamenti OTA, le regole di smistamento si aggiornano automaticamente."
+⏱️ 15s SCRIPT RELATORE: "Il nostro vantaggio sta nella semplicità: l'AI gira offline sul dispositivo, con zero latenza e zero costi cloud ricorrenti. L'hardware usa componenti essenziali — più semplici di uno smartphone economico — per un costo di 35 euro. E grazie all'inferenza locale, nessuna immagine o dato lascia mai la casa, garantendo sicurezza e privacy by design."
 -->
 
 ---
