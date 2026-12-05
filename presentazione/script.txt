@@ -7,11 +7,11 @@ Slide 8 — TECH (03:10 – 03:35 · 25s)
 
 Il nostro vantaggio tecnologico sta in tre scelte precise:
 
-1. AI offline: il modello di intelligenza artificiale gira interamente in locale, garantendo massima privacy e nessun costo di cloud.
+AI offline: il modello di intelligenza artificiale gira interamente in locale, garantendo massima privacy e nessun costo di cloud.
 
-2. Componenti essenziali: l'hardware del nostro dispositivo è facilmente reperibile ad un basso costo
+Componenti essenziali: l'hardware del nostro dispositivo è facilmente reperibile ad un basso costo
 
-3. Offriamo un sistema che aggiorna le regole di smistamento automaticamente al variare delle normative locali.
+Sicurezza da design: nessun dato o immagine esce di casa attraverso internet
 
 ──────
 Slide 9 — Prezzo, Costi e Volumi (03:35 – 04:10 · 35s)
@@ -38,6 +38,7 @@ Dietro ICONICO c'è il team di Glitching Cats: otto persone con competenze
 complementari tra intelligenza artificiale, elettronica, meccanica, design e sviluppo di prodotto
 
 Nicole, Martina, Lorenzo, Alessandro, Valerio, Niccolò, Alessandro e Mirko.
+
 ──────
 Slide 12 — Chiusura (04:48 – 05:00 · 12s)
 
