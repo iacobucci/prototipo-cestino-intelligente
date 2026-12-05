@@ -26,7 +26,7 @@ mdc: true
   <div class="flex flex-col items-center gap-1.5">
     <img src="/images/image2.png" alt="Glitching Cats" class="h-24 w-auto object-contain" />
     <div class="text-[0.9rem] font-bold tracking-wider text-[#0F172A] leading-tight uppercase">
-      GLITCHING<br />CATS
+      GLITCHING CATS
     </div>
   </div>
 </div>
@@ -35,7 +35,7 @@ mdc: true
 
 <!-- Slide 2: Il Problema -->
 <div class="w-[980px] h-[552px] relative overflow-hidden bg-white px-14 pt-6 flex flex-col">
-  <div class="kicker mb-1 relative z-10">IL<br />PROBLEMA</div>
+  <div class="kicker mb-1 relative z-10">IL PROBLEMA</div>
   <div class="text-[4.6rem] font-extrabold text-[#0F172A] leading-none tracking-tight mt-0.5 relative z-10">
     63%
   </div>
@@ -61,7 +61,7 @@ Aggiungere immagini e altri 2 numeri?
 <!-- Slide 3: Il Target -->
 <div class="w-[980px] h-[552px] bg-white flex flex-col justify-between py-14 px-16">
   <div class="flex items-start gap-20 mt-4">
-    <div class="kicker pt-2">IL<br />TARGET</div>
+    <div class="kicker pt-2">IL TARGET</div>
     <div>
       <h1 class="text-[2.9rem] font-bold text-[#0F172A] leading-tight mb-4">
         Cosa ci mettiamo qui?
@@ -191,7 +191,7 @@ TAM SAM SOM Opportunità di mercato europea Smart Home & Smart Waste Bin | CAGR 
 <!-- Slide 7: Il Prodotto -->
 <div class="w-[980px] h-[552px] bg-white relative overflow-hidden flex items-center px-16">
   <div class="w-[42%] z-10">
-    <div class="kicker mb-4">IL<br />PRODOTTO</div>
+    <div class="kicker mb-4">IL PRODOTTO</div>
     <h1 class="text-[3.4rem] font-extrabold text-[#0F172A] tracking-tight leading-none mb-8">
       ICONICO
     </h1>
