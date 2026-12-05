@@ -1,6 +1,5 @@
 ---
 theme: default
-layout: none
 title: iconico — The Smart Bin
 info: |
   ICONICO | GLITCHING CATS
@@ -20,7 +19,7 @@ mdc: true
     <img src="/images/image1.png" alt="iconico logo" class="h-36 w-auto object-contain" />
     <span class="text-[6.2rem] font-extrabold tracking-tight text-[#0F172A] leading-none">iconico</span>
   </div>
-  <p class="text-[1.45rem] text-[#64748B] font-normal max-w-md leading-snug mb-8">
+  <p class="text-[1.45rem] text-[#64748B] font-normal leading-snug mb-8">
     The Smart Bin. La differenziata a sforzo zero.
   </p>
   <div class="flex flex-col items-center gap-1.5">
@@ -34,8 +33,8 @@ mdc: true
 ---
 
 <!-- Slide 2: Il Problema -->
-<div class="w-[980px] h-[552px] relative overflow-hidden bg-white px-14 pt-6 flex flex-col">
-  <div class="kicker mb-1 relative z-10">IL PROBLEMA</div>
+<div class="w-[980px] h-[552px] relative overflow-hidden bg-white px-14 pt-16 flex flex-col">
+  <div class="kicker">IL PROBLEMA</div>
   <div class="text-[4.6rem] font-extrabold text-[#0F172A] leading-none tracking-tight mt-0.5 relative z-10">
     63%
   </div>
@@ -59,21 +58,27 @@ Aggiungere immagini e altri 2 numeri?
 ---
 
 <!-- Slide 3: Il Target -->
-<div class="w-[980px] h-[552px] bg-white flex flex-col justify-between py-14 px-16">
-  <div class="flex items-start gap-20 mt-4">
-    <div class="kicker pt-2">IL TARGET</div>
-    <div>
-      <h1 class="text-[2.9rem] font-bold text-[#0F172A] leading-tight mb-4">
-        Cosa ci mettiamo qui?
-      </h1>
-      <ul class="text-[2.5rem] font-bold text-[#0F172A] space-y-2 list-none pl-0">
-        <li>- &nbsp;Famiglie</li>
-        <li>- &nbsp;Giovani lavoratori</li>
-      </ul>
+<div class="w-[980px] h-[552px] relative bg-white flex flex-col justify-center px-14">
+  <div class="kicker">IL TARGET</div>
+  <div class="grid grid-cols-3 gap-10 items-start pt-10">
+    <div class="flex flex-col items-center text-center">
+      <h2 class="h-16 flex items-start justify-center text-[1.45rem] font-extrabold text-[#0F172A] leading-snug mb-5">
+	  	Nuclei familiari
+      </h2>
+      <img src="/images/families.png" alt="Famiglie urbane" class="h-60 w-auto object-contain" />
     </div>
-  </div>
-  <div class="text-[2.7rem] font-bold text-[#0F172A] leading-tight mb-6 pl-4">
-    → Ai lavoratori non giovani non vendiamo?
+    <div class="flex flex-col items-center text-center">
+      <h2 class="h-16 flex items-start justify-center text-[1.45rem] font-extrabold text-[#0F172A] leading-snug mb-5">
+        Professionisti
+      </h2>
+      <img src="/images/professionals.png" alt="Professionisti in città" class="h-60 w-auto object-contain" />
+    </div>
+    <div class="flex flex-col items-center text-center">
+      <h2 class="h-16 flex items-start justify-center text-[1.45rem] font-extrabold text-[#0F172A] leading-snug mb-5">
+        Zone con raccolta rigida
+      </h2>
+      <img src="/images/tari.png" alt="Chi rischia sanzioni" class="h-60 w-auto object-contain" />
+    </div>
   </div>
 </div>
 
@@ -116,9 +121,9 @@ Aggiungere immagini e altri 2 numeri?
 ---
 
 <!-- Slide 5: Market Size -->
-<div class="w-[980px] h-[552px] bg-white flex flex-col justify-between py-10 px-14">
-  <div class="flex items-center justify-between">
-    <div class="kicker">MARKET SIZE</div>
+<div class="w-[980px] h-[552px] relative bg-white flex flex-col justify-between py-9 px-14">
+  <div class="kicker">MARKET SIZE</div>
+  <div class="flex items-center justify-end">
     <div class="bg-[#D1FAE5] text-[#059669] px-4 py-1.5 rounded-full text-[0.78rem] font-bold tracking-wide">
       CAGR +12,5% (2024–2030)
     </div>
@@ -166,8 +171,8 @@ TAM SAM SOM Opportunità di mercato europea Smart Home & Smart Waste Bin | CAGR 
 ---
 
 <!-- Slide 6: Competitors -->
-<div class="w-[980px] h-[552px] bg-white flex flex-col py-9 px-12">
-  <div class="kicker mb-2">COMPETITORS</div>
+<div class="w-[980px] h-[552px] relative bg-white flex flex-col pt-16 pb-9 px-12">
+  <div class="kicker">COMPETITORS</div>
   <div class="flex-1 min-h-0">
     <CompetitorsChart
       :items="[
@@ -189,9 +194,9 @@ TAM SAM SOM Opportunità di mercato europea Smart Home & Smart Waste Bin | CAGR 
 ---
 
 <!-- Slide 7: Il Prodotto -->
-<div class="w-[980px] h-[552px] bg-white relative overflow-hidden flex items-center px-16">
+<div class="w-[980px] h-[552px] bg-white relative overflow-hidden flex items-center px-14">
+  <div class="kicker">IL PRODOTTO</div>
   <div class="w-[42%] z-10">
-    <div class="kicker mb-4">IL PRODOTTO</div>
     <h1 class="text-[3.4rem] font-extrabold text-[#0F172A] tracking-tight leading-none mb-8">
       ICONICO
     </h1>
@@ -224,7 +229,7 @@ TAM SAM SOM Opportunità di mercato europea Smart Home & Smart Waste Bin | CAGR 
 ---
 
 <!-- Slide 8: TECH (due stub affiancati + spazio per disegni) -->
-<div class="w-[980px] h-[552px] bg-white flex flex-col justify-between py-10 px-16">
+<div class="w-[980px] h-[552px] relative bg-white flex flex-col justify-between pt-20 pb-10 px-14">
   <div class="kicker">TECH</div>
   <div class="grid grid-cols-2 gap-14 mt-6">
     <div class="border-l-4 border-[#10B981] pl-5">
@@ -256,9 +261,9 @@ TAM SAM SOM Opportunità di mercato europea Smart Home & Smart Waste Bin | CAGR 
 ---
 
 <!-- Slide 9: Prezzo, Costi e Volumi -->
-<div class="w-[980px] h-[552px] bg-white flex items-center gap-8 px-14">
+<div class="w-[980px] h-[552px] relative bg-white flex items-center gap-8 px-14">
+  <div class="kicker">PREZZO, COSTI E VOLUMI</div>
   <div class="w-[32%] flex flex-col justify-center">
-    <div class="kicker mb-3">PREZZO, COSTI E VOLUMI</div>
     <div class="mb-6">
       <div class="text-[1.25rem] font-bold text-[#0F172A]">Prezzo per unità</div>
       <div class="text-[3.6rem] font-extrabold text-[#10B981] leading-none mt-1">89€</div>
@@ -297,10 +302,10 @@ Il prototipo
 ---
 
 <!-- Slide 11: Il Team -->
-<div class="w-[980px] h-[552px] bg-white flex flex-col justify-between py-10 px-16">
-  <div class="flex items-center justify-between">
-    <div class="kicker">IL TEAM</div>
-    <div class="text-[0.78rem] font-bold tracking-wider text-[#64748B] uppercase">GLITCHING CATS</div>
+<div class="w-[980px] h-[552px] relative bg-white flex flex-col justify-between py-9 px-14">
+  <div class="kicker">IL TEAM</div>
+  <div class="flex items-center justify-end">
+	<img src="/images/image2.png" alt="Glitching Cats" class="h-12 w-auto object-contain" />
   </div>
   <div class="grid grid-cols-4 gap-x-8 gap-y-7 my-auto">
     <div class="flex flex-col items-center">

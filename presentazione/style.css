@@ -15,9 +15,14 @@
   height: 552px;
   padding: 0;
   margin: 0;
+  position: relative;
 }
 
 .kicker {
+  position: absolute;
+  top: 36px;
+  left: 56px;
+  z-index: 20;
   color: var(--emerald);
   font-size: 0.78rem;
   font-weight: 700;

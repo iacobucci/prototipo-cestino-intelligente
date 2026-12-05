@@ -57,7 +57,7 @@ withDefaults(
               v-if="item.logo"
               :src="item.logo"
               :alt="item.name"
-              class="w-12 h-12 object-contain mb-1.5"
+              class="w-24 h-24 object-contain mb-1.5"
             />
             <span v-else class="w-7 h-7 rounded-full bg-[#10B981] mb-1.5 shadow-sm" />
             <span class="text-[1.25rem] font-extrabold text-[#059669] tracking-wide">{{ item.name }}</span>
