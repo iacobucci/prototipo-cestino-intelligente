@@ -228,34 +228,33 @@ TAM SAM SOM Opportunità di mercato europea Smart Home & Smart Waste Bin | CAGR 
 
 ---
 
-<!-- Slide 8: TECH (due stub affiancati + spazio per disegni) -->
-<div class="w-[980px] h-[552px] relative bg-white flex flex-col justify-between pt-20 pb-10 px-14">
+<!-- Slide 8: TECH -->
+<div class="w-[980px] h-[552px] relative bg-white flex flex-col justify-center px-16">
   <div class="kicker">TECH</div>
-  <div class="grid grid-cols-2 gap-14 mt-6">
-    <div class="border-l-4 border-[#10B981] pl-5">
-      <h2 class="text-[2rem] font-extrabold text-[#0F172A] leading-tight mb-2">
-        AI locale
+  <div class="grid grid-cols-2 gap-16 items-start pt-10">
+    <div class="flex flex-col items-center text-center">
+      <h2 class="text-[1.7rem] font-extrabold text-[#0F172A] leading-snug mb-1.5">
+        AI offline
       </h2>
-      <p class="text-[1.05rem] text-[#64748B] leading-relaxed">
-        Zero cloud, zero latenza, privacy totale. Funziona anche offline.
+      <p class="text-[1rem] text-[#64748B] mb-6">
+        Privacy totale, zero costi cloud
       </p>
+      <img src="/images/inferenza_locale.png" alt="AI offline e privacy" class="h-56 w-auto object-contain" />
     </div>
-    <div class="border-l-4 border-[#0F172A] pl-5">
-      <h2 class="text-[2rem] font-extrabold text-[#0F172A] leading-tight mb-2">
-        Hardware essenziale
+    <div class="flex flex-col items-center text-center">
+      <h2 class="text-[1.7rem] font-extrabold text-[#0F172A] leading-snug mb-1.5">
+        Componenti essenziali
       </h2>
-      <p class="text-[1.05rem] text-[#64748B] leading-relaxed">
-        Componenti standard e meccanica semplice: 35€ a unità fin dai primi lotti.
+      <p class="text-[1rem] text-[#64748B] mb-6">
+        Più semplice di uno smartphone economico
       </p>
+      <img src="/images/hardware.png" alt="Componenti essenziali" class="h-56 w-auto object-contain" />
     </div>
-  </div>
-  <div class="flex-1 flex items-center justify-center">
-    <!-- Spazio libero per i disegni -->
   </div>
 </div>
 
 <!--
-⏱️ 15s SCRIPT RELATORE: "Il nostro vantaggio competitivo sta sotto il coperchio: la rete neurale gira interamente in locale, a bordo dispositivo. Questo significa zero costi cloud ricorrenti, risposta istantanea e funzionamento garantito anche senza Wi-Fi. Abbinato a un hardware essenziale con componenti standard, ci permette di produrre ICONICO a 35 euro fin dai primi volumi."
+⏱️ 15s SCRIPT RELATORE: "Il nostro vantaggio sta nella semplicità: l'AI gira tutta offline sul dispositivo, garantendo privacy totale e zero costi cloud. E l'hardware usa componenti essenziali — più semplici di uno smartphone di fascia bassa — per mantenere il costo a 35 euro."
 -->
 
 ---
