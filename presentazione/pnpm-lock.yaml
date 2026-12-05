@@ -17,6 +17,10 @@ importers:
       vue:
         specifier: ^3.5.0
         version: 3.5.47(typescript@6.0.3)
+    devDependencies:
+      vite-plugin-singlefile:
+        specifier: ^2.3.4
+        version: 2.3.4(vite@8.4.1(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1))
 
 packages:
 
@@ -2784,6 +2788,16 @@ packages:
     resolution: {integrity: sha512-8ajL5WG5BmYcC8zxeLOa3byCUG2AopKDAdNK7zStPHaRYYz1mxXBaeNFLu6vTEXj8UmXAsb5WlEmBBYwtlPEwA==}
     peerDependencies:
       vite: '>=5.0.0'
+
+  vite-plugin-singlefile@2.3.4:
+    resolution: {integrity: sha512-1FAhlTCL6KJDpSUudrVU+gspapvS+tmKCg70vwNaAU6tyXn3E/C6+NnwQIze06byhBRv7VggZ78K0h+J/Rsdrg==}
+    engines: {node: '>18.0.0'}
+    peerDependencies:
+      rollup: ^4.59.0
+      vite: ^5.4.21 || ^6.0.0 || ^7.0.0 || ^8.0.0
+    peerDependenciesMeta:
+      rollup:
+        optional: true
 
   vite-plugin-static-copy@4.1.1:
     resolution: {integrity: sha512-GrlA8YklrAfSyxJ4M3fdQLOo9oNkp56IM9FYgX/WtEgeIFkPwhu4wzpufBCIuNKCa6Fn77FkRdYxkHqV0FwjAw==}
@@ -6317,6 +6331,11 @@ snapshots:
       vite: 8.4.1(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1)
     transitivePeerDependencies:
       - supports-color
+
+  vite-plugin-singlefile@2.3.4(vite@8.4.1(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1)):
+    dependencies:
+      picomatch: 4.0.7
+      vite: 8.4.1(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1)
 
   vite-plugin-static-copy@4.1.1(vite@8.4.1(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1)):
     dependencies:

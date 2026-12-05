@@ -2,14 +2,15 @@
 theme: default
 title: iconico — The Smart Bin
 info: |
-  ICONICO | GLITCHING CATS
-  The Smart Bin. La differenziata a sforzo zero.
+    ICONICO | GLITCHING CATS
+    The Smart Bin. La differenziata a sforzo zero.
 colorSchema: light
 aspectRatio: 16/9
 canvasWidth: 980
 drawings:
-  persist: false
+    persist: false
 transition: slide-left
+routerMode: hash
 mdc: true
 ---
 
@@ -237,9 +238,9 @@ TAM SAM SOM Opportunità di mercato europea Smart Home & Smart Waste Bin | CAGR 
         <h2 class="text-[1.45rem] font-extrabold text-[#0F172A] leading-snug mb-1.5">
           AI offline
         </h2>
-        <p class="text-[0.92rem] text-[#64748B] leading-snug">
+        <!-- <p class="text-[0.92rem] text-[#64748B] leading-snug">
           Elaborazione locale, zero costi ricorrenti
-        </p>
+        </p> -->
       </div>
       <img src="/images/inferenza_locale.png" alt="AI offline" class="h-48 w-auto object-contain" />
     </div>
@@ -248,9 +249,9 @@ TAM SAM SOM Opportunità di mercato europea Smart Home & Smart Waste Bin | CAGR 
         <h2 class="text-[1.45rem] font-extrabold text-[#0F172A] leading-snug mb-1.5">
           Componenti essenziali
         </h2>
-        <p class="text-[0.92rem] text-[#64748B] leading-snug">
+        <!-- <p class="text-[0.92rem] text-[#64748B] leading-snug">
           Più semplice di uno smartphone economico
-        </p>
+        </p> -->
       </div>
       <img src="/images/hardware.png" alt="Componenti essenziali" class="h-48 w-auto object-contain" />
     </div>
@@ -259,9 +260,9 @@ TAM SAM SOM Opportunità di mercato europea Smart Home & Smart Waste Bin | CAGR 
         <h2 class="text-[1.45rem] font-extrabold text-[#0F172A] leading-snug mb-1.5">
           Sicurezza by design
         </h2>
-        <p class="text-[0.92rem] text-[#64748B] leading-snug">
+        <!-- <p class="text-[0.92rem] text-[#64748B] leading-snug">
           Nessun dato o immagine esce di casa
-        </p>
+        </p> -->
       </div>
       <img src="/images/lock.png" alt="Sicurezza by design" class="h-48 w-auto object-contain" />
     </div>

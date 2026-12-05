@@ -2,7 +2,8 @@
   "name": "iconico-presentazione",
   "private": true,
   "scripts": {
-    "build": "slidev build",
+    "build": "slidev build --base ./",
+    "build:single": "node scripts/build-singlefile.mjs",
     "dev": "slidev --open",
     "export": "slidev export"
   },
@@ -10,5 +11,8 @@
     "@slidev/cli": "^53.2.1",
     "@slidev/theme-default": "latest",
     "vue": "^3.5.0"
+  },
+  "devDependencies": {
+    "vite-plugin-singlefile": "^2.3.4"
   }
 }
