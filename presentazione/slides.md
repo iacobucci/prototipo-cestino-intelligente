@@ -16,14 +16,14 @@ mdc: true
 <!-- Slide 1: Cover -->
 <div class="w-[980px] h-[552px] flex flex-col items-center justify-center text-center select-none bg-white">
   <div class="flex items-center justify-center gap-6 mb-4">
-    <img src="/images/image1.png" alt="iconico logo" class="h-36 w-auto object-contain" />
+    <img src="/images/logo_iconico.png" alt="iconico logo" class="h-36 w-auto object-contain" />
     <span class="text-[6.2rem] font-extrabold tracking-tight text-[#0F172A] leading-none">iconico</span>
   </div>
   <p class="text-[1.45rem] text-[#64748B] font-normal leading-snug mb-8">
     The Smart Bin. La differenziata a sforzo zero.
   </p>
   <div class="flex flex-col items-center gap-1.5">
-    <img src="/images/image2.png" alt="Glitching Cats" class="h-24 w-auto object-contain" />
+    <img src="/images/logo_glitching_cats.png" alt="Glitching Cats" class="h-24 w-auto object-contain" />
     <div class="text-[0.9rem] font-bold tracking-wider text-[#0F172A] leading-tight uppercase">
       GLITCHING CATS
     </div>
@@ -45,7 +45,7 @@ mdc: true
     «Nel dubbio, finisce nell'indifferenziata.» &nbsp;•&nbsp; 4-5 bidoni in cucina &nbsp;•&nbsp; Rischio sanzioni
   </p>
   <img
-    src="/images/image3.png"
+    src="/images/horizontal_trash_cans.png"
     alt="Illustrazione problema rifiuti"
     class="absolute bottom-0 left-0 w-full h-auto pointer-events-none"
   />
@@ -185,7 +185,7 @@ TAM SAM SOM Opportunità di mercato europea Smart Home & Smart Waste Bin | CAGR 
         { name: 'Simplehuman', description: 'Sensore touchless, manuale', x: 6, y: 63 },
         { name: 'Townew', description: 'Autosigillante, 1 scomparto', x: 16, y: 80 },
         { name: 'Joseph Joseph', description: 'Totem multi-vano meccanico', x: 10, y: 92 },
-        { name: 'ICONICO', x: 73, y: 74, highlight: true, logo: '/images/image1.png' },
+        { name: 'ICONICO', x: 73, y: 74, highlight: true, logo: '/images/logo_iconico.png' },
       ]"
     />
   </div>
@@ -207,9 +207,9 @@ TAM SAM SOM Opportunità di mercato europea Smart Home & Smart Waste Bin | CAGR 
     </div>
   </div>
   <div class="absolute right-0 top-0 bottom-0 w-[59%] pointer-events-none">
-    <img src="/images/image5.png" alt="ICONICO layer 1" class="absolute inset-0 w-full h-full object-contain object-right" />
+    <img src="/images/iconico-3.png" alt="ICONICO layer 1" class="absolute inset-0 w-full h-full object-contain object-right" />
     <img
-      src="/images/image6.png"
+      src="/images/iconico-2.png"
       alt="ICONICO coperchio"
       class="absolute inset-0 w-full h-full object-contain object-right"
       :style="{
@@ -217,7 +217,7 @@ TAM SAM SOM Opportunità di mercato europea Smart Home & Smart Waste Bin | CAGR 
         transition: 'transform 2s ease-in-out',
       }"
     />
-    <img src="/images/image7.png" alt="ICONICO layer 3" class="absolute inset-0 w-full h-full object-contain object-right" />
+    <img src="/images/iconico-1.png" alt="ICONICO layer 3" class="absolute inset-0 w-full h-full object-contain object-right" />
     <span v-click class="hidden" />
   </div>
 </div>
@@ -306,7 +306,7 @@ TAM SAM SOM Opportunità di mercato europea Smart Home & Smart Waste Bin | CAGR 
 
 <!-- Slide 10: Il Prototipo -->
 <div class="w-[980px] h-[552px] bg-black flex items-center justify-center overflow-hidden p-0">
-  <img src="/images/image10.gif" alt="Prototipo ICONICO in azione" class="w-full h-full object-cover" />
+  <img src="/images/prototipo.gif" alt="Prototipo ICONICO in azione" class="w-full h-full object-cover" />
 </div>
 
 <!--
@@ -319,7 +319,7 @@ Il prototipo
 <div class="w-[980px] h-[552px] relative bg-white flex flex-col justify-between py-9 px-14">
   <div class="kicker">IL TEAM</div>
   <div class="flex items-center justify-end">
-	<img src="/images/image2.png" alt="Glitching Cats" class="h-12 w-auto object-contain" />
+	<img src="/images/logo_glitching_cats.png" alt="Glitching Cats" class="h-12 w-auto object-contain" />
   </div>
   <div class="grid grid-cols-4 gap-x-8 gap-y-7 my-auto">
     <div class="flex flex-col items-center">
@@ -370,5 +370,5 @@ Il prototipo
   <div class="text-[0.95rem] font-bold text-[#10B981] tracking-wider uppercase mb-6">
     ICONICO &nbsp;|&nbsp; GLITCHING CATS
   </div>
-  <img src="/images/image2.png" alt="Glitching Cats" class="h-24 w-auto object-contain" />
+  <img src="/images/logo_glitching_cats.png" alt="Glitching Cats" class="h-24 w-auto object-contain" />
 </div>
