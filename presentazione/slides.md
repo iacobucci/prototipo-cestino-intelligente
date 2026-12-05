@@ -32,8 +32,6 @@ mdc: true
 </div>
 
 ---
-layout: none
----
 
 <!-- Slide 2: Il Problema -->
 <div class="w-[980px] h-[552px] relative overflow-hidden bg-white px-14 pt-6 flex flex-col">
@@ -59,8 +57,6 @@ Aggiungere immagini e altri 2 numeri?
 -->
 
 ---
-layout: none
----
 
 <!-- Slide 3: Il Target -->
 <div class="w-[980px] h-[552px] bg-white flex flex-col justify-between py-14 px-16">
@@ -81,8 +77,6 @@ layout: none
   </div>
 </div>
 
----
-layout: none
 ---
 
 <!-- Slide 4: I Clienti e l'Opportunità Europea -->
@@ -119,8 +113,6 @@ layout: none
 ⏱️ 00:30 - 00:55 (25s) SCRIPT RELATORE: "Questo non è solo un problema italiano: è la realtà quotidiana di quasi 200 milioni di nuclei familiari nell'Unione Europea. Con il Green Deal e le direttive comunitarie, l'Europa impone di riciclare il 60% dei rifiuti urbani entro il 2030. Allo stesso tempo, il mercato europeo della Smart Home supera i 30 miliardi di euro: i cittadini sono pronti ad adottare tecnologie che rendano la sostenibilità semplice e accessibile, a partire dalla propria cucina." 💡 RITMO: Scandisci con decisione '200 Milioni', '30 Miliardi', '60%'. La platea ascolta i numeri mentre vede solo i dati chiave.
 -->
 
----
-layout: none
 ---
 
 <!-- Slide 5: Market Size -->
@@ -172,8 +164,6 @@ TAM SAM SOM Opportunità di mercato europea Smart Home & Smart Waste Bin | CAGR 
 -->
 
 ---
-layout: none
----
 
 <!-- Slide 6: Competitors -->
 <div class="w-[980px] h-[552px] bg-white flex flex-col py-9 px-12">
@@ -196,8 +186,6 @@ layout: none
   </div>
 </div>
 
----
-layout: none
 ---
 
 <!-- Slide 7: Il Prodotto -->
@@ -234,8 +222,6 @@ layout: none
 -->
 
 ---
-layout: none
----
 
 <!-- Slide 8: TECH (due stub affiancati + spazio per disegni) -->
 <div class="w-[980px] h-[552px] bg-white flex flex-col justify-between py-10 px-16">
@@ -268,8 +254,6 @@ layout: none
 -->
 
 ---
-layout: none
----
 
 <!-- Slide 9: Prezzo, Costi e Volumi -->
 <div class="w-[980px] h-[552px] bg-white flex items-center gap-8 px-14">
@@ -300,8 +284,6 @@ layout: none
 </div>
 
 ---
-layout: none
----
 
 <!-- Slide 10: Il Prototipo -->
 <div class="w-[980px] h-[552px] bg-black flex items-center justify-center overflow-hidden p-0">
@@ -312,8 +294,6 @@ layout: none
 Il prototipo
 -->
 
----
-layout: none
 ---
 
 <!-- Slide 11: Il Team -->
@@ -358,8 +338,6 @@ layout: none
   </div>
 </div>
 
----
-layout: none
 ---
 
 <!-- Slide 12: Closing -->
