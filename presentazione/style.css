@@ -1,0 +1,27 @@
+:root {
+  --slidev-theme-primary: #10b981;
+  --navy: #0f172a;
+  --slate-muted: #64748b;
+  --emerald: #10b981;
+  --emerald-dark: #059669;
+  --emerald-soft: #d1fae5;
+}
+
+.slidev-layout {
+  font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  color: var(--navy);
+  background-color: #ffffff;
+  width: 980px;
+  height: 552px;
+  padding: 0;
+  margin: 0;
+}
+
+.kicker {
+  color: var(--emerald);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  line-height: 1.25;
+}
