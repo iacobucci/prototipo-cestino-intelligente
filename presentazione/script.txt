@@ -33,7 +33,7 @@ Ed ora vi mostriamo il nostro prototipo per dimostrare che ICONICO ha davvero un
 
 L'hardware del prodotto finale non sarà molto diverso dal vecchio telefono che si è prestato per la demo.
 
-Potete vedere la rete neurale mentre esegue localmente in real time, stavolta con due sole classi di rifiuti.
+Potete vedere la rete neurale mentre esegue localmente, stavolta con sole due classi di rifiuti.
 
 ──────
 Slide 11 — Il Team
