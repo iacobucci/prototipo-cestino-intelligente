@@ -9,9 +9,9 @@ Slide 8 — TECH
 
 Il nostro vantaggio tecnologico sta in scelte precise, cioé:
 
-AI offline: il modello di intelligenza artificiale gira interamente in locale, garantendo massima privacy e nessun costo di cloud
+AI offline: il modello di intelligenza artificiale gira interamente in locale, garantendo massima privacy e nessun costo di cloud per l'utente.
 
-E componenti essenziali: che permettono di abbattere i costi di produzione a soli 35 euro
+E componenti essenziali: che permettono di abbattere i costi di produzione a soli 35 euro.
 
 ──────
 Slide 9 — Prezzo, Costi e Volumi
@@ -29,9 +29,11 @@ Ed il terzo arriviamo ad olte un milione di utile netto
 ──────
 Slide 10 — Il Prototipo
 
-Ed ora vi mostriamo il nostro prototipo per dimostrare che il nostro progetto ha davvero un futuro.
+Ed ora vi mostriamo il nostro prototipo per dimostrare che ICONICO ha davvero un futuro.
 
-L'hardware del prodotto finale non sarà molto diverso da questo vecchio telefono che si è prestato per la nostra demo, stavolta con due sole classi.
+L'hardware del prodotto finale non sarà molto diverso dal vecchio telefono che si è prestato per la demo.
+
+Potete vedere la rete neurale mentre esegue localmente in real time, stavolta con due sole classi di rifiuti.
 
 ──────
 Slide 11 — Il Team
