@@ -86,7 +86,7 @@ Aggiungere immagini e altri 2 numeri?
 ---
 
 <!-- Slide 4: I Clienti e l'Opportunità Europea -->
-<div class="w-[980px] h-[552px] bg-white flex flex-col justify-center px-16">
+<div class="w-[980px] h-[552px] relative bg-white flex flex-col justify-center px-16">
   <div class="kicker mb-14">I CLIENTI E L'OPPORTUNITÀ EUROPEA</div>
   <div class="grid grid-cols-3 gap-12 items-start">
     <div>
@@ -112,6 +112,9 @@ Aggiungere immagini e altri 2 numeri?
         Direttiva europea rifiuti: sanzioni severe per chi non separa alla fonte.
       </p>
     </div>
+  </div>
+  <div class="absolute bottom-8 left-16 right-16 border-t border-[#E2E8F0] pt-3 text-[0.75rem] text-[#64748B]">
+    Fonti: Eurostat (Household composition statistics, 203,1M nuclei UE); Fortune Business Insights &amp; MarketsandMarkets (Europe Smart Home Market); Direttiva (UE) 2018/851 (target riciclo rifiuti urbani 60% al 2030).
   </div>
 </div>
 
@@ -295,9 +298,9 @@ TAM SAM SOM Opportunità di mercato europea Smart Home & Smart Waste Bin | CAGR 
   <div class="w-[68%] flex items-center justify-center">
     <RevenueCostChart
       :data="[
-        { year: 'Anno 1', units: '6.000 pezzi', revenue: 0.53, cost: 0.73, net: 'Netto −199 k€' },
-        { year: 'Anno 2', units: '11.200 pezzi', revenue: 1.00, cost: 0.97, net: 'Netto +23 k€' },
-        { year: 'Anno 3', units: '42.000 pezzi', revenue: 3.74, cost: 2.25, net: 'Netto +1,09 M€' },
+        { year: 'Anno 1', units: '6.000 pezzi', revenue: 0.53, cost: 0.73 },
+        { year: 'Anno 2', units: '11.200 pezzi', revenue: 1.00, cost: 0.97 },
+        { year: 'Anno 3', units: '42.000 pezzi', revenue: 3.74, cost: 2.25 },
       ]"
     />
   </div>
