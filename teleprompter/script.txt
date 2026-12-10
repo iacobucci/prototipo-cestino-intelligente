@@ -1,0 +1,27 @@
+La nostra soluzione è semplice: 1 solo gesto, 4 scomparti, zero pensieri.
+Se si appoggia un rifiuto sul nostro cestino un piatto semovente lo rilascerà nello scomparto corretto.
+Da fuori ICONICO sembra un cestino normale ed elegante, ma dentro fa tutto da solo.
+
+Il nostro vantaggio tecnologico sta in scelte precise, cioé:
+AI offline: il modello di intelligenza artificiale gira interamente in locale, garantendo massima privacy e nessun costo di cloud per l'utente.
+E componenti essenziali: che permettono di abbattere i costi di produzione a soli 35 euro.
+
+
+Le scelte tecnologiche che abbiamo fatto ci consentiranno di offrire un prezzo al pubblico di 89 euro
+Il nostro piano a 3 anni è questo:
+Nel primo assorbiamo i costi fissi iniziali
+Dal secondo raggiungiamo il punto di pareggio
+Ed il terzo arriviamo ad olte un milione di utile netto
+
+
+Ed ora vi mostriamo il nostro prototipo per dimostrare che ICONICO ha davvero un futuro.
+L'hardware del prodotto finale non sarà molto diverso dal vecchio telefono che si è prestato per la demo.
+Potete vedere la rete neurale mentre esegue localmente, stavolta con due sole classi di rifiuti.
+
+
+Dietro ICONICO c'è il team di Glitching Cats
+Otto persone con competenze di intelligenza artificiale, elettronica, e sviluppo di prodotto.
+
+
+Noi non vi chiediamo di cambiare le vostre abitudini. Ma di cambiare il cestino!
+Grazie a tutti.

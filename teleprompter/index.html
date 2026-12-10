@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Teleprompter — ICONICO</title>
+  <style>
+    :root {
+      --bg: #0f1115;
+      --surface: #181b22;
+      --border: #2a2f3a;
+      --text: #eef1f6;
+      --muted: #8b94a5;
+      --green: #22c55e;
+      --green-glow: rgba(34, 197, 94, 0.35);
+      --track-bg: #232833;
+      --accent: #3b82f6;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Barra controlli superiore */
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(24, 27, 34, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .controls-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    button {
+      background: #252a35;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 14px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    button:hover {
+      background: #2f3644;
+    }
+
+    button.primary {
+      background: var(--green);
+      color: #06210f;
+      border-color: var(--green);
+      font-weight: 700;
+    }
+
+    button.primary:hover {
+      background: #16a34a;
+      border-color: #16a34a;
+    }
+
+    button.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .time-input-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .time-input-group input {
+      width: 54px;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 5px 8px;
+      font-size: 14px;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .font-size-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .timer-display {
+      margin-left: auto;
+      font-variant-numeric: tabular-nums;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 12px;
+    }
+
+    .timer-display span.muted {
+      color: var(--muted);
+      font-weight: 400;
+    }
+
+    /* Area principale del teleprompter */
+    .stage {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 28px 20px 48px;
+    }
+
+    .prompter-container {
+      position: relative;
+      width: 100%;
+      max-width: 900px;
+      display: flex;
+      align-items: stretch;
+      gap: 22px;
+    }
+
+    /* Barra verde verticale sul lato sinistro */
+    .progress-track {
+      position: relative;
+      width: 14px;
+      flex-shrink: 0;
+      background: var(--track-bg);
+      border-radius: 999px;
+      overflow: hidden;
+      cursor: pointer;
+      border: 1px solid var(--border);
+    }
+
+    .progress-fill {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 0%;
+      background: linear-gradient(180deg, #16a34a 0%, var(--green) 85%, #4ade80 100%);
+      box-shadow: 0 0 14px var(--green-glow);
+      border-radius: 999px;
+      transition: none;
+    }
+
+    /* Indicatore orizzontale sottile all'altezza corrente della barra */
+    .progress-marker {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0%;
+      height: 2px;
+      background: rgba(74, 222, 128, 0.35);
+      pointer-events: none;
+      transform: translateY(-1px);
+      display: none;
+    }
+
+    .progress-marker.visible {
+      display: block;
+    }
+
+    /* Testo statico ed editabile */
+    .script-editor {
+      flex: 1;
+      margin: 0;
+      padding: 0 12px;
+      font-size: 20px;
+      line-height: 1.55;
+      white-space: pre-wrap;
+      word-wrap: break-word;
+      outline: none;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      color: var(--text);
+      min-height: 1.55em;
+    }
+
+    .script-editor:focus {
+      border-color: var(--accent);
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .hint {
+      font-size: 12px;
+      color: var(--muted);
+      padding: 0 20px 14px;
+      text-align: center;
+    }
+
+    @media (max-width: 640px) {
+      .toolbar {
+        padding: 10px 12px;
+      }
+      .timer-display {
+        margin-left: 0;
+      }
+      .prompter-container {
+        gap: 14px;
+      }
+      .script-editor {
+        font-size: 17px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="toolbar">
+    <div class="controls-group">
+      <button id="playPauseBtn" class="primary">Avvia</button>
+      <button id="resetBtn">Reset</button>
+    </div>
+
+    <div class="time-input-group" title="Durata totale della barra">
+      <span>Durata:</span>
+      <input id="minutesInput" type="number" min="0" max="120" value="2" aria-label="Minuti" />
+      <span>min</span>
+      <input id="secondsInput" type="number" min="0" max="59" value="0" aria-label="Secondi" />
+      <span>sec</span>
+    </div>
+
+    <div class="font-size-group">
+      <span>Testo:</span>
+      <button id="fontMinusBtn" title="Riduci testo">A-</button>
+      <button id="fontPlusBtn" title="Ingrandisci testo">A+</button>
+    </div>
+
+    <div class="controls-group">
+      <button id="reloadScriptBtn" title="Ripristina il testo originale di script.txt">Ripristina script.txt</button>
+    </div>
+
+    <div class="timer-display" id="timerDisplay">
+      <span id="elapsedText">00:00</span> <span class="muted">/ <span id="totalText">02:00</span></span>
+    </div>
+  </header>
+
+  <main class="stage">
+    <div class="prompter-container">
+      <div class="progress-track" id="progressTrack" title="Clicca per posizionare la barra">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+
+      <div class="progress-marker" id="progressMarker"></div>
+
+      <div
+        id="scriptEditor"
+        class="script-editor"
+        contenteditable="true"
+        spellcheck="false"
+        aria-label="Testo del teleprompter editabile"
+      ></div>
+    </div>
+  </main>
+
+  <div class="hint">
+    Spazio: Avvia / Pausa &bull; R: Reset &bull; Clicca sul testo per modificarlo (salvato automaticamente) &bull; Clicca sulla barra verde per spostarti
+  </div>
+
+  <script>
+    const DEFAULT_SCRIPT = `La nostra soluzione è semplice: 1 solo gesto, 4 scomparti, zero pensieri.
+Se si appoggia un rifiuto sul nostro cestino un piatto semovente lo rilascerà nello scomparto corretto.
+Da fuori ICONICO sembra un cestino normale ed elegante, ma dentro fa tutto da solo.
+
+Il nostro vantaggio tecnologico sta in scelte precise, cioé:
+AI offline: il modello di intelligenza artificiale gira interamente in locale, garantendo massima privacy e nessun costo di cloud per l'utente.
+E componenti essenziali: che permettono di abbattere i costi di produzione a soli 35 euro.
+
+
+Le scelte tecnologiche che abbiamo fatto ci consentiranno di offrire un prezzo al pubblico di 89 euro
+Il nostro piano a 3 anni è questo:
+Nel primo assorbiamo i costi fissi iniziali
+Dal secondo raggiungiamo il punto di pareggio
+Ed il terzo arriviamo ad olte un milione di utile netto
+
+
+Ed ora vi mostriamo il nostro prototipo per dimostrare che ICONICO ha davvero un futuro.
+L'hardware del prodotto finale non sarà molto diverso dal vecchio telefono che si è prestato per la demo.
+Potete vedere la rete neurale mentre esegue localmente, stavolta con due sole classi di rifiuti.
+
+
+Dietro ICONICO c'è il team di Glitching Cats
+Otto persone con competenze di intelligenza artificiale, elettronica, e sviluppo di prodotto.
+
+
+Noi non vi chiediamo di cambiare le vostre abitudini. Ma di cambiare il cestino!
+Grazie a tutti.`;
+
+    const STORAGE_KEY_TEXT = 'teleprompter_script_text_v1';
+    const STORAGE_KEY_DURATION = 'teleprompter_duration_sec_v1';
+    const STORAGE_KEY_FONTSIZE = 'teleprompter_font_size_v1';
+
+    const playPauseBtn = document.getElementById('playPauseBtn');
+    const resetBtn = document.getElementById('resetBtn');
+    const minutesInput = document.getElementById('minutesInput');
+    const secondsInput = document.getElementById('secondsInput');
+    const fontMinusBtn = document.getElementById('fontMinusBtn');
+    const fontPlusBtn = document.getElementById('fontPlusBtn');
+    const reloadScriptBtn = document.getElementById('reloadScriptBtn');
+    const elapsedText = document.getElementById('elapsedText');
+    const totalText = document.getElementById('totalText');
+    const progressTrack = document.getElementById('progressTrack');
+    const progressFill = document.getElementById('progressFill');
+    const progressMarker = document.getElementById('progressMarker');
+    const scriptEditor = document.getElementById('scriptEditor');
+
+    let isRunning = false;
+    let elapsedMs = 0;
+    let lastTimestamp = null;
+    let rafId = null;
+    let fontSize = 20;
+
+    function formatTime(totalSeconds) {
+      const s = Math.max(0, Math.floor(totalSeconds));
+      const mins = Math.floor(s / 60);
+      const secs = s % 60;
+      return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+    }
+
+    function getTotalDurationMs() {
+      const mins = Math.max(0, parseInt(minutesInput.value, 10) || 0);
+      const secs = Math.max(0, Math.min(59, parseInt(secondsInput.value, 10) || 0));
+      const totalSec = Math.max(1, mins * 60 + secs);
+      return totalSec * 1000;
+    }
+
+    function updateUI() {
+      const totalMs = getTotalDurationMs();
+      const clampedMs = Math.min(elapsedMs, totalMs);
+      const ratio = totalMs > 0 ? clampedMs / totalMs : 0;
+      const pct = (ratio * 100).toFixed(3) + '%';
+
+      progressFill.style.height = pct;
+      progressMarker.style.top = pct;
+      progressMarker.classList.toggle('visible', ratio > 0 && ratio < 1);
+
+      elapsedText.textContent = formatTime(clampedMs / 1000);
+      totalText.textContent = formatTime(totalMs / 1000);
+    }
+
+    function tick(now) {
+      if (!isRunning) return;
+      if (lastTimestamp !== null) {
+        elapsedMs += now - lastTimestamp;
+      }
+      lastTimestamp = now;
+
+      const totalMs = getTotalDurationMs();
+      if (elapsedMs >= totalMs) {
+        elapsedMs = totalMs;
+        pause();
+      }
+      updateUI();
+
+      if (isRunning) {
+        rafId = requestAnimationFrame(tick);
+      }
+    }
+
+    function play() {
+      if (isRunning) return;
+      const totalMs = getTotalDurationMs();
+      if (elapsedMs >= totalMs) {
+        elapsedMs = 0;
+      }
+      isRunning = true;
+      lastTimestamp = performance.now();
+      playPauseBtn.textContent = 'Pausa';
+      playPauseBtn.classList.remove('primary');
+      playPauseBtn.classList.add('active');
+      rafId = requestAnimationFrame(tick);
+    }
+
+    function pause() {
+      isRunning = false;
+      lastTimestamp = null;
+      if (rafId !== null) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+      playPauseBtn.textContent = elapsedMs > 0 && elapsedMs < getTotalDurationMs() ? 'Riprendi' : 'Avvia';
+      playPauseBtn.classList.remove('active');
+      playPauseBtn.classList.add('primary');
+    }
+
+    function reset() {
+      pause();
+      elapsedMs = 0;
+      playPauseBtn.textContent = 'Avvia';
+      updateUI();
+    }
+
+    async function loadOriginalScript() {
+      try {
+        const res = await fetch('script.txt', { cache: 'no-store' });
+        if (res.ok) {
+          return await res.text();
+        }
+      } catch (_) {
+        // Fallback silenzioso se aperto tramite file://
+      }
+      return DEFAULT_SCRIPT;
+    }
+
+    async function init() {
+      // Ripristina durata salvata (default 2 minuti = 120s)
+      const savedDuration = parseInt(localStorage.getItem(STORAGE_KEY_DURATION), 10);
+      if (!Number.isNaN(savedDuration) && savedDuration >= 1) {
+        minutesInput.value = Math.floor(savedDuration / 60);
+        secondsInput.value = savedDuration % 60;
+      }
+
+      // Ripristina dimensione font
+      const savedFont = parseInt(localStorage.getItem(STORAGE_KEY_FONTSIZE), 10);
+      if (!Number.isNaN(savedFont) && savedFont >= 12 && savedFont <= 48) {
+        fontSize = savedFont;
+        scriptEditor.style.fontSize = fontSize + 'px';
+      }
+
+      // Ripristina testo modificato o carica script.txt
+      const savedText = localStorage.getItem(STORAGE_KEY_TEXT);
+      if (savedText !== null) {
+        scriptEditor.innerText = savedText;
+      } else {
+        scriptEditor.innerText = await loadOriginalScript();
+      }
+
+      updateUI();
+    }
+
+    // Event listeners
+    playPauseBtn.addEventListener('click', () => {
+      if (isRunning) pause();
+      else play();
+    });
+
+    resetBtn.addEventListener('click', reset);
+
+    function onDurationChange() {
+      const totalSec = Math.round(getTotalDurationMs() / 1000);
+      localStorage.setItem(STORAGE_KEY_DURATION, String(totalSec));
+      if (elapsedMs > totalSec * 1000) {
+        elapsedMs = totalSec * 1000;
+      }
+      updateUI();
+    }
+
+    minutesInput.addEventListener('change', onDurationChange);
+    secondsInput.addEventListener('change', onDurationChange);
+
+    fontMinusBtn.addEventListener('click', () => {
+      fontSize = Math.max(12, fontSize - 2);
+      scriptEditor.style.fontSize = fontSize + 'px';
+      localStorage.setItem(STORAGE_KEY_FONTSIZE, String(fontSize));
+    });
+
+    fontPlusBtn.addEventListener('click', () => {
+      fontSize = Math.min(48, fontSize + 2);
+      scriptEditor.style.fontSize = fontSize + 'px';
+      localStorage.setItem(STORAGE_KEY_FONTSIZE, String(fontSize));
+    });
+
+    scriptEditor.addEventListener('input', () => {
+      localStorage.setItem(STORAGE_KEY_TEXT, scriptEditor.innerText);
+    });
+
+    reloadScriptBtn.addEventListener('click', async () => {
+      localStorage.removeItem(STORAGE_KEY_TEXT);
+      scriptEditor.innerText = await loadOriginalScript();
+    });
+
+    // Click o drag sulla barra sinistra per posizionare il tempo
+    progressTrack.addEventListener('click', (e) => {
+      const rect = progressTrack.getBoundingClientRect();
+      const ratio = Math.max(0, Math.min(1, (e.clientY - rect.top) / rect.height));
+      elapsedMs = ratio * getTotalDurationMs();
+      updateUI();
+    });
+
+    // Scorciatoie da tastiera quando non si sta scrivendo
+    document.addEventListener('keydown', (e) => {
+      const active = document.activeElement;
+      const isEditing =
+        active === scriptEditor ||
+        active === minutesInput ||
+        active === secondsInput;
+
+      if (isEditing) {
+        if (e.key === 'Escape') {
+          active.blur();
+        }
+        return;
+      }
+
+      if (e.code === 'Space') {
+        e.preventDefault();
+        if (isRunning) pause();
+        else play();
+      } else if (e.key === 'r' || e.key === 'R') {
+        e.preventDefault();
+        reset();
+      }
+    });
+
+    init();
+  </script>
+</body>
+</html>
