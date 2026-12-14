@@ -68,7 +68,7 @@ withDefaults(
               class="w-24 h-24 object-contain mb-1.5"
             />
             <span v-else class="w-7 h-7 rounded-full bg-[#10B981] mb-1.5 shadow-sm" />
-            <span class="text-[1.25rem] font-extrabold text-[#059669] tracking-wide">{{ item.name }}</span>
+            <span class="text-[1.25rem] font-extrabold text-[#0F172A] tracking-wide">{{ item.name }}</span>
           </div>
 
           <div
@@ -90,14 +90,14 @@ withDefaults(
       </div>
 
       <div class="relative z-10 w-36 shrink-0 flex justify-center">
-        <div class="bg-[#D1FAE5] text-[#059669] px-5 py-2 rounded-full text-center text-[0.78rem] font-bold uppercase leading-tight whitespace-pre-line">
+        <div class="bg-[#D1FAE5] text-[#0F172A] px-5 py-2 rounded-full text-center text-[0.78rem] font-bold uppercase leading-tight whitespace-pre-line">
           {{ rightLabel }}
         </div>
       </div>
     </div>
 
     <!-- Bottom axis label -->
-    <div class="relative z-10 bg-[#D1FAE5] text-[#059669] px-10 py-1.5 rounded-full text-[0.78rem] font-bold uppercase tracking-wide mt-2">
+    <div class="relative z-10 bg-[#D1FAE5] text-[#0F172A] px-10 py-1.5 rounded-full text-[0.78rem] font-bold uppercase tracking-wide mt-2">
       {{ bottomLabel }}
     </div>
   </div>

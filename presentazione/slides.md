@@ -123,14 +123,14 @@ Nell’Unione europea ci sono circa 200 milioni di nuclei familiari, e proprio g
 <div class="w-[980px] h-[552px] relative bg-white flex flex-col justify-between py-9 px-14">
   <div class="kicker">MARKET SIZE</div>
   <div class="flex items-center justify-end">
-    <div class="bg-[#D1FAE5] text-[#059669] px-4 py-1.5 rounded-full text-[0.78rem] font-bold tracking-wide">
+    <div class="bg-[#D1FAE5] text-[#0F172A] px-4 py-1.5 rounded-full text-[0.78rem] font-bold tracking-wide">
       CAGR +12,5% (2024–2030)
     </div>
   </div>
   <div class="flex items-end justify-center gap-6 my-auto pb-2">
     <div class="flex flex-col items-center w-64">
       <div class="w-56 h-56 rounded-full bg-gradient-to-br from-[#ECFDF5] to-[#D1FAE5] border-2 border-[#10B981]/40 shadow-sm flex flex-col items-center justify-center mb-4">
-        <span class="text-[0.7rem] font-extrabold tracking-widest text-[#059669] uppercase mb-1">TAM</span>
+        <span class="text-[0.7rem] font-extrabold tracking-widest text-[#475569] uppercase mb-1">TAM</span>
         <span class="text-[2rem] font-extrabold text-[#0F172A] leading-none">€ 30 Mld</span>
       </div>
       <div class="text-[0.98rem] font-bold text-[#0F172A] text-center leading-snug">
@@ -140,7 +140,7 @@ Nell’Unione europea ci sono circa 200 milioni di nuclei familiari, e proprio g
     <div class="text-[#94A3B8] text-2xl font-light pb-24 select-none">→</div>
     <div class="flex flex-col items-center w-56">
       <div class="w-44 h-44 rounded-full bg-gradient-to-br from-[#D1FAE5] to-[#A7F3D0] border-2 border-[#10B981]/70 shadow-sm flex flex-col items-center justify-center mb-4">
-        <span class="text-[0.7rem] font-extrabold tracking-widest text-[#059669] uppercase mb-1">SAM</span>
+        <span class="text-[0.7rem] font-extrabold tracking-widest text-[#334155] uppercase mb-1">SAM</span>
         <span class="text-[1.7rem] font-extrabold text-[#0F172A] leading-none">€ 1,8 Mld</span>
       </div>
       <div class="text-[0.98rem] font-bold text-[#0F172A] text-center leading-snug">
@@ -150,7 +150,7 @@ Nell’Unione europea ci sono circa 200 milioni di nuclei familiari, e proprio g
     <div class="text-[#94A3B8] text-2xl font-light pb-24 select-none">→</div>
     <div class="flex flex-col items-center w-56">
       <div class="w-32 h-32 rounded-full bg-gradient-to-br from-[#10B981] to-[#059669] shadow-lg shadow-emerald-500/25 flex flex-col items-center justify-center mb-4">
-        <span class="text-[0.68rem] font-extrabold tracking-widest text-[#D1FAE5] uppercase mb-0.5">SOM</span>
+        <span class="text-[0.68rem] font-extrabold tracking-widest text-white/90 uppercase mb-0.5">SOM</span>
         <span class="text-[1.45rem] font-extrabold text-white leading-none">€ 18 M</span>
       </div>
       <div class="text-[0.98rem] font-bold text-[#0F172A] text-center leading-snug">
