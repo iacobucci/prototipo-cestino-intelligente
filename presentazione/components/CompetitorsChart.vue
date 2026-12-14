@@ -17,6 +17,7 @@ withDefaults(
     bottomLabel?: string
     leftLabel?: string
     rightLabel?: string
+    highlightQuadrant?: boolean
   }>(),
   {
     items: () => [],
@@ -24,33 +25,40 @@ withDefaults(
     bottomLabel: 'USO CASALINGO',
     leftLabel: 'SMISTAMENTO\nMANUALE',
     rightLabel: 'SMISTAMENTO\nAUTOMATICO',
+    highlightQuadrant: true,
   },
 )
 </script>
 
 <template>
-  <div class="w-full h-full flex flex-col items-center justify-between pt-1 pb-1 select-none">
+  <div class="w-full h-full flex flex-col items-center justify-between pt-1 pb-1 select-none relative z-10">
     <!-- Top axis label -->
-    <div class="text-[0.78rem] font-bold text-[#0F172A] uppercase tracking-wide mb-2">
+    <div class="relative z-10 text-[0.78rem] font-bold text-[#0F172A] uppercase tracking-wide mb-2">
       {{ topLabel }}
     </div>
 
     <!-- Middle row: Left axis + Quadrant area + Right axis -->
     <div class="w-full flex-1 flex items-center gap-4 min-h-0">
-      <div class="w-28 shrink-0 text-center text-[0.78rem] font-bold text-[#0F172A] uppercase leading-tight whitespace-pre-line">
+      <div class="relative z-10 w-28 shrink-0 text-center text-[0.78rem] font-bold text-[#0F172A] uppercase leading-tight whitespace-pre-line">
         {{ leftLabel }}
       </div>
 
       <div class="relative flex-1 h-full">
+        <!-- Soft radial glow strictly inside bottom-right quadrant (no box edge clipping) -->
+        <div
+          v-if="highlightQuadrant"
+          class="absolute left-1/2 top-1/2 right-0 bottom-0 pointer-events-none z-0"
+          style="background: radial-gradient(ellipse 60% 60% at 46% 48%, rgba(16, 185, 129, 0.22) 0%, rgba(167, 243, 208, 0.22) 38%, rgba(209, 250, 229, 0.08) 72%, rgba(209, 250, 229, 0) 100%);"
+        />
         <!-- Crosshair lines -->
-        <div class="absolute left-1/2 top-0 bottom-0 w-[2px] bg-[#94A3B8] -translate-x-1/2" />
-        <div class="absolute top-1/2 left-0 right-0 h-[2px] bg-[#94A3B8] -translate-y-1/2" />
+        <div class="absolute z-10 left-1/2 top-0 bottom-0 w-[2px] bg-[#94A3B8] -translate-x-1/2" />
+        <div class="absolute z-10 top-1/2 left-0 right-0 h-[2px] bg-[#94A3B8] -translate-y-1/2" />
 
         <!-- Competitor items -->
         <template v-for="item in items" :key="item.name">
           <div
             v-if="item.highlight"
-            class="absolute -translate-x-1/2 -translate-y-1/2 flex flex-col items-center"
+            class="absolute z-10 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center"
             :style="{ left: `${item.x}%`, top: `${item.y}%` }"
           >
             <img
@@ -65,7 +73,7 @@ withDefaults(
 
           <div
             v-else
-            class="absolute flex items-start gap-2.5 -translate-y-1/2"
+            class="absolute z-10 flex items-start gap-2.5 -translate-y-1/2"
             :style="{ left: `${item.x}%`, top: `${item.y}%` }"
           >
             <span class="w-4 h-4 rounded-full bg-[#475569] mt-1 shrink-0" />
@@ -81,7 +89,7 @@ withDefaults(
         </template>
       </div>
 
-      <div class="w-36 shrink-0 flex justify-center">
+      <div class="relative z-10 w-36 shrink-0 flex justify-center">
         <div class="bg-[#D1FAE5] text-[#059669] px-5 py-2 rounded-full text-center text-[0.78rem] font-bold uppercase leading-tight whitespace-pre-line">
           {{ rightLabel }}
         </div>
@@ -89,7 +97,7 @@ withDefaults(
     </div>
 
     <!-- Bottom axis label -->
-    <div class="bg-[#D1FAE5] text-[#059669] px-10 py-1.5 rounded-full text-[0.78rem] font-bold uppercase tracking-wide mt-2">
+    <div class="relative z-10 bg-[#D1FAE5] text-[#059669] px-10 py-1.5 rounded-full text-[0.78rem] font-bold uppercase tracking-wide mt-2">
       {{ bottomLabel }}
     </div>
   </div>

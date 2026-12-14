@@ -4,6 +4,7 @@
   "scripts": {
     "build": "slidev build --base ./",
     "build:single": "node scripts/build-singlefile.mjs",
+    "deploy": "pnpm build:single && scp dist/presentazione.html valerio@vps:~/content/public/unibo/gip/presentazione.html",
     "dev": "slidev --open",
     "export": "slidev export"
   },
