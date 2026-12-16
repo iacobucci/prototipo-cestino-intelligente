@@ -24,3 +24,9 @@ training/best_model.keras
 .DS_Store
 *.swp
 *~
+
+# Pitch / Report local files
+pitch/slides.md
+pitch/package.json
+pitch/package-lock.json
+report/res/
