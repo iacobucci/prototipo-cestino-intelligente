@@ -1,6 +1,6 @@
 # ♻️ ICONICO
 
-Il cestino intelligente per la differenziata a costo zero, del gruppo Glitching Cats.
+Il cestino intelligente per la differenziata a sforzo zero, del gruppo Glitching Cats.
 
 > 🏆 Progetto vincitore alle presentazioni di esame del corso Gestione dell'Innovazione e dei Progetti M
 
