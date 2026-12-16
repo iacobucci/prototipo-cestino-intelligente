@@ -3,6 +3,7 @@
 Il cestino intelligente per la differenziata a sforzo zero, del gruppo Glitching Cats.
 
 > 🏆 Progetto vincitore alle presentazioni di esame del corso Gestione dell'Innovazione e dei Progetti M, Laurea Magistrale in Ingegneria informatica all'Università di Bologna
+
 > ![](./podium.webp)
 
 ![](./presentazione/public/images/prototipo.gif)
